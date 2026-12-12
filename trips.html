@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trips · Every itinerary, by trail · Grit &amp; Trail</title>
+<meta name="description" content="Every Grit & Trail trip in one place: mountains, beaches, deserts, backwaters, forests, cities and abroad. Filter by Open Trail, Campus Trail or Work Trail and see each day-by-day plan.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0F2F2B">
+<!-- Share preview (site lives at grittrail.in) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grit & Trail">
+<meta property="og:title" content="Grit & Trail trips · See exactly where you can go">
+<meta property="og:description" content="Every trip, with prices and day-by-day plans. Filter by Open, Campus or Work Trail.">
+<meta property="og:image" content="https://grittrail.in/img/share.jpg">
+<meta property="og:url" content="https://grittrail.in/trips.html">
+<link rel="canonical" href="https://grittrail.in/trips.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/trail.css">
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hd">
+  <a class="logo" href="index.html" aria-label="Grit and Trail home"><img src="img/logo-dark.svg" alt="Grit and Trail" width="160" height="55"></a>
+  <nav class="pills" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="open-trail.html">Open Trail</a>
+    <a href="campus-trail.html">Campus Trail</a>
+    <a href="work-trail.html">Work Trail</a>
+    <a href="trips.html" class="on" aria-current="page">Trips</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20know%20more%20about%20your%20trips." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="index.html">Home <small>Learn. Explore. Unwind.</small></a>
+  <a href="open-trail.html">Open Trail <small>Explore</small></a>
+  <a href="campus-trail.html">Campus Trail <small>Learn</small></a>
+  <a href="work-trail.html">Work Trail <small>Unwind</small></a>
+  <a href="trips.html" class="on">All trips <small>Every place, by trail</small></a>
+  <a href="safety.html">Safety &amp; refunds</a>
+  <a href="about.html">About us</a>
+  <p class="mfoot">WhatsApp +91 70235 54889 · Instagram @gritandtrail</p>
+</nav>
+
+<main>
+<!-- ================= HERO + TRAIL SWITCH ================= -->
+<style>
+.trp-hero .tp-title{max-width:10em}
+.trp-hang{position:relative;z-index:1;margin-top:clamp(40px,5vw,64px);background:#fff;color:var(--ink);border-radius:30px;padding:clamp(14px,1.6vw,20px);box-shadow:0 24px 60px rgba(15,47,43,.12)}
+.trp-hang .tp-tsw{margin-bottom:14px}
+.trp-hang .tp-bar{margin:0}
+.trp-q{margin:0 0 12px 4px;font:600 13px Archivo,sans-serif;color:var(--soft)}
+</style>
+<section class="tp-hero on-dark trp-hero">
+  <div class="wrap">
+    <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li aria-current="page">Trips</li></ol>
+    <div class="tp-top">
+      <div>
+        <span class="eyebrow">Trips · Every itinerary</span>
+        <h1 class="tp-title" data-words>See exactly where you can go.</h1>
+      </div>
+      <div class="tp-side">
+        <p>Every place we go, with its price, day-by-day plan and what's included. Pick your trail to see only the trips that run on it. No sign-up to look.</p>
+        <div class="tp-btns"><a class="btn" href="#tripsGrid">See the trips <span class="ar"></span></a><a class="btn line" href="#start">Not sure yet? <span class="ar"></span></a></div>
+      </div>
+    </div>
+    <div class="trp-hang">
+      <p class="trp-q">Who's travelling?</p>
+      <div class="tp-tsw" data-for="tripsGrid" role="group" aria-label="Show trips for a trail"></div>
+      <div class="tp-bar"><div class="tp-flt" data-for="tripsGrid" role="group" aria-label="Filter trips by kind of place"></div><span class="tp-count" data-count-for="tripsGrid" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIPS ================= -->
+<section class="tp-sec flush">
+  <div class="wrap">
+    <div class="tp-grid" id="tripsGrid" data-trail="all" data-stagger></div>
+    <p class="tp-empty" data-empty-for="tripsGrid" hidden>No trips of that kind on this trail yet. <a href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27m%20looking%20for%20a%20trip%20you%20don%27t%20list%20yet." target="_blank" rel="noopener">Tell us where you'd like to go</a> and we'll plan it.</p>
+    <p class="tp-note">Prices are per person, Bhopal to Bhopal, as of November 2026. Trips marked “Price on request” are destinations we plan on request; ask us for dates and a price.</p>
+  </div>
+</section>
+
+<!-- ================= NOT SURE: START FROM YOUR TRAIL ================= -->
+<section class="tp-sec flush" id="start">
+  <div class="wrap">
+    <div class="tp-head"><div><span class="eyebrow">Not sure yet?</span><h2 class="h2" data-words>Start from your trail instead.</h2></div><p class="lead" data-reveal>Tell us who's travelling and we'll suggest the trip that fits.</p></div>
+    <div class="tp-oth three" data-stagger>
+      <a class="tp-ocard" href="open-trail.html#quiz"><img src="img/new/trail-open.jpg" data-fb="img/p092.jpg" alt="Friends watching the sunset from a clifftop above the sea" loading="lazy"><span class="in"><span><span class="wd">Explore</span><h3>Open Trail</h3><p>Travelling solo? Take the 2-minute quiz and get matched into a circle.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="campus-trail.html#ask"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Learn</span><h3>Campus Trail</h3><p>A school or college? Request a study tour proposal for your course.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="work-trail.html#ask"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">Unwind</span><h3>Work Trail</h3><p>Working professional or a team? Plan a workation, reward trip or offsite.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="ft-mark" href="index.html">Grit &amp; Trail</a>
+      <div class="ft-hw">
+      <h2 class="ft-head"><span class="ft-ln">Go beyond</span> <span class="ft-ln">the usual</span></h2>
+      <div class="ft-cbp"><div class="ft-cbw">
+        <form class="ft-cb" data-wa="Hi Grit & Trail, please call me back on {phone}.">
+          <label class="ft-sr" for="cbPhone">Your WhatsApp number</label>
+          <input id="cbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number">
+          <button class="ft-go" type="submit">Call me back</button>
+          <p class="out" aria-live="polite"></p>
+        </form>
+      </div></div>
+      </div>
+    </div>
+    <div class="ft-cols">
+      <nav class="ft-col" aria-label="Trails">
+        <h3>Trails</h3>
+        <a href="open-trail.html">Open Trail</a>
+        <a href="campus-trail.html">Campus Trail</a>
+        <a href="work-trail.html">Work Trail</a>
+        <a href="trips.html" aria-current="page">All trips</a>
+      </nav>
+      <nav class="ft-col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="about.html">About us</a>
+        <a href="safety.html">Safety and refunds</a>
+      </nav>
+      <div class="ft-col">
+        <h3>Contact</h3>
+        <a href="tel:+917023554889">+91 70235 54889</a>
+        <a href="https://wa.me/917023554889" target="_blank" rel="noopener">WhatsApp, 9&nbsp;AM&nbsp;–&nbsp;9&nbsp;PM</a>
+      </div>
+      <div class="ft-col">
+        <h3>Follow</h3>
+        <a href="https://instagram.com/gritandtrail" target="_blank" rel="noopener">Instagram @gritandtrail</a>
+      </div>
+    </div>
+    <div class="ft-base">
+      <span>© 2026 Grit &amp; Trail · Learn. Explore. Unwind.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20know%20more%20about%20your%20trips." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/trips.js"></script>
+<script src="js/trail.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
