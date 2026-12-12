@@ -92,7 +92,7 @@ if (page) {
     const k = 'open';
     document.title = `${t.name} · ${t.kind} trip · Grit & Trail`;
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. ${t.price ? t.price + ' per person, Bhopal to Bhopal.' : 'Price on request.'} An Open Trail group trip by Grit & Trail.`;
+    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. ${t.price ? t.price + ' per person.' : 'Price on request.'}${t.start ? ' Starts and ends in ' + t.start + '.' : ''} An Open Trail group trip by Grit & Trail.`;
     const how = { p: 'Solo travellers and friends, matched into a circle of your age in the 18–25 or 26–36 edition. A person checks every ID, rooms are single-gender, a woman trip lead comes along, and trip goodies reach your door afterwards.' };
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes(k)).sort((a, b) => (b.kind === t.kind) - (a.kind === t.kind)).slice(0, 3);
     const short = t.name.split(/,| &/)[0];
@@ -111,7 +111,7 @@ if (page) {
       <div class="tp-big" data-par="6">${imgTag(t, 'fetchpriority="high"')}</div>
       <div class="tp-col">
         <ul class="tp-facts">
-          <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M3 15l4.5-8 3 5 2-3L17 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>${t.price ? esc(t.price) + ' per person' : 'Price on request'}</b><small>${t.price ? 'Bhopal to Bhopal, as of November 2026' : 'Ask us for dates and a price'}</small></span></li>
+          <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M3 15l4.5-8 3 5 2-3L17 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>${t.price ? esc(t.price) + ' per person' : 'Price on request'}</b><small>${t.start ? 'Starts and ends in ' + esc(t.start) : t.price ? 'From the meeting point and back' : 'Ask us for dates and a price'}</small></span></li>
           <li><span class="fi"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 3v3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>${t.days ? esc(t.days) : 'Length on request'}</b><small>${t.plan ? 'Full plan below' : 'Plan shared on WhatsApp'}</small></span></li>
           <li><span class="fi"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>Two age editions</b><small>18–25 and 26–36, with a woman trip lead</small></span></li>
         </ul>
@@ -145,7 +145,7 @@ ${t.plan ? `
 
 <section class="tp-sec">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">In the box</span><h2 class="h2" data-words>What you pay for.</h2></div>${t.price ? '<p class="lead" data-reveal>Per person, Bhopal to Bhopal, as of November 2026.</p>' : ''}</div>
+    <div class="tp-head"><div><span class="eyebrow">In the box</span><h2 class="h2" data-words>What you pay for.</h2></div>${t.start ? `<p class="lead" data-reveal>${t.price ? `Per person, from ${esc(t.start)} and back.` : `Starts and ends in ${esc(t.start)}.`} Tell us your city and we'll suggest the best way to get there.</p>` : ''}</div>
     <div class="ti-box" data-stagger>
       <div class="ti-in"><h3>Included</h3>${t.incl ? `<ul class="ti-list yes">${t.incl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="ti-sm">We'll send the full list with the plan and the price.</p>`}</div>
       <div class="ti-in"><h3>Not included</h3><ul class="ti-list no">${(t.excl || ['Travel insurance']).map(x => `<li>${esc(x)}${x === 'Travel insurance' ? ': we advise taking your own' : ''}</li>`).join('')}</ul><p class="ti-sm">Unsure about anything else? Ask us before you book.</p></div>
