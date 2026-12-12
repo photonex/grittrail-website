@@ -149,7 +149,7 @@ ${t.plan ? `
     <div class="ti-box" data-stagger>
       <div class="ti-in"><h3>Included</h3>${t.incl ? `<ul class="ti-list yes">${t.incl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="ti-sm">We'll send the full list with the plan and the price.</p>`}</div>
       <div class="ti-in"><h3>Not included</h3><ul class="ti-list no">${(t.excl || ['Travel insurance']).map(x => `<li>${esc(x)}${x === 'Travel insurance' ? ': we advise taking your own' : ''}</li>`).join('')}</ul><p class="ti-sm">Unsure about anything else? Ask us before you book.</p></div>
-      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">${t.pay ? esc(t.pay) : 'An advance confirms your seat; the balance is due before departure.'}</p><ul class="ti-list ref"><li><b>30+ days before:</b> advance back, minus train charges</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> until 7 days before</li></ul><a class="btn sm" href="safety.html">Refund rules <span class="ar"></span></a></div>
+      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">${t.pay ? esc(t.pay) : 'An advance confirms your seat; the balance is due before departure.'}</p><ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> until 7 days before</li></ul><a class="btn sm" href="safety.html">Refund rules <span class="ar"></span></a></div>
     </div>
   </div>
 </section>

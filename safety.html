@@ -235,13 +235,13 @@
       <div class="sf-track">
         <input class="sf-range" id="sfDays" type="range" min="0" max="45" step="1" value="0" aria-valuetext="30 or more days before departure">
         <ol class="sf-zones" id="sfZones">
-          <li class="on"><span class="bar"></span><b>30 or more days before</b><span class="t">Advance refunded, minus train-ticket charges</span></li>
+          <li class="on"><span class="bar"></span><b>30 or more days before</b><span class="t">Advance refunded in full</span></li>
           <li><span class="bar"></span><b>15 to 29 days before</b><span class="t">Half the advance</span></li>
           <li><span class="bar"></span><b>Under 15 days, or no-show</b><span class="t">No refund</span></li>
         </ol>
       </div>
       <div class="sf-ends" aria-hidden="true"><span>Booked early</span><span>Departure day</span></div>
-      <div class="sf-res" aria-live="polite"><span class="ic"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 id="sfResT">Your advance comes back</h3><p id="sfResP">Minus any train-ticket charges. You can also pass your seat to a friend instead.</p></div></div>
+      <div class="sf-res" aria-live="polite"><span class="ic"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3 id="sfResT">Your full advance comes back</h3><p id="sfResP">Or pass your seat to a friend instead.</p></div></div>
     </div>
     <div class="sf-cards" data-stagger>
       <article class="sf-card"><span class="k">If we cancel</span><h3>Full refund</h3><p>If Grit &amp; Trail cancels a trip, you get a full refund within 7 working days.</p></article>
@@ -346,7 +346,7 @@ const set = () => {
   out.innerHTML = (d >= 30 ? '30+' : d) + '<small>' + (d === 1 ? 'day' : 'days') + '</small>';
   const words = d >= 30 ? '30 or more days' : d === 1 ? '1 day' : d + ' days';
   r.setAttribute('aria-valuetext', words + ' before departure');
-  if (z === 0) { T.textContent = 'Your advance comes back'; P.textContent = 'Minus any train-ticket charges. You can also pass your seat to a friend instead.'; }
+  if (z === 0) { T.textContent = 'Your full advance comes back'; P.textContent = 'Or pass your seat to a friend instead.'; }
   else if (z === 1) { T.textContent = 'Half the advance comes back'; P.textContent = 'Or pass your seat to a friend instead.'; }
   else if (d >= 7) { T.textContent = 'No refund'; P.textContent = 'But you can still pass your seat to a friend until 7 days before departure.'; }
   else { T.textContent = 'No refund'; P.textContent = 'Seat transfers close 7 days before departure.'; }
