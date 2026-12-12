@@ -137,7 +137,10 @@ body.menu-open{overflow:hidden}
 .ft-col a{font-size:15px;text-decoration:none;opacity:.86;transition:opacity .3s,color .3s}
 .ft-col a:hover{opacity:1;color:var(--gold)}
 .ft-col a[aria-current]{opacity:1;color:var(--gold)}
-.ft-base{margin-top:clamp(50px,6vw,80px);padding-top:22px;border-top:1px solid rgba(255,244,220,.14);font-size:13px;opacity:.72;text-align:left}
+.ft-base{margin-top:clamp(50px,6vw,80px);padding-top:22px;border-top:1px solid rgba(255,244,220,.14);font-size:13px;opacity:.72;text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
+.ft-legal{display:flex;flex-wrap:wrap;gap:8px 22px}
+.ft-legal a{text-decoration:none;transition:color .3s}
+.ft-legal a:hover,.ft-legal a[aria-current]{color:var(--gold)}
 @media(max-width:760px){
   .ft{padding-bottom:96px}
   .ft-cbp{position:static;transform:none;width:min(100%,440px);margin:34px auto 0}
