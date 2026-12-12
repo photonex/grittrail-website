@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trips · Every itinerary, by trail · Grit &amp; Trail</title>
-<meta name="description" content="Every Grit & Trail trip in one place: mountains, beaches, deserts, backwaters, forests, cities and abroad. Filter by Open Trail, Campus Trail or Work Trail and see each day-by-day plan.">
+<title>Trips · Every Open Trail itinerary · Grit &amp; Trail</title>
+<meta name="description" content="Every Open Trail group trip by Grit & Trail: mountains, beaches, deserts, backwaters, forests, cities and abroad. See the price, the day-by-day plan and what's included.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grit & Trail">
 <meta property="og:title" content="Grit & Trail trips · See exactly where you can go">
-<meta property="og:description" content="Every trip, with prices and day-by-day plans. Filter by Open, Campus or Work Trail.">
+<meta property="og:description" content="Every Open Trail trip, with prices and day-by-day plans.">
 <meta property="og:image" content="https://grittrail.in/img/share.jpg">
 <meta property="og:url" content="https://grittrail.in/trips.html">
 <link rel="canonical" href="https://grittrail.in/trips.html">
@@ -33,23 +33,21 @@
   <a class="logo" href="index.html" aria-label="Grit and Trail home"><img src="img/logo-dark.svg" alt="Grit and Trail" width="160" height="55"></a>
   <nav class="pills" aria-label="Main">
     <a href="index.html">Home</a>
-    <a href="open-trail.html">Open Trail</a>
-    <a href="campus-trail.html">Campus Trail</a>
-    <a href="work-trail.html">Work Trail</a>
     <a href="trips.html" class="on" aria-current="page">Trips</a>
+    <a href="safety.html">Safety</a>
     <a href="about.html">About</a>
+    <a href="colleges-companies.html">For Colleges &amp; Companies</a>
   </nav>
   <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20know%20more%20about%20your%20trips." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menu">
-  <a href="index.html">Home <small>Learn. Explore. Unwind.</small></a>
-  <a href="open-trail.html">Open Trail <small>Explore</small></a>
-  <a href="campus-trail.html">Campus Trail <small>Learn</small></a>
-  <a href="work-trail.html">Work Trail <small>Unwind</small></a>
-  <a href="trips.html" class="on">All trips <small>Every place, by trail</small></a>
+  <a href="index.html">Home <small>Open Trail</small></a>
+  <a href="trips.html" class="on">All trips <small>Every place</small></a>
+  <a href="index.html#quiz">Take the quiz <small>2 minutes</small></a>
   <a href="safety.html">Safety &amp; refunds</a>
   <a href="about.html">About us</a>
+  <a href="colleges-companies.html">For Colleges &amp; Companies <small>On request</small></a>
   <p class="mfoot">WhatsApp +91 70235 54889 · Instagram @gritandtrail</p>
 </nav>
 
@@ -57,6 +55,7 @@
 <!-- ================= HERO + TRAIL SWITCH ================= -->
 <style>
 .trp-hero .tp-title{max-width:10em}
+.trp-hero::after{height:clamp(56px,4.5vw,64px)}
 .trp-hang{position:relative;z-index:1;margin-top:clamp(40px,5vw,64px);background:#fff;color:var(--ink);border-radius:30px;padding:clamp(14px,1.6vw,20px);box-shadow:0 24px 60px rgba(15,47,43,.12)}
 .trp-hang .tp-tsw{margin-bottom:14px}
 .trp-hang .tp-bar{margin:0}
@@ -67,17 +66,16 @@
     <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li aria-current="page">Trips</li></ol>
     <div class="tp-top">
       <div>
-        <span class="eyebrow">Trips · Every itinerary</span>
+        <span class="eyebrow">Open Trail · Every trip</span>
         <h1 class="tp-title" data-words>See exactly where you can go.</h1>
       </div>
       <div class="tp-side">
-        <p>Every place we go, with its price, day-by-day plan and what's included. Pick your trail to see only the trips that run on it. No sign-up to look.</p>
-        <div class="tp-btns"><a class="btn" href="#tripsGrid">See the trips <span class="ar"></span></a><a class="btn line" href="#start">Not sure yet? <span class="ar"></span></a></div>
+        <p>Every Open Trail trip, with its price, day-by-day plan and what's included. Pick the kind of place you're craving. No sign-up to look.</p>
+        <div class="tp-btns"><a class="btn" href="#tripsGrid">See the trips <span class="ar"></span></a><a class="btn line" href="index.html#quiz">Take the quiz <span class="ar"></span></a></div>
       </div>
     </div>
     <div class="trp-hang">
-      <p class="trp-q">Who's travelling?</p>
-      <div class="tp-tsw" data-for="tripsGrid" role="group" aria-label="Show trips for a trail"></div>
+      <p class="trp-q">What are you craving?</p>
       <div class="tp-bar"><div class="tp-flt" data-for="tripsGrid" role="group" aria-label="Filter trips by kind of place"></div><span class="tp-count" data-count-for="tripsGrid" aria-live="polite"></span></div>
     </div>
   </div>
@@ -86,20 +84,19 @@
 <!-- ================= TRIPS ================= -->
 <section class="tp-sec flush">
   <div class="wrap">
-    <div class="tp-grid" id="tripsGrid" data-trail="all" data-stagger></div>
-    <p class="tp-empty" data-empty-for="tripsGrid" hidden>No trips of that kind on this trail yet. <a href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27m%20looking%20for%20a%20trip%20you%20don%27t%20list%20yet." target="_blank" rel="noopener">Tell us where you'd like to go</a> and we'll plan it.</p>
+    <div class="tp-grid" id="tripsGrid" data-trail="open" data-stagger></div>
+    <p class="tp-empty" data-empty-for="tripsGrid" hidden>No trips of that kind yet. <a href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27m%20looking%20for%20a%20trip%20you%20don%27t%20list%20yet." target="_blank" rel="noopener">Tell us where you'd like to go</a> and we'll plan it.</p>
     <p class="tp-note">Prices are per person, Bhopal to Bhopal, as of November 2026. Trips marked “Price on request” are destinations we plan on request; ask us for dates and a price.</p>
   </div>
 </section>
 
-<!-- ================= NOT SURE: START FROM YOUR TRAIL ================= -->
+<!-- ================= NOT SURE YET ================= -->
 <section class="tp-sec flush" id="start">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">Not sure yet?</span><h2 class="h2" data-words>Start from your trail instead.</h2></div><p class="lead" data-reveal>Tell us who's travelling and we'll suggest the trip that fits.</p></div>
-    <div class="tp-oth three" data-stagger>
-      <a class="tp-ocard" href="open-trail.html#quiz"><img src="img/new/trail-open.jpg" data-fb="img/p092.jpg" alt="Friends watching the sunset from a clifftop above the sea" loading="lazy"><span class="in"><span><span class="wd">Explore</span><h3>Open Trail</h3><p>Travelling solo? Take the 2-minute quiz and get matched into a circle.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="tp-ocard" href="campus-trail.html#ask"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Learn</span><h3>Campus Trail</h3><p>A school or college? Request a study tour proposal for your course.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="tp-ocard" href="work-trail.html#ask"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">Unwind</span><h3>Work Trail</h3><p>Working professional or a team? Plan a workation, reward trip or offsite.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <div class="tp-head"><div><span class="eyebrow">Not sure yet?</span><h2 class="h2" data-words>Let the quiz pick for you.</h2></div><p class="lead" data-reveal>Tell us how you travel and we'll suggest the trip and the circle that fit.</p></div>
+    <div class="tp-oth" data-stagger>
+      <a class="tp-ocard" href="index.html#quiz"><img src="img/new/trail-open.jpg" data-fb="img/p092.jpg" alt="Friends watching the sunset from a clifftop above the sea" loading="lazy"><span class="in"><span><span class="wd">2 minutes</span><h3>Take the quiz</h3><p>Eight quick questions. We reply on WhatsApp with the circle, edition and dates for you.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="colleges-companies.html"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">On request</span><h3>For colleges &amp; companies</h3><p>Study tours, industrial visits, workations and team offsites, planned around your group.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
     </div>
   </div>
 </section>
@@ -124,17 +121,16 @@
       </div>
     </div>
     <div class="ft-cols">
-      <nav class="ft-col" aria-label="Trails">
-        <h3>Trails</h3>
-        <a href="open-trail.html">Open Trail</a>
-        <a href="campus-trail.html">Campus Trail</a>
-        <a href="work-trail.html">Work Trail</a>
+      <nav class="ft-col" aria-label="Open Trail">
+        <h3>Open Trail</h3>
         <a href="trips.html" aria-current="page">All trips</a>
+        <a href="index.html#quiz">Take the quiz</a>
+        <a href="safety.html">Safety and refunds</a>
       </nav>
       <nav class="ft-col" aria-label="Company">
         <h3>Company</h3>
         <a href="about.html">About us</a>
-        <a href="safety.html">Safety and refunds</a>
+        <a href="colleges-companies.html">For Colleges &amp; Companies</a>
       </nav>
       <div class="ft-col">
         <h3>Contact</h3>

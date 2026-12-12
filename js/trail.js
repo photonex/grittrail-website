@@ -22,7 +22,7 @@ const ASK = {
 };
 const byId = id => TRIPS.find(t => t.id === id);
 const ask = (k, t) => (ASK[k] || ASK.all).replace('{trip}', t.name);
-const link = (t, k) => `trip.html?id=${t.id}${TRAILS.includes(k) ? '&trail=' + k : ''}`;
+const link = t => `trip.html?id=${t.id}`;
 const imgTag = (t, extra = 'loading="lazy"') => `<img src="${esc(t.img)}" ${t.fb ? `data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" ${extra}>`;
 const params = new URLSearchParams(location.search);
 
@@ -75,7 +75,7 @@ document.querySelectorAll('.tp-teaser[data-trail]').forEach(box => {
       <span class="eyebrow">${box.dataset.label || 'Where ' + TRAIL_NAMES[k] + ' goes'}</span>
       <h2 class="h2"><span class="tp-tz-n">${list.length}</span> places. Every itinerary on its own page.</h2>
       <p class="lead">${kinds.join(' · ')}. Each trip has its price, day-by-day plan and what's included.</p>
-      <div class="tp-btns"><a class="btn dark" href="trips.html?trail=${k}">See all ${TRAIL_NAMES[k]} trips <span class="ar"></span></a></div>
+      <div class="tp-btns"><a class="btn dark" href="trips.html">See all trips <span class="ar"></span></a></div>
     </div>
     <ul class="tp-tz-row">${list.slice(0, 4).map(t => `<li><a href="${link(t, k)}">${imgTag(t)}<span><b>${esc(t.name)}</b><small>${t.price ? esc(t.price) : 'Price on request'}</small></span></a></li>`).join('')}</ul>`;
 });
@@ -83,25 +83,23 @@ document.querySelectorAll('.tp-teaser[data-trail]').forEach(box => {
 /* ---------- trip.html: one trip ---------- */
 const page = document.getElementById('tripPage');
 if (page) {
-  const t = byId(params.get('id'));
+  /* only Open Trail trips have pages; college and company trips are planned on request */
+  const found = byId(params.get('id'));
+  const t = found && found.trails.includes('open') ? found : null;
   if (!t) {
     page.innerHTML = `<section class="tp-hero on-dark ti-miss"><div class="wrap"><ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Trips</a></li></ol><h1 class="tp-title">We couldn't find that trip.</h1><div class="tp-btns" style="margin-top:28px"><a class="btn" href="trips.html">See all trips <span class="ar"></span></a></div></div></section>`;
   } else {
-    const k = t.trails.includes(params.get('trail')) ? params.get('trail') : t.trails[0];
+    const k = 'open';
     document.title = `${t.name} · ${t.kind} trip · Grit & Trail`;
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. ${t.price ? t.price + ' per person, Bhopal to Bhopal.' : 'Price on request.'} Runs on ${t.trails.map(x => TRAIL_NAMES[x]).join(', ')}.`;
-    const how = {
-      open: { p: 'Solo travellers matched into a circle of your age, in the 18–25 or 26–36 edition. A person checks every ID, rooms are single-gender, a woman trip lead comes along, and trip goodies reach your door afterwards.', b: 'Take the 2-minute quiz', h: 'open-trail.html#quiz' },
-      campus: { p: 'A study tour built around your course, with an MOU, bilingual consent forms, certificates for every student and a trip report for the college.', b: 'Request a proposal', h: 'campus-trail.html#ask' },
-      work: { p: 'As a workation (7–20 days, stays checked for Wi-Fi, power backup and a real desk), a reward trip (3–6 days) or a team offsite (2–4 days).', b: 'Plan a Work Trail trip', h: 'work-trail.html#ask' }
-    };
+    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. ${t.price ? t.price + ' per person, Bhopal to Bhopal.' : 'Price on request.'} An Open Trail group trip by Grit & Trail.`;
+    const how = { p: 'Solo travellers and friends, matched into a circle of your age in the 18–25 or 26–36 edition. A person checks every ID, rooms are single-gender, a woman trip lead comes along, and trip goodies reach your door afterwards.' };
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes(k)).sort((a, b) => (b.kind === t.kind) - (a.kind === t.kind)).slice(0, 3);
     const short = t.name.split(/,| &/)[0];
     page.innerHTML = `
 <section class="tp-hero on-dark">
   <div class="wrap">
-    <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html?trail=${k}">Trips</a></li><li aria-current="page">${esc(t.name)}</li></ol>
+    <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Trips</a></li><li aria-current="page">${esc(t.name)}</li></ol>
     <div class="tp-top">
       <div><span class="eyebrow">${esc(t.kind)} · ${esc(t.where)}</span><h1 class="tp-title ti-title">${esc(t.name)}</h1></div>
       <div class="tp-side">
@@ -115,9 +113,9 @@ if (page) {
         <ul class="tp-facts">
           <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M3 15l4.5-8 3 5 2-3L17 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>${t.price ? esc(t.price) + ' per person' : 'Price on request'}</b><small>${t.price ? 'Bhopal to Bhopal, as of November 2026' : 'Ask us for dates and a price'}</small></span></li>
           <li><span class="fi"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 3v3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>${t.days ? esc(t.days) : 'Length on request'}</b><small>${t.plan ? 'Full plan below' : 'Plan shared on WhatsApp'}</small></span></li>
-          <li><span class="fi"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>Runs on ${t.trails.length} ${t.trails.length === 1 ? 'trail' : 'trails'}</b><small>${t.trails.map(x => TRAIL_NAMES[x]).join(' · ')}</small></span></li>
+          <li><span class="fi"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>Two age editions</b><small>18–25 and 26–36, with a woman trip lead</small></span></li>
         </ul>
-        <div class="tp-small ti-small"><span>${t.trails.map(x => `<i class="${x}">${WORD[x]}</i>`).join('')}</span></div>
+        <div class="tp-small ti-small"><span><i class="open">Explore</i></span></div>
       </div>
     </div>
   </div>
@@ -125,9 +123,9 @@ if (page) {
 
 <section class="tp-sec flush">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">Who it's for</span><h2 class="h2" data-words>Pick how you'd like to go.</h2></div><p class="lead" data-reveal>The same place, planned differently for each trail it runs on.</p></div>
-    <div class="ti-ways ti-n${t.trails.length}" data-stagger>${t.trails.map(x => `
-      <article class="ti-way ${x}${x === k ? ' on' : ''}"><span class="wd">${WORD[x]}</span><h3>${TRAIL_NAMES[x]}</h3><p>${how[x].p}</p><div class="ti-wb"><a class="btn sm ${x === k ? 'dark' : ''}" href="${how[x].h}">${how[x].b} <span class="ar"></span></a><a class="ti-wa" href="${wa(ask(x, t))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></article>`).join('')}
+    <div class="tp-head"><div><span class="eyebrow">Who it's for</span><h2 class="h2" data-words>Solo travellers, matched into a circle.</h2></div><p class="lead" data-reveal>This trip runs on Open Trail. The 2-minute quiz places you in the right group.</p></div>
+    <div class="ti-ways ti-n1" data-stagger>
+      <article class="ti-way open on"><span class="wd">Explore</span><h3>Open Trail</h3><p>${how.p}</p><div class="ti-wb"><a class="btn sm dark" href="index.html#quiz">Take the 2-minute quiz <span class="ar"></span></a><a class="ti-wa" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></article>
     </div>
   </div>
 </section>
@@ -159,7 +157,7 @@ ${t.plan ? `
 ${others.length ? `
 <section class="tp-sec flush">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">More on ${TRAIL_NAMES[k]}</span><h2 class="h2" data-words>You might also like.</h2></div><a class="btn dark" href="trips.html?trail=${k}">All ${TRAIL_NAMES[k]} trips <span class="ar"></span></a></div>
+    <div class="tp-head"><div><span class="eyebrow">More Open Trail trips</span><h2 class="h2" data-words>You might also like.</h2></div><a class="btn dark" href="trips.html">All trips <span class="ar"></span></a></div>
     <div class="tp-grid" data-stagger>${others.map(x => card(x, k)).join('')}</div>
   </div>
 </section>` : ''}`;
@@ -195,13 +193,14 @@ const start = () => {
       c.querySelectorAll('a[href^="trip.html"]').forEach(a => a.href = link(t, s.trail));
       c.querySelector('.ibtn').href = wa(ask(s.trail, t));
     }); };
-    const url = s => { if (!tsw) return; const q = new URLSearchParams(); if (s.trail !== 'all') q.set('trail', s.trail); if (s.kind !== 'All') q.set('kind', s.kind); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); };
+    const url = s => { if (grid.id !== 'tripsGrid') return; const q = new URLSearchParams(); if (s.trail !== 'all') q.set('trail', s.trail); if (s.kind !== 'All') q.set('kind', s.kind); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); };
     let busy = false;
     const apply = first => {
       const s = state();
       setCount(cards.filter(c => show(c, s)).length, s);
       relink(s);
-      if (tsw) { document.body.dataset.trail = s.trail; if (!first) url(s); }
+      if (tsw) document.body.dataset.trail = s.trail;
+      if (!first) url(s);
       if (!anim || first) { cards.forEach(c => c.hidden = !show(c, s)); return; }
       busy = true;
       const was = cards.filter(c => !c.hidden);

@@ -224,6 +224,7 @@ a.tp-more{display:inline-flex;align-items:center;text-decoration:none}
 .ti-small span{display:flex;flex-wrap:wrap;gap:8px}
 .ti-small i{font:italic 500 clamp(22px,2vw,30px)/1 Fraunces,serif;color:var(--gold);padding:10px 16px;border-radius:999px;background:rgba(255,244,220,.08)}
 .ti-ways{display:grid;gap:18px}
+.ti-ways.ti-n1{max-width:780px}
 .ti-ways.ti-n2{grid-template-columns:1fr 1fr}.ti-ways.ti-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ti-way{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:26px;padding:clamp(22px,2.6vw,32px);border:1.5px solid transparent;transition:border-color .5s var(--ease)}
 .ti-way .wd{font:600 12px Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}
