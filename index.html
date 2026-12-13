@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grit &amp; Trail (Grit and Trail) · Solo trips, matched to you</title>
-<meta name="description" content="Grit & Trail (Grit and Trail, @gritandtrail): Open Trail group trips for solo travellers and friends. Take a 2-minute quiz, join a circle your age, ID checked by a person and a woman trip lead on every trip. Mountains, beaches, deserts and cities, in India and abroad.">
+<title>Grit &amp; Trail (Grit and Trail) · Learning trips and events for colleges</title>
+<meta name="description" content="Grit & Trail (Grit and Trail, @gritandtrail) plans study tours, industrial visits, outdoor learning and induction programmes for colleges, and connects colleges with companies through live industry challenges, fresher programmes and team offsites.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -12,8 +12,8 @@
 <!-- Share preview (site lives at grittrail.in) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grit & Trail">
-<meta property="og:title" content="Grit & Trail · Solo trips, matched to you">
-<meta property="og:description" content="Group trips for solo travellers, matched by age. ID checked by a person, a woman trip lead on every trip.">
+<meta property="og:title" content="Grit & Trail · Learning trips and events for colleges">
+<meta property="og:description" content="Study tours, industrial visits, outdoor learning and induction programmes for colleges. Live challenges, fresher programmes and offsites for companies.">
 <meta property="og:image" content="https://grittrail.in/img/share.jpg">
 <meta property="og:url" content="https://grittrail.in/">
 <link rel="canonical" href="https://grittrail.in/">
@@ -52,7 +52,7 @@
   "url": "https://grittrail.in/",
   "logo": "https://grittrail.in/icons/favicon-512.png",
   "image": "https://grittrail.in/img/share.jpg",
-  "description": "Travel company for travellers from anywhere in India. Open Trail: small-group trips for solo travellers and friends, matched by a short quiz into 18–25 and 26–36 editions. Also plans study tours and industrial visits for colleges and workations, reward trips and offsites for companies, on request.",
+  "description": "Grit & Trail plans learning events for colleges in India: study tours, industrial visits, outdoor learning, fun learning trips and MBA and BBA induction programmes. It connects colleges with companies through industrial visits with live challenges, sponsored challenges and fresher programmes, and plans offsites, reward trips and workations for companies. Every plan is made on request.",
   "telephone": "+91-70235-54889",
   "areaServed": "IN",
   "contactPoint": {
@@ -75,21 +75,22 @@
   <a class="logo" href="index.html" aria-label="Grit and Trail home"><img src="img/logo-dark.svg" alt="Grit and Trail" width="160" height="55"></a>
   <nav class="pills" aria-label="Main">
     <a href="index.html" class="on" aria-current="page">Home</a>
-    <a href="trips.html">Trips</a>
+    <a href="colleges.html">Colleges</a>
+    <a href="companies.html">Companies</a>
+    <a href="trips.html">Study Tours</a>
     <a href="safety.html">Safety</a>
     <a href="about.html">About</a>
-    <a href="colleges-companies.html">For Colleges &amp; Companies</a>
   </nav>
-  <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
+  <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20something%20for%20my%20college%20or%20company." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menu">
-  <a href="index.html" class="on">Home <small>Open Trail</small></a>
-  <a href="trips.html">All trips <small>Every place</small></a>
-  <a href="index.html#quiz">Take the quiz <small>2 minutes</small></a>
+  <a href="index.html" class="on">Home</a>
+  <a href="colleges.html">For colleges <small>Trips, visits, induction</small></a>
+  <a href="companies.html">For companies <small>Freshers, offsites</small></a>
+  <a href="trips.html">Study tour ideas <small>Places for groups</small></a>
   <a href="safety.html">Safety &amp; refunds</a>
   <a href="about.html">About us</a>
-  <a href="colleges-companies.html">For Colleges &amp; Companies <small>On request</small></a>
   <p class="mfoot">WhatsApp +91 70235 54889 · Instagram @gritandtrail</p>
 </nav>
 
@@ -108,6 +109,8 @@
 .hero-bottom{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero-copy h1{font-size:clamp(30px,3.6vw,54px);font-weight:500;max-width:13em;line-height:1.06}
 .hero-copy p{font-size:16px;opacity:.9;margin:16px 0 26px;max-width:31em}
+.hm-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:480px){.hm-btns .btn{flex:1 1 100%;justify-content:space-between}}
 /* hero trail picker: frosted glass over the photo, no image inside */
 .hcard{width:min(340px,100%);flex:none;color:#fff;border-radius:24px;padding:8px;background:rgba(15,47,43,.42);border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(10,30,27,.28),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hcard{background:rgba(15,47,43,.26)}}
@@ -148,19 +151,19 @@
   <div class="hero-word" aria-hidden="true"><p class="hw">Grit &amp; Trail</p></div>
   <div class="hero-bottom">
     <div class="hero-copy">
-      <h1><span class="sr">Grit &amp; Trail: </span><span id="heroTitle">Solo trips, matched to you.</span></h1>
-      <p>Take a 2-minute quiz and we'll place you in a circle of verified solo travellers your age. Mountains, beaches, deserts and cities, in India and abroad.</p>
-      <a class="btn" href="#quiz">Take the 2-minute quiz <span class="ar"></span></a>
+      <h1><span class="sr">Grit &amp; Trail: </span><span id="heroTitle">Learning that leaves the classroom.</span></h1>
+      <p>We plan study tours, industrial visits, outdoor programmes and fun learning trips for colleges, and bring companies in with live challenges and fresher programmes.</p>
+      <div class="hm-btns"><a class="btn" href="colleges.html">For colleges <span class="ar"></span></a><a class="btn gold" href="companies.html">For companies <span class="ar"></span></a></div>
     </div>
-    <aside class="hcard" aria-label="Open Trail at a glance">
+    <aside class="hcard" aria-label="What Grit &amp; Trail runs">
       <div class="hc-top">
-        <p class="t">Open Trail · a new batch every week</p>
-        <p class="s">Two age editions. A person checks every ID. A woman trip lead on every trip.</p>
+        <p class="t">What we run</p>
+        <p class="s">Every plan is made on request, around your group, your course and your dates.</p>
       </div>
       <ul class="htr">
-        <li><a href="#quiz"><span class="hed" aria-hidden="true">18–25</span><span><b>The 18–25 edition</b><small>College, first jobs, first solo trips</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="#quiz"><span class="hed b" aria-hidden="true">26–36</span><span><b>The 26–36 edition</b><small>Careers, busy weeks, a proper break</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="trips.html"><img src="img/icon-open.svg" alt=""><span><b>See all trips</b><small>Mountains, beaches, cities and abroad</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="colleges.html#programmes"><img src="img/icon-campus.svg" alt=""><span><b>Study tours and visits</b><small>Planned around the syllabus</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="colleges.html#challenge"><span class="hed" aria-hidden="true">LIVE</span><span><b>Industry challenges</b><small>A real problem from a real company</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="companies.html"><img src="img/icon-work.svg" alt=""><span><b>Freshers and offsites</b><small>For companies and their teams</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
       </ul>
     </aside>
   </div>
@@ -195,131 +198,111 @@
 <section class="intro" id="about-us">
   <div class="wrap">
     <div class="in-grid">
-      <div class="in-a" data-par="6"><img src="img/new/home-intro-a.jpg" data-fb="img/p009.jpg" data-fb-alt="A group at the Chitkul village sign" alt="Friends sharing chai at a hillside café" loading="lazy"></div>
+      <div class="in-a" data-par="6"><img src="img/new/home-intro-a.jpg" data-fb="img/p009.jpg" data-fb-alt="A group at the Chitkul village sign" alt="Students sharing chai at a hillside café on a study tour" loading="lazy"></div>
       <div class="in-txt">
-        <span class="eyebrow">Open Trail by Grit &amp; Trail</span>
-        <p class="stmt" data-ink>Open Trail is our travel club for solo travellers and friends. We match you into a small circle of verified travellers your age, a person checks every ID, and a woman trip lead comes on every trip. Our team captures every moment.</p>
+        <span class="eyebrow">What Grit &amp; Trail does</span>
+        <p class="stmt" data-ink>We plan and run learning events for colleges: study tours, industrial visits, outdoor learning and fun trips that teach something. Then we bring companies in, so students meet the people who will one day hire them.</p>
         <a class="btn dark" href="about.html">Meet the team <span class="ar"></span></a>
       </div>
-      <div class="in-b" data-par="10"><img src="img/new/home-intro-b.jpg" data-fb="img/p013.jpg" data-fb-alt="Friends river rafting" alt="A traveller walking through a blue lane in Jodhpur" loading="lazy"></div>
+      <div class="in-b" data-par="10"><img src="img/new/home-intro-b.jpg" data-fb="img/p013.jpg" data-fb-alt="Friends river rafting" alt="A student walking through a blue lane in Jodhpur" loading="lazy"></div>
     </div>
     <div class="stats" data-stagger>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><circle cx="7" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="num" data-odo data-value="500+">500+</div><div class="lab">Travellers on our team’s trips so far</div></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><path d="M10 2.5l6 2.5v5c0 3.7-2.5 6.4-6 7.5-3.5-1.1-6-3.8-6-7.5V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.3 10l2 2 3.5-3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="num" data-odo data-value="100%">100%</div><div class="lab">Of travellers ID-checked by a person</div></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="num" data-odo data-value="18–36">18–36</div><div class="lab">Ages, in two editions: 18–25 and 26–36</div></div>
+      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><circle cx="7" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="num" data-odo data-value="500+">500+</div><div class="lab">Students and travellers on our team’s trips</div></div>
+      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><path d="M2 8l8-4 8 4-8 4zM5 9.5V14c0 1 2.2 2 5 2s5-1 5-2V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div class="num" data-odo data-value="15+">15+</div><div class="lab">Partner colleges</div></div>
+      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 6V4.5h5V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div class="num" data-odo data-value="50+">50+</div><div class="lab">Working professionals hosted</div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= WHY WE BUILT IT ================= -->
+<!-- ================= WHAT WE RUN ================= -->
 <style>
-.op-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.op-wc{position:relative;background:#fff;border-radius:26px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;min-height:250px}
-.op-wc .k{align-self:flex-start;font:600 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--open);background:var(--openT);padding:8px 12px;border-radius:999px}
-.op-wc h3{font-size:clamp(21px,1.8vw,25px);letter-spacing:-.025em;line-height:1.2;margin-top:auto}
-.op-wc p{margin:0;font-size:15px;color:var(--soft)}
-.op-so{margin:clamp(34px,4vw,56px) auto 0;max-width:24em;text-align:center;font:500 clamp(24px,2.7vw,38px)/1.25 Archivo,sans-serif;letter-spacing:-.025em}
-.op-so em{font-style:normal;color:var(--open)}
-@media(max-width:900px){.op-why{grid-template-columns:1fr;gap:10px}.op-wc{min-height:0}.op-wc h3{margin-top:6px}}
+.hm-run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hm-rc{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:26px;padding:clamp(22px,2.6vw,32px);min-height:270px;color:var(--ink);text-decoration:none;transition:background .6s var(--ease),color .6s var(--ease)}
+.hm-rc .k{align-self:flex-start;font:600 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--campus);background:var(--mint);padding:8px 12px;border-radius:999px;transition:background .6s var(--ease),color .6s var(--ease)}
+.hm-rc .k.new{color:var(--rust);background:var(--openT)}
+.hm-rc h3{font-size:clamp(23px,2vw,28px);letter-spacing:-.03em;line-height:1.15;margin-top:auto}
+.hm-rc p{margin:0;font-size:15px;color:var(--soft);transition:color .6s var(--ease)}
+.hm-rc .go{position:absolute;top:clamp(20px,2.4vw,28px);right:clamp(20px,2.4vw,28px);width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:transform .55s var(--ease),background .5s var(--ease),color .5s var(--ease)}
+.hm-rc .go svg{width:13px;height:13px}
+.hm-rc:hover{background:var(--g);color:var(--cream)}
+.hm-rc:hover p{color:rgba(255,244,220,.72)}
+.hm-rc:hover .k{background:rgba(255,244,220,.1);color:var(--gold)}
+.hm-rc:hover .go{background:var(--gold);color:var(--g);transform:rotate(-45deg)}
+@media(max-width:900px){.hm-run{grid-template-columns:1fr;gap:10px}.hm-rc{min-height:0}.hm-rc h3{margin-top:18px}}
 </style>
-<section class="tp-sec flush">
+<section class="tp-sec cream" id="run">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">Why we built Open Trail</span><h2 class="h2" data-words>Finding good people to travel with shouldn't be this hard.</h2></div>
-      <p class="lead" data-reveal>Most solo travellers we meet have tried one of these, and come home a little disappointed.</p>
+      <div><span class="eyebrow">What we run</span><h2 class="h2" data-words>One team for every event outside the classroom.</h2></div>
+      <p class="lead" data-reveal>From a single day on campus to a full tour in India or abroad. Pick one, or plan the whole year with us.</p>
     </div>
-    <div class="op-why" data-stagger>
-      <article class="op-wc"><span class="k">The friends' plan</span><h3>Made in the group chat. Dies in the group chat.</h3><p>Someone can't get leave, someone's busy, and the trip you talked about all year never happens.</p></article>
-      <article class="op-wc"><span class="k">The big group tour</span><h3>A bus full of strangers and a guide with a flag.</h3><p>No idea who you'll sit next to for six days, or who you'll be sharing a room with.</p></article>
-      <article class="op-wc"><span class="k">Going fully solo</span><h3>Freedom, right up until dinner for one.</h3><p>Lovely views, nobody to share them with, and nobody who knows where you are when the last bus is late.</p></article>
+    <div class="hm-run" data-stagger>
+      <a class="hm-rc" href="colleges.html#programmes"><span class="k">Learn on the road</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Study tours</h3><p>A full tour in India or abroad, planned around the syllabus, with industrial visits on the way.</p></a>
+      <a class="hm-rc" href="colleges.html#visits"><span class="k">Learn at work</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Industrial visits</h3><p>A guided visit matched to the course: power projects, ports, cooperatives, tech parks or resorts.</p></a>
+      <a class="hm-rc" href="colleges.html#challenge"><span class="k new">New</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Live industry challenges</h3><p>The host company gives students a real problem. Teams pitch on the last day, and the best get noticed.</p></a>
+      <a class="hm-rc" href="colleges.html#programmes"><span class="k">Learn by doing</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Outdoor learning</h3><p>Campus team days, weekend camps and treks that build teamwork, confidence and leadership.</p></a>
+      <a class="hm-rc" href="colleges.html#programmes"><span class="k">Fun, with a point</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Fun learning trips</h3><p>Group trips for a class or a department, planned so students come back with more than photos.</p></a>
+      <a class="hm-rc" href="colleges.html#induction"><span class="k new">New</span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>MBA and BBA induction</h3><p>A one to three day outdoor leadership programme that welcomes a new batch during orientation.</p></a>
     </div>
-    <p class="op-so" data-reveal>So we built the in-between: a trip where <em>the people are picked with as much care as the place.</em></p>
   </div>
 </section>
 
-<!-- ================= WHAT IT IS ================= -->
+<!-- ================= GOOD FOR STUDENTS, GOOD FOR THE COLLEGE ================= -->
 <style>
-.op-is{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.op-ib{border-radius:30px;padding:clamp(24px,3.4vw,46px)}
-.op-ib.yes{background:var(--paper);color:var(--ink)}
-.op-ib.no{background:rgba(255,244,220,.06);border:1px solid rgba(255,244,220,.14)}
-.op-ib h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin-bottom:22px}
-.op-ib ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.op-ib li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;font-size:16px;line-height:1.5}
-.op-ib li b{font-weight:600}
-.op-ib li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:-1px}
-.op-ib.yes li::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%23FFDC92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.op-ib.no li{color:rgba(255,244,220,.8)}
-.op-ib.no li b{color:var(--cream)}
-.op-ib.no li::before{background:rgba(255,244,220,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M9.5 9.5l7 7M16.5 9.5l-7 7' fill='none' stroke='%23F08A3E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.op-stamp{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;z-index:2;border-radius:50%;background:#F08A3E;color:var(--g);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.op-stamp svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:op-spin 22s linear infinite}
-.op-stamp text{font:700 11.5px Archivo,sans-serif;letter-spacing:.18em;fill:var(--g)}
-.op-stamp b{font:italic 500 30px/1 Fraunces,serif;color:var(--cream)}
-@keyframes op-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.op-stamp svg{animation:none}}
-@media(min-width:901px){.op-ib.yes{padding-right:84px}.op-ib.no{padding-left:84px}}
-.op-sign{margin:clamp(28px,3vw,40px) 0 0;text-align:center;font:italic 400 20px Fraunces,serif;color:var(--gold)}
-@media(max-width:900px){.op-is{grid-template-columns:1fr;gap:12px}.op-stamp{position:relative;left:auto;top:auto;margin:-40px auto -40px;width:104px;height:104px}.op-stamp b{font-size:24px}}
+.hm-bf{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hm-bb{border-radius:30px;padding:clamp(24px,3.4vw,46px)}
+.hm-bb.a{background:var(--paper);color:var(--ink)}
+.hm-bb.b{background:rgba(255,244,220,.06);border:1px solid rgba(255,244,220,.14)}
+.hm-bb h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin-bottom:22px}
+.hm-bb ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.hm-bb li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;font-size:16px;line-height:1.5}
+.hm-bb li b{font-weight:600}
+.hm-bb li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:-1px}
+.hm-bb.a li::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%23FFDC92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.hm-bb.b li{color:rgba(255,244,220,.8)}
+.hm-bb.b li b{color:var(--cream)}
+.hm-bb.b li::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%230F2F2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.hm-stamp{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;z-index:2;border-radius:50%;background:#F08A3E;color:var(--g);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hm-stamp svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:hm-spin 22s linear infinite}
+.hm-stamp text{font:700 11.5px Archivo,sans-serif;letter-spacing:.18em;fill:var(--g)}
+.hm-stamp b{font:italic 500 30px/1 Fraunces,serif;color:var(--cream)}
+@keyframes hm-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hm-stamp svg{animation:none}}
+@media(min-width:901px){.hm-bb.a{padding-right:84px}.hm-bb.b{padding-left:84px}}
+.hm-sign{margin:clamp(28px,3vw,40px) 0 0;text-align:center;font:italic 400 20px Fraunces,serif;color:var(--gold)}
+@media(max-width:900px){.hm-bf{grid-template-columns:1fr;gap:12px}.hm-stamp{position:relative;left:auto;top:auto;margin:-40px auto -40px;width:104px;height:104px}.hm-stamp b{font-size:24px}}
 </style>
-<section class="tp-sec dark on-dark">
+<section class="tp-sec dark on-dark" id="why">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">So, what is Open Trail?</span><h2 class="h2" data-words>Matched, not random.</h2></div>
-      <p class="lead" data-reveal>A travel club for people who'd rather not travel alone, but don't want a random group either. Here's what that means.</p>
+      <div><span class="eyebrow">Why colleges plan with us</span><h2 class="h2" data-words>Good for students. Good for the college.</h2></div>
+      <p class="lead" data-reveal>Every event is planned so both come away with something real, not just a day out.</p>
     </div>
-    <div class="op-is" data-stagger>
-      <div class="op-ib yes">
-        <h3>It is</h3>
+    <div class="hm-bf" data-stagger>
+      <div class="hm-bb a">
+        <h3>For students</h3>
         <ul>
-          <li><span><b>A circle of verified solo travellers,</b> matched by our team from one 2-minute quiz.</span></li>
-          <li><span><b>Balanced groups</b> of women and men, in two age editions: 18–25 and 26–36.</span></li>
-          <li><span><b>A trip planned so people actually talk:</b> shared meals, group plans and a host who breaks the ice.</span></li>
-          <li><span><b>A new batch every week,</b> to mountains, beaches, deserts, forests and cities, in India and abroad.</span></li>
+          <li><span><b>Real contact with industry.</b> They see how the work is done, and meet the people who do it.</span></li>
+          <li><span><b>A chance to be noticed.</b> On a live challenge, the host company names its best students for an interview or internship talk.</span></li>
+          <li><span><b>Teamwork and confidence,</b> from team challenges and outdoor activities with a short talk-through after each one.</span></li>
+          <li><span><b>A certificate for every student,</b> and photos and reels of the trip from our team.</span></li>
         </ul>
       </div>
-      <div class="op-stamp" aria-hidden="true">
-        <svg viewBox="0 0 116 116"><defs><path id="opRing" d="M58 58m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#opRing">MATCHED ✦ NOT RANDOM ✦ MATCHED ✦ NOT RANDOM ✦</textPath></text></svg>
+      <div class="hm-stamp" aria-hidden="true">
+        <svg viewBox="0 0 116 116"><defs><path id="hmRing" d="M58 58m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#hmRing">LEARN ✦ EXPLORE ✦ UNWIND ✦ LEARN ✦ EXPLORE ✦</textPath></text></svg>
         <b>✦</b>
       </div>
-      <div class="op-ib no">
-        <h3>It isn't</h3>
+      <div class="hm-bb b">
+        <h3>For the college</h3>
         <ul>
-          <li><span><b>A dating trip.</b> Nobody is paired up, nothing is scored, and there's no pressure to join anything.</span></li>
-          <li><span><b>A random group tour.</b> You won't share a bus with people nobody has checked.</span></li>
-          <li><span><b>Open to anyone who pays.</b> A person checks every traveller's ID before they're confirmed.</span></li>
-          <li><span><b>A trip you need a plus-one for.</b> Coming alone is the whole point. Bringing a friend is fine too.</span></li>
+          <li><span><b>The paperwork, done.</b> An MOU, bilingual consent forms for every student and a briefing before the trip.</span></li>
+          <li><span><b>Care on the ground.</b> A coordinator throughout, a female coordinator on mixed groups, and rooms shared by gender.</span></li>
+          <li><span><b>Proof afterwards.</b> A short trip report with photos and reels for your records and your website.</span></li>
+          <li><span><b>Industry links for the placement cell.</b> The companies students meet become contacts for the college.</span></li>
         </ul>
       </div>
     </div>
-    <p class="op-sign" data-reveal>See you on the trail. Team Grit &amp; Trail</p>
-  </div>
-</section>
-
-<!-- ================= TWO EDITIONS ================= -->
-<style>
-.op-eds{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.op-ed{position:relative;overflow:hidden;border-radius:30px;padding:clamp(26px,3.4vw,46px);min-height:360px;display:flex;flex-direction:column}
-.op-ed.a{background:#F08A3E;color:var(--g)}
-.op-ed.b{background:var(--g);color:var(--cream)}
-.op-ed .age{font:500 clamp(72px,9vw,140px)/.85 Archivo,sans-serif;letter-spacing:-.06em}
-.op-ed .nm{display:inline-flex;align-self:flex-start;margin-top:18px;font:600 12px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:9px 13px;border-radius:999px;background:rgba(15,47,43,.12)}
-.op-ed.b .nm{background:rgba(255,244,220,.1);color:var(--gold)}
-.op-ed p{margin:auto 0 0;padding-top:28px;font:500 clamp(18px,1.6vw,22px)/1.4 Archivo,sans-serif;letter-spacing:-.015em;max-width:24em}
-.op-ed ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.op-ed li{font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid currentColor;opacity:.85}
-@media(max-width:900px){.op-eds{grid-template-columns:1fr;gap:12px}.op-ed{min-height:0}}
-</style>
-<section class="tp-sec flush">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Two editions</span><h2 class="h2" data-words>Travel with people at your stage of life.</h2></div>
-      <p class="lead" data-reveal>Every Open Trail trip runs in two age editions. The quiz puts you in yours, so the group around you is living the same chapter.</p>
-    </div>
-    <div class="op-eds" data-stagger>
-      <article class="op-ed a"><span class="age">18–25</span><span class="nm">The 18–25 edition</span><p>College, first jobs and first big solo trips. For people who want a fast pace, big plans and a group that's up for anything.</p><ul><li>Balanced women and men</li><li>A woman trip lead</li><li>Single-gender rooms</li></ul></article>
-      <article class="op-ed b"><span class="age">26–36</span><span class="nm">The 26–36 edition</span><p>Careers, busy weeks and friends who've moved away. For people who want a proper break and conversations that go somewhere.</p><ul><li>Balanced women and men</li><li>A woman trip lead</li><li>Single-gender rooms</li></ul></article>
-    </div>
+    <p class="hm-sign" data-reveal>See you on the trail. Team Grit &amp; Trail</p>
   </div>
 </section>
 
@@ -364,45 +347,14 @@
 <section class="places" id="places">
   <div class="wrap pl-grid">
     <div class="pl-head">
-      <span class="eyebrow">Where your circle can go</span>
+      <span class="eyebrow">Study tour ideas</span>
       <h2 class="h2" data-words>Places worth the trip.</h2>
-      <p class="lead" data-reveal>Mountains, beaches, deserts, backwaters, forests and cities, in India and abroad. Every trip starts from a meeting point, so you can join from any city.</p>
-      <a class="btn dark" href="trips.html" data-reveal>See all trips <span class="ar"></span></a>
-      <div class="pl-nav"><button class="ibtn" type="button" data-dir="-1" aria-label="Previous trips"><svg viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ibtn" type="button" data-dir="1" aria-label="Next trips"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <p class="lead" data-reveal>Mountains, beaches, deserts, backwaters, forests and cities, in India and abroad. Every tour is planned around your course, your dates and your group.</p>
+      <a class="btn dark" href="trips.html" data-reveal>See all study tour ideas <span class="ar"></span></a>
+      <div class="pl-nav"><button class="ibtn" type="button" data-dir="-1" aria-label="Previous places"><svg viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ibtn" type="button" data-dir="1" aria-label="Next places"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="pl-list" id="plList"></div>
     <div class="pl-idx" aria-hidden="true"><ol id="plIdx"></ol></div>
-  </div>
-</section>
-
-<!-- ================= UPCOMING BATCHES (built from BATCHES in js/trips.js; removed while it has no future dates) ================= -->
-<style>
-.op-bt{display:grid;gap:10px}
-.op-btc{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:#fff;border-radius:26px;padding:14px 18px 14px 14px}
-.op-btd{display:grid;align-content:center;justify-items:center;height:88px;border-radius:19px;background:var(--g);color:var(--cream);line-height:1}
-.op-btd b{font:600 32px/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--gold)}
-.op-btd span{font:600 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:7px}
-.op-btd small{font-size:11px;opacity:.62;margin-top:4px}
-.op-btb h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em;line-height:1.15}
-.op-btb h3 a{color:inherit;text-decoration:none}
-.op-btb h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.op-btb p{margin:5px 0 0;font-size:14px;color:var(--soft)}
-.op-btb ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.op-btb li{font:600 12px/1 Archivo,sans-serif;letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:var(--bg)}
-.op-btb li.low{background:var(--openT);color:var(--open)}
-@media(max-width:640px){
-  .op-btc{grid-template-columns:72px minmax(0,1fr);padding:12px}
-  .op-btd{height:76px}.op-btd b{font-size:27px}
-  .op-btc .btn{grid-column:1/-1;justify-content:space-between}
-}
-</style>
-<section class="tp-sec flush" id="batches">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Upcoming batches</span><h2 class="h2" data-words>The next trips leaving.</h2></div>
-      <p class="lead" data-reveal>A new batch leaves every week. Hold a seat on WhatsApp, or ask us for other dates.</p>
-    </div>
-    <div class="op-bt" id="btList" data-stagger></div>
   </div>
 </section>
 
@@ -456,74 +408,21 @@
 @media(prefers-reduced-motion:reduce){.rt-card{opacity:1}.rt-fill{transform:none}}
 </style>
 <section class="route on-dark" id="route">
-  <div class="marq" aria-hidden="true"><div class="mt"><span>Mountains ✦ Beaches ✦ Deserts ✦ Backwaters ✦ Forests ✦ Cities ✦ Abroad ✦</span><span>Mountains ✦ Beaches ✦ Deserts ✦ Backwaters ✦ Forests ✦ Cities ✦ Abroad ✦</span></div></div>
+  <div class="marq" aria-hidden="true"><div class="mt"><span>Study tours ✦ Industrial visits ✦ Live challenges ✦ Outdoor learning ✦ Induction ✦ Offsites ✦</span><span>Study tours ✦ Industrial visits ✦ Live challenges ✦ Outdoor learning ✦ Induction ✦ Offsites ✦</span></div></div>
   <div class="rt-pin">
     <div class="wrap">
       <div class="rt-head">
-        <div><span class="eyebrow">How it works</span><h2 class="h2" data-words>How a circle comes together, one stop at a time.</h2></div>
+        <div><span class="eyebrow">How we connect colleges and companies</span><h2 class="h2" data-words>From a college visit to a company shortlist.</h2></div>
         <div class="rt-count"><b aria-hidden="true"><em id="rtNum">01</em> / 05</b><small>Scroll along the route. Each stop lights up as you reach it.</small></div>
       </div>
       <div class="rt-track" id="rtTrack">
         <div class="rt-line"><div class="rt-fill"></div></div>
-        <div class="rt-stop up" style="left:10%"><span class="rt-node">01</span><div class="rt-card"><div class="im"><img src="img/p092.jpg" alt="" loading="lazy"></div><span class="k">Stop 01 · Quiz</span><h3>Take the 2-minute quiz</h3><p>How you travel, what you enjoy and what a good evening looks like.</p></div></div>
-        <div class="rt-stop dn" style="left:30%"><span class="rt-node">02</span><div class="rt-card"><div class="im"><img src="img/p016.jpg" alt="" loading="lazy"></div><span class="k">Stop 02 · Match</span><h3>Get matched, hold your seat</h3><p>We suggest the circle and age edition that fit you. Pay the advance to hold your seat.</p></div></div>
-        <div class="rt-stop up" style="left:50%"><span class="rt-node">03</span><div class="rt-card"><div class="im"><img src="img/p009.jpg" alt="" loading="lazy"></div><span class="k">Stop 03 · Verify</span><h3>Get verified</h3><p>A person checks your ID before you're confirmed. Can't verify you? Full refund.</p></div></div>
-        <div class="rt-stop dn" style="left:70%"><span class="rt-node">04</span><div class="rt-card"><div class="im"><img src="img/p013.jpg" alt="" loading="lazy"></div><span class="k">Stop 04 · Meet</span><h3>Meet your circle</h3><p>The trip's WhatsApp group opens before you leave, plus a women-only chat for the women.</p></div></div>
-        <div class="rt-stop up" style="left:90%"><span class="rt-node">05</span><div class="rt-card"><div class="im"><img src="img/p025.jpg" alt="" loading="lazy"></div><span class="k">Stop 05 · Go</span><h3>Travel, then take it home</h3><p>A woman trip lead comes on every trip. Afterwards, your goodies arrive at your door.</p></div></div>
+        <div class="rt-stop up" style="left:10%"><span class="rt-node">01</span><div class="rt-card"><div class="im"><img src="img/p092.jpg" alt="" loading="lazy"></div><span class="k">Stop 01 · Plan</span><h3>Tell us the course</h3><p>Course, semester and what students should learn. We match a place and a company.</p></div></div>
+        <div class="rt-stop dn" style="left:30%"><span class="rt-node">02</span><div class="rt-card"><div class="im"><img src="img/p016.jpg" alt="" loading="lazy"></div><span class="k">Stop 02 · Visit</span><h3>Students meet the company</h3><p>A guided visit. The host company sets the group a real problem.</p></div></div>
+        <div class="rt-stop up" style="left:50%"><span class="rt-node">03</span><div class="rt-card"><div class="im"><img src="img/p009.jpg" alt="" loading="lazy"></div><span class="k">Stop 03 · Challenge</span><h3>Teams get to work</h3><p>Small teams work on it during the trip, with our coordinator on hand.</p></div></div>
+        <div class="rt-stop dn" style="left:70%"><span class="rt-node">04</span><div class="rt-card"><div class="im"><img src="img/p013.jpg" alt="" loading="lazy"></div><span class="k">Stop 04 · Pitch</span><h3>Pitch on the last day</h3><p>Teams present their ideas. The company gives feedback.</p></div></div>
+        <div class="rt-stop up" style="left:90%"><span class="rt-node">05</span><div class="rt-card"><div class="im"><img src="img/p025.jpg" alt="" loading="lazy"></div><span class="k">Stop 05 · Shortlist</span><h3>The best get noticed</h3><p>The company names its best students for an interview or internship talk.</p></div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WHO YOU TRAVEL WITH (who gets in, women first, no pressure) ================= -->
-<style>
-.op-gate{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px clamp(30px,5vw,80px);align-items:center}
-.op-gate .h2{max-width:11em}
-.op-gate .lead{max-width:30em}
-.op-chk{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
-.op-chk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,244,220,.06);border:1px solid rgba(255,244,220,.1)}
-.op-chk .i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--g)}
-.op-chk .i svg{width:18px;height:18px}
-.op-chk b{display:block;font:600 16px/1.25 Archivo,sans-serif;color:var(--cream)}
-.op-chk small{display:block;font-size:14px;color:rgba(255,244,220,.7)}
-.op-gate .rf{display:inline-flex;margin-top:22px;padding:12px 16px;border-radius:14px;background:#F08A3E;color:var(--g);font:600 15px Archivo,sans-serif}
-.op-file{position:relative;background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(22px,2.6vw,32px);transform:rotate(2deg);box-shadow:0 30px 70px rgba(0,0,0,.3)}
-.op-file::before{content:"";position:absolute;left:28px;right:28px;top:-10px;height:20px;border-radius:12px 12px 0 0;background:rgba(255,253,248,.55)}
-.op-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-bottom:16px;border-bottom:1px dashed var(--line)}
-.op-ft span:last-child{color:var(--campus)}
-.op-fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.op-fr i{font-style:normal;font:600 13px Archivo,sans-serif;color:var(--campus)}
-.op-fr .bar{display:block;height:9px;width:62%;border-radius:999px;background:var(--bg);margin-top:6px}
-.op-fv{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
-.op-fv b{font:600 15px Archivo,sans-serif}
-.op-stmp{font:700 13px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--campus);border:2px solid var(--campus);border-radius:10px;padding:9px 12px;transform:rotate(-8deg)}
-.op-fn{margin:16px 0 0;font-size:12px;color:var(--soft)}
-@media(max-width:900px){.op-gate{grid-template-columns:1fr}.op-file{transform:rotate(1deg);margin:10px 6px 0}}
-.op-gfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
-.op-gfoot .rf{margin:0}
-</style>
-<section class="tp-sec dark on-dark" id="who">
-  <div class="wrap op-gate">
-    <div>
-      <span class="eyebrow">Who you'll travel with</span>
-      <h2 class="h2" data-words>“Who else is going?” We answer that first.</h2>
-      <p class="lead" data-reveal>It's the first thing most people ask, women especially. Not everyone gets in: a person on our team checks every traveller by hand before they're confirmed. Not a bot glancing at a selfie.</p>
-      <ul class="op-chk" data-stagger>
-        <li><span class="i"><svg viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="7.5" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 9h3.5M11.5 12h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><b>Government ID, checked by hand</b><small>Real, current and yours, read by one person on our team.</small></span></li>
-        <li><span class="i"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 6V4.5h5V6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span><b>LinkedIn or socials</b><small>The person online is the person on the ID.</small></span></li>
-        <li><span class="i"><svg viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 17.5c.8-3.4 3-5.2 5.5-5.2s4.7 1.8 5.5 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Women first</b><small>A woman trip lead, single-gender rooms and a women-only chat before you leave.</small></span></li>
-        <li><span class="i"><svg viewBox="0 0 20 20"><circle cx="7" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>Balanced, and your age</b><small>A mix of women and men, in the 18–25 or the 26–36 edition.</small></span></li>
-        <li><span class="i"><svg viewBox="0 0 20 20"><path d="M10 16.5s-6-3.6-6-8A3.3 3.3 0 0 1 10 6.6a3.3 3.3 0 0 1 6 1.9c0 4.4-6 8-6 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span><b>No pressure, ever</b><small>Nobody is paired up and nothing is compulsory. Join what you like.</small></span></li>
-      </ul>
-      <div class="op-gfoot" data-reveal><p class="rf">Can't verify you? Every rupee of your advance comes back.</p><a class="btn" href="safety.html">Read our safety rules <span class="ar"></span></a></div>
-    </div>
-    <div class="op-file" data-reveal aria-label="Example of a traveller check, with details hidden">
-      <div class="op-ft"><span>Traveller file · hidden</span><span>✦ Checked by hand</span></div>
-      <div class="op-fr"><span>Government ID<span class="bar"></span></span><i>✓ Real and current</i></div>
-      <div class="op-fr"><span>LinkedIn or socials<span class="bar" style="width:48%"></span></span><i>✓ Same person</i></div>
-      <div class="op-fr"><span>Age edition<span class="bar" style="width:34%"></span></span><i>✓ Matches the ID</i></div>
-      <div class="op-fv"><b>Verdict</b><span class="op-stmp">Confirmed</span></div>
-      <p class="op-fn">An example only. We never publish anyone's documents.</p>
     </div>
   </div>
 </section>
@@ -578,7 +477,7 @@
 <section class="tp-sec flush" id="reels">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">On Instagram</span><h2 class="h2" data-words>See a trip before you go.</h2></div>
+      <div><span class="eyebrow">On Instagram</span><h2 class="h2" data-words>See a trip before you plan one.</h2></div>
       <div><p class="lead" data-reveal>Real trips, filmed by our team.</p><a class="btn dark" href="https://instagram.com/gritandtrail" target="_blank" rel="noopener" data-reveal style="margin-top:18px">Follow @gritandtrail <span class="ar"></span></a></div>
     </div>
     <div class="op-rl" id="rlList" data-stagger></div>
@@ -646,72 +545,7 @@
     </div>
     <div class="rv-foot">
       <p class="note">Five-star Google reviews from travellers on our team’s trips.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= QUIZ ================= -->
-<style>
-.op-qz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px clamp(30px,5vw,80px);align-items:start}
-.op-qz .lead{max-width:24em}
-.op-qnote{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.op-qnote span{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,244,220,.18);border-radius:999px;padding:9px 14px;font-size:14px;color:rgba(255,244,220,.85)}
-.op-qnote span::before{content:"";width:7px;height:7px;border-radius:50%;background:#F08A3E}
-.op-qc{background:var(--paper);color:var(--ink);border-radius:30px;padding:clamp(22px,3.2vw,42px);min-height:440px;display:flex;flex-direction:column}
-.op-qtop{display:flex;align-items:center;gap:16px;margin-bottom:26px}
-.op-qn{font:600 13px Archivo,sans-serif;white-space:nowrap;color:var(--soft)}
-.op-qbar{flex:1;height:6px;border-radius:999px;background:var(--bg);overflow:hidden}
-.op-qbar i{display:block;height:100%;width:0;background:#F08A3E;border-radius:inherit;transition:width .6s var(--ease)}
-.op-qs{border:0;margin:0;padding:0;min-width:0}
-.op-qs[hidden]{display:none}
-.op-qs legend{padding:0;font:500 clamp(24px,2.5vw,34px)/1.18 Archivo,sans-serif;letter-spacing:-.03em;outline:none}
-.op-qs .hint{margin:10px 0 0;font-size:14px;color:var(--soft)}
-.op-qo{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.op-qo label{position:relative;cursor:pointer}
-.op-qo input{position:absolute;opacity:0;width:1px;height:1px}
-.op-qo span{display:inline-flex;align-items:center;min-height:50px;padding:12px 20px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font:500 15px/1.3 Poppins,sans-serif;transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
-.op-qo label:hover span{border-color:var(--g)}
-.op-qo input:checked+span{background:var(--g);border-color:var(--g);color:var(--cream)}
-.op-qo input:focus-visible+span{outline:3px solid #F08A3E;outline-offset:2px}
-.op-qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.op-qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px}
-.op-qback{border:0;background:none;padding:10px 0;font:500 15px Poppins,sans-serif;color:var(--soft);cursor:pointer}
-.op-qback:hover{color:var(--ink)}
-.op-qback[disabled]{visibility:hidden}
-.op-qerr{margin:12px 0 0;font-size:13px;color:var(--open);min-height:1.2em}
-.op-qr[hidden]{display:none}
-.op-qr .ed{display:inline-flex;font:600 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--open);background:var(--openT);padding:8px 12px;border-radius:999px}
-.op-qr h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.035em;line-height:1.1;margin-top:16px}
-.op-qr p{margin:12px 0 0;color:var(--soft)}
-.op-qr ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.op-qr li{background:var(--bg);border-radius:999px;padding:8px 13px;font-size:13px}
-.op-qr .tp-btns{margin-top:26px}
-.op-nojs{margin:0;font-size:15px}
-.op-qask{margin:26px 0 0;max-width:24em;font-size:15px;color:rgba(255,244,220,.75)}
-.op-qask a{color:var(--gold);font-weight:600}
-@media(max-width:900px){.op-qz{grid-template-columns:1fr}.op-qc{min-height:0}}
-@media(max-width:520px){.op-qf{grid-template-columns:1fr}.op-qo{gap:8px}.op-qo span{min-height:46px;padding:10px 16px;font-size:14px}}
-</style>
-<section class="tp-sec dark on-dark" id="quiz">
-  <div class="wrap op-qz">
-    <div>
-      <span class="eyebrow">The 2-minute quiz</span>
-      <h2 class="h2" data-words>Find your circle.</h2>
-      <p class="lead" data-reveal>Eight quick questions. Our team reads every answer and replies on WhatsApp with the circle, age edition and dates that fit you.</p>
-      <div class="op-qnote" data-stagger><span>No sign-up</span><span>Answers go only to us</span><span>Nothing to pay yet</span></div>
-      <p class="op-qask" id="ask" data-reveal>Already know where you want to go? <a href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20dates%20and%20a%20price%20for%20a%20trip." target="_blank" rel="noopener">WhatsApp us</a> and we'll send dates and a price.</p>
-    </div>
-    <div class="op-qc" data-reveal>
-      <form class="op-quiz" novalidate>
-        <p class="op-nojs">Prefer to just chat? <a href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20join%20an%20Open%20Trail%20circle." target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
-      </form>
-      <div class="op-qr" hidden aria-live="polite">
-        <span class="ed"></span>
-        <h3></h3>
-        <p class="op-qwhy"></p>
-        <ul></ul>
-        <div class="tp-btns"><a class="btn dark op-send" href="#" target="_blank" rel="noopener">Send my answers on WhatsApp <span class="ar"></span></a><button class="btn plain op-again" type="button">Start again</button></div>
-      </div>
+      <div class="cols"><span class="cap">15+ partner colleges, including</span><span class="c"><b>SVC</b>Sadhu Vaswani Autonomous College</span><span class="c"><b>BSSS</b>The Bhopal School of Social Sciences</span><span class="c"><b>ABES</b>ABES Engineering College</span></div>
     </div>
   </div>
 </section>
@@ -736,28 +570,28 @@
 </style>
 <section class="tp-sec flush" id="faq">
   <div class="wrap">
-    <div class="op-fh"><span class="eyebrow">Asked in our DMs</span><h2 class="h2" data-words>The questions everyone asks.</h2></div>
+    <div class="op-fh"><span class="eyebrow">Asked by colleges and companies</span><h2 class="h2" data-words>The questions we hear most.</h2></div>
     <div class="op-fl" data-stagger>
-      <details class="op-fq" open><summary><span>Is this a dating trip?</span><b class="op-pm" aria-hidden="true"></b></summary><p>No. We match people who'll get along as travel mates. Nobody is paired up, nothing is scored, and who you keep talking to afterwards is up to you.</p></details>
-      <details class="op-fq"><summary><span>Who are the other travellers?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Solo travellers and pairs of friends in your age edition. Everyone takes the same quiz, and a person checks every traveller's ID before they're confirmed.</p></details>
-      <details class="op-fq"><summary><span>How are women looked after?</span><b class="op-pm" aria-hidden="true"></b></summary><p>A women-only group chat before you leave, single-gender rooms, a woman trip lead on every trip and a host from the first day to the last. Our rules are written down on the <a href="safety.html">Safety page</a>.</p></details>
-      <details class="op-fq"><summary><span>What's the age bracket?</span><b class="op-pm" aria-hidden="true"></b></summary><p>There are two editions: 18–25 and 26–36. Outside that range? Send us your quiz answers anyway and we'll suggest a trip that fits.</p></details>
-      <details class="op-fq"><summary><span>What if I have to cancel?</span><b class="op-pm" aria-hidden="true"></b></summary><p>30 or more days before departure: your advance is refunded in full. 15–29 days: half the advance. Under 15 days: no refund. You can pass your seat to someone else until 7 days before. <a href="safety.html">See the refund rules</a>.</p></details>
+      <details class="op-fq" open><summary><span>What can you plan for our college?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Study tours in India or abroad, industrial visits (with a live challenge from the host company if you like), campus team days, weekend camps, fun learning trips and induction programmes for new MBA and BBA batches. Everything is planned on request, around your course and your dates. <a href="colleges.html">See what we run for colleges</a>.</p></details>
+      <details class="op-fq"><summary><span>What paperwork does the college get?</span><b class="op-pm" aria-hidden="true"></b></summary><p>An MOU with the college, bilingual consent forms for every student with medical details, and a briefing before the trip. Afterwards, a certificate for every student and a short trip report with photos and reels.</p></details>
+      <details class="op-fq"><summary><span>How are students looked after?</span><b class="op-pm" aria-hidden="true"></b></summary><p>A coordinator stays with the group throughout, with a female coordinator on mixed groups. Rooms are always shared by gender, and faculty get regular updates while the group travels. <a href="safety.html">Read our safety rules</a>.</p></details>
+      <details class="op-fq"><summary><span>How do companies work with you?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Four ways: host students and set them a real problem, sponsor a challenge across our partner colleges, book an outdoor programme for your new freshers, or plan a team offsite, reward trip or workation. <a href="companies.html">See what we run for companies</a>.</p></details>
+      <details class="op-fq"><summary><span>What if a student has to cancel?</span><b class="op-pm" aria-hidden="true"></b></summary><p>30 or more days before departure: their advance is refunded in full. 15–29 days: half the advance. Under 15 days: no refund. Their seat can pass to another student until 7 days before. <a href="safety.html#refunds">See the refund rules</a>.</p></details>
     </div>
     <p class="op-fmore"><a class="btn dark" href="faq.html">See all questions <span class="ar"></span></a></p>
   </div>
 </section>
 
-<!-- ================= FOR COLLEGES & COMPANIES (their own page) ================= -->
-<section class="tp-sec flush" id="colleges-companies">
+<!-- ================= PLAN WITH US (two doors) ================= -->
+<section class="tp-sec flush" id="plan">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">For colleges &amp; companies</span><h2 class="h2" data-words>Planning for a college or a company?</h2></div>
-      <p class="lead" data-reveal>The same team also plans study tours and industrial visits for colleges, and workations, reward trips and offsites for companies. Every plan is made on request.</p>
+      <div><span class="eyebrow">Plan with us</span><h2 class="h2" data-words>Where do you want to start?</h2></div>
+      <p class="lead" data-reveal>Every plan is made on request. Tell us about your group and we'll send a proposal on WhatsApp.</p>
     </div>
     <div class="tp-oth" data-stagger>
-      <a class="tp-ocard" href="colleges-companies.html#campus"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">For colleges and schools</span><h3>Campus Trail</h3><p>Study tours, industrial visits and outdoor learning, planned around your course.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="tp-ocard" href="colleges-companies.html#work"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">For companies and teams</span><h3>Work Trail</h3><p>Workations, reward trips and team offsites, with one GST invoice.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="colleges.html"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Trips · visits · induction</span><h3>For colleges</h3><p>Learning trips and events planned around your course, with the paperwork done.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="companies.html"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">Freshers · challenges · offsites</span><h3>For companies</h3><p>Meet good students early, welcome your freshers, and give your team a proper break.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
     </div>
   </div>
 </section>
@@ -781,26 +615,29 @@
       </div>
     </div>
     <div class="ft-cols">
-      <nav class="ft-col" aria-label="Open Trail">
-        <h3>Open Trail</h3>
-        <a href="trips.html">All trips</a>
-        <a href="index.html#quiz">Take the quiz</a>
+      <nav class="ft-col" aria-label="For colleges">
+        <h3>For colleges</h3>
+        <a href="colleges.html">Trips, visits and induction</a>
+        <a href="colleges.html#challenge">Industry challenges</a>
+        <a href="trips.html">Study tour ideas</a>
         <a href="faq.html">Questions</a>
-        <a href="safety.html">Safety and refunds</a>
+      </nav>
+      <nav class="ft-col" aria-label="For companies">
+        <h3>For companies</h3>
+        <a href="companies.html">Fresher programmes</a>
+        <a href="companies.html#host">Host students</a>
+        <a href="companies.html#offsites">Offsites and workations</a>
       </nav>
       <nav class="ft-col" aria-label="Company">
-        <h3>Company</h3>
+        <h3>Grit &amp; Trail</h3>
         <a href="about.html">About us</a>
-        <a href="colleges-companies.html">For Colleges &amp; Companies</a>
+        <a href="safety.html">Safety and refunds</a>
+        <a href="https://instagram.com/gritandtrail" target="_blank" rel="noopener">Instagram @gritandtrail</a>
       </nav>
       <div class="ft-col">
         <h3>Contact</h3>
         <a href="tel:+917023554889">+91 70235 54889</a>
         <a href="https://wa.me/917023554889" target="_blank" rel="noopener">WhatsApp, 9&nbsp;AM&nbsp;–&nbsp;9&nbsp;PM</a>
-      </div>
-      <div class="ft-col">
-        <h3>Follow</h3>
-        <a href="https://instagram.com/gritandtrail" target="_blank" rel="noopener">Instagram @gritandtrail</a>
       </div>
     </div>
     <div class="ft-base">
@@ -814,7 +651,7 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<a class="wa-float" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20something%20for%20my%20college%20or%20company." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
@@ -822,7 +659,7 @@
 <script src="js/trips.js"></script>
 <script src="js/trail.js"></script>
 <script>
-/* Build the trip cards, batches and reels before site.js wires up images and reveals */
+/* Build the study tour cards and reels before site.js wires up images and reveals */
 (() => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ARR = '<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -830,35 +667,18 @@ const PIN = '<svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5
 const img = (t, cls = '') => `<img class="${cls}" src="${esc(t.img)}" ${t.fb ? `data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" loading="lazy">`;
 
 /* destinations: a mix that shows every kind of place, not only mountains */
-const pick = ['chitkul','goa','manali','jaisalmer','chopta','kerala','mcleodganj','vietnam','jibhi','bali'];
-const trips = pick.map(id => TRIPS.find(t => t.id === id));
+const pick = ['chitkul','goa','manali','jaisalmer','chopta','kerala','meghalaya','varanasi','auli','singapore'];
+const trips = pick.map(id => TRIPS.find(t => t.id === id)).filter(Boolean);
 document.getElementById('plList').innerHTML = trips.map((t, i) => `
   <article class="dc" id="trip-${t.id}" data-i="${i}">
     <div class="im">${img(t)}</div>
     <div class="bd">
-      <div class="tg"><span class="pr ${t.price ? '' : 'req'}">${t.price ? esc(t.price) : 'Price on request'}</span></div>
+      <div class="tg"><span class="pr req">${esc(t.kind)} · planned on request</span></div>
       <div><h3>${esc(t.name)}</h3><div class="meta">${PIN}${esc(t.where)}${t.days ? ' · ' + esc(t.days) : ''}</div></div>
-      <a class="ibtn" href="trip.html?id=${t.id}" aria-label="See the ${esc(t.name)} trip">${ARR}</a>
+      <a class="ibtn" href="trip.html?id=${t.id}" aria-label="See the ${esc(t.name)} study tour">${ARR}</a>
     </div>
   </article>`).join('');
 document.getElementById('plIdx').innerHTML = trips.map((t, i) => `<li><button type="button" data-i="${i}" class="${i ? '' : 'on'}"><i>${String(i + 1).padStart(2, '0')}</i>${esc(t.name.split(/,| &/)[0])}</button></li>`).join('');
-
-/* upcoming batches (BATCHES in js/trips.js): future dates only, soonest first; no dates, no section */
-const today = new Date(); today.setHours(0, 0, 0, 0);
-const bt = (window.BATCHES || []).map(b => ({ ...b, t: TRIPS.find(x => x.id === b.trip), d: new Date(b.date + 'T00:00:00') }))
-  .filter(b => b.t && !isNaN(b.d) && b.d >= today).sort((x, y) => x.d - y.d).slice(0, 6);
-if (!bt.length) document.getElementById('batches').remove();
-else document.getElementById('btList').innerHTML = bt.map(b => {
-  const day = b.d.getDate(), mon = b.d.toLocaleString('en-GB', { month: 'short' }), wd = b.d.toLocaleString('en-GB', { weekday: 'short' });
-  const full = b.seats === 0;
-  const msg = `Hi Grit & Trail, I'd like to ${full ? 'join the waitlist for' : 'hold a seat on'} ${b.t.name} leaving ${day} ${mon}${b.edition ? ' (' + b.edition + ' edition)' : ''}.`;
-  const seats = b.seats == null ? '' : `<li class="${b.seats <= 3 ? 'low' : ''}">${full ? 'Full' : b.seats + (b.seats === 1 ? ' seat left' : ' seats left')}</li>`;
-  return `<article class="op-btc">
-    <div class="op-btd"><b>${day}</b><span>${mon}</span><small>${wd}</small></div>
-    <div class="op-btb"><h3><a href="trip.html?id=${b.t.id}">${esc(b.t.name)}</a></h3><p>${esc(b.t.where)}${b.t.days ? ' · ' + esc(b.t.days) : ''}${b.t.start ? ' · from ' + esc(b.t.start) : ''}</p>${b.edition || seats ? `<ul>${b.edition ? `<li>${esc(b.edition)} edition</li>` : ''}${seats}</ul>` : ''}</div>
-    <a class="btn dark sm" href="https://wa.me/917023554889?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${full ? 'Join the waitlist' : 'Hold my seat'} <span class="ar"></span></a>
-  </article>`;
-}).join('');
 
 /* Instagram reels (REELS in js/trips.js): each cover links to the reel; no reels, no section */
 const rl = (window.REELS || []).filter(r => r.url && r.img).slice(0, 8);
@@ -991,92 +811,6 @@ mm.add('(max-width:980px)', () => {
   gsap.fromTo('.rt-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#rtTrack', start: 'top 60%', end: 'bottom 60%', scrub: .6 } });
   stops.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 62%', end: 'bottom 62%', onEnter: () => setStop(i), onEnterBack: () => setStop(i) }));
 });
-})();
-</script>
-<script>
-/* Open Trail quiz: one question at a time, then the answers go to WhatsApp. No backend, no scoring shown. */
-(() => {
-const form = document.querySelector('.op-quiz'); if (!form) return;
-const card = form.closest('.op-qc'), res = card.querySelector('.op-qr');
-const motion = window.GT && GT.motion && window.gsap;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const Q = [
-  { k: 'age', q: 'How old are you?', hint: 'This decides your age edition.', o: ['18–25', '26–36', 'Another age'] },
-  { k: 'you', q: 'You are…', hint: 'We ask so rooms stay single-gender and groups stay balanced.', o: ['A woman', 'A man', 'Prefer not to say'] },
-  { k: 'with', q: 'Coming on your own or with a friend?', o: ['On my own', 'With a friend'] },
-  { k: 'place', q: 'Where are you happiest?', o: ['Mountains', 'Beaches', 'Deserts', 'Forests & backwaters', 'Cities & heritage', 'Abroad', 'Anywhere new'] },
-  { k: 'pace', q: 'Your pace on a trip?', o: ['Slow mornings, long chats', 'Every viewpoint, every trail', 'A bit of both'] },
-  { k: 'dinner', q: 'At a group dinner, you’re usually…', o: ['Telling the stories', 'Asking the questions', 'Planning tomorrow', 'Happy just listening'] },
-  { k: 'evening', q: 'Your kind of evening?', o: ['A bonfire and music', 'A quiet café', 'A night market', 'Stars and silence'] },
-  { k: 'when', q: 'When could you go?', o: ['This month', 'Next month', 'In 2–3 months', 'Not sure yet'] }
-];
-const N = Q.length;
-form.innerHTML = `<div class="op-qtop"><span class="op-qn" aria-live="polite"></span><span class="op-qbar" aria-hidden="true"><i></i></span></div>` +
-  Q.map((x, i) => `<fieldset class="op-qs" data-i="${i}" ${i ? 'hidden' : ''}><legend tabindex="-1">${esc(x.q)}</legend>${x.hint ? `<p class="hint">${esc(x.hint)}</p>` : ''}<div class="op-qo">${x.o.map(o => `<label><input type="radio" name="${x.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join('') +
-  `<fieldset class="op-qs" data-i="${N}" hidden><legend tabindex="-1">Last thing: who should we reply to?</legend><p class="hint">We'll reply on WhatsApp, usually the same day.</p><div class="op-qf"><label class="fld"><span>Your name</span><input name="name" autocomplete="name" placeholder="Your name"></label><label class="fld"><span>Your city</span><input name="city" autocomplete="address-level2" placeholder="e.g. Mumbai"></label></div><p class="op-qerr" aria-live="polite"></p></fieldset>` +
-  `<div class="op-qnav"><button class="op-qback" type="button" disabled>← Back</button><button class="btn dark op-qnext" type="submit">Next <span class="ar"></span></button></div>`;
-const steps = [...form.querySelectorAll('.op-qs')];
-const lab = form.querySelector('.op-qn'), bar = form.querySelector('.op-qbar i');
-const back = form.querySelector('.op-qback'), next = form.querySelector('.op-qnext');
-const ar = next.querySelector('.ar'); const ref = document.querySelector('.btn .ar svg'); if (ref) ar.innerHTML = ref.parentNode.innerHTML;
-const nextLabel = t => { next.firstChild.textContent = t + ' '; };
-let at = 0;
-const val = k => { const x = form.elements[k]; return x ? (x.value || '').trim() : ''; };
-const show = (i, focus = true) => {
-  const prev = steps[at]; at = i;
-  const cur = steps[i];
-  const swap = () => { steps.forEach(s => s.hidden = s !== cur); if (focus) cur.querySelector('legend').focus({ preventScroll: true }); };
-  if (motion && prev !== cur) gsap.to(prev, { opacity: 0, x: -24, duration: .22, ease: 'power2.in', onComplete: () => { prev.style.opacity = ''; prev.style.transform = ''; swap(); gsap.fromTo(cur, { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out', clearProps: 'opacity,transform' }); } });
-  else swap();
-  lab.textContent = i < N ? `Question ${i + 1} of ${N}` : 'Last step';
-  bar.style.width = (i / N * 100) + '%';
-  back.disabled = i === 0;
-  nextLabel(i < N ? 'Next' : 'See my circle');
-};
-/* a tap or click moves on by itself; arrow keys only change the choice, and Enter or Next moves on */
-form.addEventListener('click', e => {
-  if (e.target.type !== 'radio' || !e.detail) return;
-  const i = +e.target.closest('.op-qs').dataset.i;
-  if (i === at && i < N) setTimeout(() => { if (at === i) show(i + 1); }, motion ? 320 : 120);
-});
-back.addEventListener('click', () => { if (at > 0) show(at - 1); });
-const err = form.querySelector('.op-qerr');
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  if (at < N) {
-    if (!val(Q[at].k)) { lab.textContent = 'Pick one to carry on'; return; }
-    show(at + 1); return;
-  }
-  if (!val('name')) { err.textContent = 'Please add your name so we know who to reply to.'; form.elements.name.focus(); return; }
-  err.textContent = '';
-  finish();
-});
-const finish = () => {
-  const a = Object.fromEntries(Q.map(x => [x.k, val(x.k) || 'Skipped']));
-  const name = val('name'), city = val('city');
-  const inEd = a.age === '18–25' || a.age === '26–36';
-  res.querySelector('.ed').textContent = inEd ? `${a.age} edition` : 'Let’s talk';
-  res.querySelector('h3').textContent = inEd ? `${name}, you’d fit our ${a.age} circle.` : `${name}, let’s find what fits.`;
-  res.querySelector('.op-qwhy').textContent = inEd
-    ? `Send us your answers and our team will reply on WhatsApp with ${({ Mountains: 'mountain trips', Beaches: 'beach trips', Deserts: 'desert trips', 'Forests & backwaters': 'forest and backwater trips', 'Cities & heritage': 'city and heritage trips', Abroad: 'trips abroad' })[a.place] || 'trips'}, dates and prices that suit you. Nothing is booked until you say so.`
-    : 'Our circles are for ages 18–36. Send us your answers anyway and we’ll suggest a trip that suits you.';
-  res.querySelector('ul').innerHTML = Q.map(x => `<li>${esc(a[x.k])}</li>`).join('');
-  const msg = [
-    `Hi Grit & Trail, I took the Open Trail quiz.`,
-    `Name: ${name}` + (city ? ` (${city})` : ''),
-    ...Q.map(x => `${x.q.replace(/[?…]+$/, '')}: ${a[x.k]}`),
-    `Which circle fits me, and what are the next dates?`
-  ].join('\n');
-  res.querySelector('.op-send').href = GT.wa(msg);
-  bar.style.width = '100%';
-  form.hidden = true; res.hidden = false;
-  if (motion) gsap.fromTo(res.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .07, clearProps: 'opacity,transform' });
-  res.querySelector('h3').setAttribute('tabindex', '-1'); res.querySelector('h3').focus({ preventScroll: true });
-};
-res.querySelector('.op-again').addEventListener('click', () => {
-  form.reset(); res.hidden = true; form.hidden = false; show(0);
-});
-show(0, false);
 })();
 </script>
 </body>

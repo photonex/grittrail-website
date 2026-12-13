@@ -1,23 +1,22 @@
 /* Grit & Trail v2: trip cards, trail and place filters, trip teasers, the single-trip page and step lines.
    Load after trips.js and before site.js: everything is built straight away so site.js can wire image
    fallbacks and reveals; anything interactive starts once site.js is ready.
-   - .tp-grid[data-trail]       trip cards; data-trail is open | campus | work | all (data-ids picks trips)
-   - .tp-tsw[data-for]          trail switch (All, Open, Campus, Work) for an "all" grid
+   - .tp-grid[data-trail]       trip cards; data-trail is campus | work | all (data-ids picks trips)
+   - .tp-tsw[data-for]          switch (All, Colleges, Companies) for an "all" grid (not used on any page now)
    - .tp-flt[data-for]          filter by kind of place
    - .tp-teaser[data-trail]     short "where this trail goes" box on a trail page, linking to trips.html
-   - #tripPage                  trip.html: one trip, picked by ?id=, with its day-by-day plan */
+   - #tripPage                  trip.html: one study tour idea, picked by ?id=, with its day-by-day plan */
 (() => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa = t => 'https://wa.me/917023554889?text=' + encodeURIComponent(t);
 const ARR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>';
 const KINDS = ['Mountains','Beaches','Deserts','Backwaters','Forests','Cities','Abroad'];
-const TRAILS = ['open','campus','work'];
-const WORD = { open:'Explore', campus:'Learn', work:'Unwind' };
+const TRAILS = ['campus','work'];
+const WORD = { campus:'Learn', work:'Unwind' };
 const ASK = {
-  open: "Hi Grit & Trail, I'd like to join the {trip} trip on Open Trail. What are the next dates?",
   campus: "Hi Grit & Trail, we'd like a proposal for a study tour to {trip} for our students.",
-  work: "Hi Grit & Trail, I'd like to plan a workation or team trip to {trip}.",
+  work: "Hi Grit & Trail, I'd like to plan an offsite or workation for my team in {trip}.",
   all: "Hi Grit & Trail, I'd like details for the {trip} trip."
 };
 const byId = id => TRIPS.find(t => t.id === id);
@@ -31,7 +30,7 @@ const card = (t, k) => `
   <article class="tp-card" data-kind="${esc(t.kind)}" data-trails="${t.trails.join(' ')}">
     <a class="tp-im" href="${link(t, k)}" tabindex="-1" aria-hidden="true">${imgTag(t)}</a>
     <div class="tp-bd">
-      <div class="tp-tg"><span class="tag ${TRAILS.includes(k) ? k : 'any'}">${esc(t.kind)}</span><span class="tp-pr ${t.price ? '' : 'req'}">${t.price ? esc(t.price) : 'Price on request'}</span></div>
+      <div class="tp-tg"><span class="tag ${TRAILS.includes(k) ? k : 'any'}">${esc(t.kind)}</span><span class="tp-pr ${t.price ? '' : 'req'}">${t.price ? esc(t.price) : 'Planned on request'}</span></div>
       <h3><a href="${link(t, k)}">${esc(t.name)}</a></h3>
       <div class="tp-meta">${PIN}<span>${esc(t.where)}${t.days ? ' · ' + esc(t.days) : ''}</span></div>
       ${k === 'all' ? `<div class="tp-on"><span class="tp-sr">Runs on </span>${t.trails.map(x => `<span class="tp-dot ${x}">${TRAIL_NAMES[x].replace(' Trail', '')}</span>`).join('')}</div>` : ''}
@@ -74,48 +73,47 @@ document.querySelectorAll('.tp-teaser[data-trail]').forEach(box => {
     <div class="tp-tz-in">
       <span class="eyebrow">${box.dataset.label || 'Where ' + TRAIL_NAMES[k] + ' goes'}</span>
       <h2 class="h2"><span class="tp-tz-n">${list.length}</span> places. Every itinerary on its own page.</h2>
-      <p class="lead">${kinds.join(' · ')}. Each trip has its price, day-by-day plan and what's included.</p>
-      <div class="tp-btns"><a class="btn dark" href="trips.html">See all trips <span class="ar"></span></a></div>
+      <p class="lead">${kinds.join(' · ')}. Each one has its own page, with the day-by-day plan where we have it.</p>
+      <div class="tp-btns"><a class="btn dark" href="trips.html">See all study tour ideas <span class="ar"></span></a></div>
     </div>
-    <ul class="tp-tz-row">${list.slice(0, 4).map(t => `<li><a href="${link(t, k)}">${imgTag(t)}<span><b>${esc(t.name)}</b><small>${t.price ? esc(t.price) : 'Price on request'}</small></span></a></li>`).join('')}</ul>`;
+    <ul class="tp-tz-row">${list.slice(0, 4).map(t => `<li><a href="${link(t, k)}">${imgTag(t)}<span><b>${esc(t.name)}</b><small>${t.price ? esc(t.price) : 'Planned on request'}</small></span></a></li>`).join('')}</ul>`;
 });
 
-/* ---------- trip.html: one trip ---------- */
+/* ---------- trip.html: one study tour idea ---------- */
 const page = document.getElementById('tripPage');
 if (page) {
-  /* only Open Trail trips have pages; college and company trips are planned on request */
+  /* only places marked for colleges have pages */
   const found = byId(params.get('id'));
-  const t = found && found.trails.includes('open') ? found : null;
+  const t = found && found.trails.includes('campus') ? found : null;
   if (!t) {
-    page.innerHTML = `<section class="tp-hero on-dark ti-miss"><div class="wrap"><ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Trips</a></li></ol><h1 class="tp-title">We couldn't find that trip.</h1><div class="tp-btns" style="margin-top:28px"><a class="btn" href="trips.html">See all trips <span class="ar"></span></a></div></div></section>`;
+    page.innerHTML = `<section class="tp-hero on-dark ti-miss"><div class="wrap"><ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Study tours</a></li></ol><h1 class="tp-title">We couldn't find that study tour.</h1><div class="tp-btns" style="margin-top:28px"><a class="btn" href="trips.html">See study tour ideas <span class="ar"></span></a></div></div></section>`;
   } else {
-    const k = 'open';
-    document.title = `${t.name} · ${t.kind} trip · Grit & Trail`;
+    const k = 'campus';
+    document.title = `${t.name} · Study tour for colleges · Grit & Trail`;
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. ${t.price ? t.price + ' per person.' : 'Price on request.'}${t.start ? ' Starts and ends in ' + t.start + '.' : ''} An Open Trail group trip by Grit & Trail.`;
-    const how = { p: 'Solo travellers and friends, matched into a circle of your age in the 18–25 or 26–36 edition. A person checks every ID, rooms are single-gender, a woman trip lead comes along, and trip goodies reach your door afterwards.' };
+    if (md) md.content = `${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}. A study tour for college groups by Grit & Trail, planned on request${t.start ? ', starting and ending in ' + t.start : ''}. MOU, consent forms, a coordinator on the ground and a certificate for every student.`;
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes(k)).sort((a, b) => (b.kind === t.kind) - (a.kind === t.kind)).slice(0, 3);
     const short = t.name.split(/,| &/)[0];
     page.innerHTML = `
 <section class="tp-hero on-dark">
   <div class="wrap">
-    <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Trips</a></li><li aria-current="page">${esc(t.name)}</li></ol>
+    <ol class="tp-crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li><a href="trips.html">Study tours</a></li><li aria-current="page">${esc(t.name)}</li></ol>
     <div class="tp-top">
-      <div><span class="eyebrow">${esc(t.kind)} · ${esc(t.where)}</span><h1 class="tp-title ti-title">${esc(t.name)}</h1></div>
+      <div><span class="eyebrow">Study tour · ${esc(t.kind)} · ${esc(t.where)}</span><h1 class="tp-title ti-title">${esc(t.name)}</h1></div>
       <div class="tp-side">
-        <p>${t.about ? esc(t.about) : `${esc(t.kind)} in ${esc(t.where)}. The day-by-day plan, stays and next dates are shared on WhatsApp, and dates can be set for your group.`}</p>
-        <div class="tp-btns"><a class="btn" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Ask on WhatsApp <span class="ar"></span></a><a class="btn line" href="#days">${t.plan ? 'Day by day' : 'Get the plan'} <span class="ar"></span></a></div>
+        <p>${t.about ? esc(t.about) : `${esc(t.kind)} in ${esc(t.where)}. We plan the route, the stays and the visits around your course, and share the day-by-day plan on WhatsApp.`}</p>
+        <div class="tp-btns"><a class="btn" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Request a proposal <span class="ar"></span></a><a class="btn line" href="#days">${t.plan ? 'Day by day' : 'Get the plan'} <span class="ar"></span></a></div>
       </div>
     </div>
     <div class="tp-media">
       <div class="tp-big" data-par="6">${imgTag(t, 'fetchpriority="high"')}</div>
       <div class="tp-col">
         <ul class="tp-facts">
-          <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M3 15l4.5-8 3 5 2-3L17 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>${t.price ? esc(t.price) + ' per person' : 'Price on request'}</b><small>${t.start ? 'Starts and ends in ' + esc(t.start) : t.price ? 'From the meeting point and back' : 'Ask us for dates and a price'}</small></span></li>
+          <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M3 15l4.5-8 3 5 2-3L17 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>${t.price ? esc(t.price) + ' per student' : 'Price per student on request'}</b><small>${t.start ? 'Starts and ends in ' + esc(t.start) : 'Sent with your proposal'}</small></span></li>
           <li><span class="fi"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 3v3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>${t.days ? esc(t.days) : 'Length on request'}</b><small>${t.plan ? 'Full plan below' : 'Plan shared on WhatsApp'}</small></span></li>
-          <li><span class="fi"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><b>Two age editions</b><small>18–25 and 26–36, with a woman trip lead</small></span></li>
+          <li><span class="fi"><svg viewBox="0 0 20 20"><path d="M2 8l8-4 8 4-8 4zM5 9.5V14c0 1 2.2 2 5 2s5-1 5-2V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>For college groups</b><small>MOU, consent forms and a certificate for every student</small></span></li>
         </ul>
-        <div class="tp-small ti-small"><span><i class="open">Explore</i></span></div>
+        <div class="tp-small ti-small"><span><i class="campus">Learn</i></span></div>
       </div>
     </div>
   </div>
@@ -123,9 +121,9 @@ if (page) {
 
 <section class="tp-sec flush">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">Who it's for</span><h2 class="h2" data-words>Solo travellers, matched into a circle.</h2></div><p class="lead" data-reveal>This trip runs on Open Trail. The 2-minute quiz places you in the right group.</p></div>
+    <div class="tp-head"><div><span class="eyebrow">Who it's for</span><h2 class="h2" data-words>Built for your college group.</h2></div><p class="lead" data-reveal>We plan this tour for your department, your course and your dates.</p></div>
     <div class="ti-ways ti-n1" data-stagger>
-      <article class="ti-way open on"><span class="wd">Explore</span><h3>Open Trail</h3><p>${how.p}</p><div class="ti-wb"><a class="btn sm dark" href="index.html#quiz">Take the 2-minute quiz <span class="ar"></span></a><a class="ti-wa" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></article>
+      <article class="ti-way campus on"><span class="wd">Learn</span><h3>Study tour</h3><p>A coordinator on the ground, a female coordinator on mixed groups and rooms shared by gender. An MOU and consent forms before the trip, a certificate for every student after it. Add an industrial visit or a live challenge from a company on the way.</p><div class="ti-wb"><a class="btn sm dark" href="colleges.html#ask">Request a proposal <span class="ar"></span></a><a class="ti-wa" href="colleges.html#challenge">About live challenges</a></div></article>
     </div>
   </div>
 </section>
@@ -133,23 +131,23 @@ if (page) {
 ${t.plan ? `
 <section class="tp-sec cream" id="days">
   <div class="wrap ti-plan">
-    <div class="ti-ph"><span class="eyebrow">Day by day</span><h2 class="h2" data-words>${t.plan.length} days, ${esc(short)} and back.</h2><p class="lead" data-reveal>Every day of the trip, from the first train to the last.</p></div>
+    <div class="ti-ph"><span class="eyebrow">Day by day</span><h2 class="h2" data-words>${t.plan.length} days, ${esc(short)} and back.</h2><p class="lead" data-reveal>Every day of the tour, from the meeting point and back. We can change it to fit your course and your dates.</p></div>
     <ol class="ti-days" data-stagger>${t.plan.map((d, i) => `<li><span class="ti-d"><small>Day</small>${i + 1}</span><p>${esc(d)}</p></li>`).join('')}</ol>
   </div>
 </section>` : `
 <section class="tp-sec cream" id="days">
   <div class="wrap">
-    <div class="ti-none" data-reveal><span class="eyebrow">Day by day</span><h2 class="h2">The full plan comes on WhatsApp.</h2><p class="lead">Ask us and we'll send the day-by-day plan for ${esc(t.name)}, the stays and the next dates.</p><div class="tp-btns"><a class="btn dark" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Get the plan on WhatsApp <span class="ar"></span></a></div></div>
+    <div class="ti-none" data-reveal><span class="eyebrow">Day by day</span><h2 class="h2">The full plan comes on WhatsApp.</h2><p class="lead">Ask us and we'll send a day-by-day plan for ${esc(t.name)}, built around your course and your dates.</p><div class="tp-btns"><a class="btn dark" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Get the plan on WhatsApp <span class="ar"></span></a></div></div>
   </div>
 </section>`}
 
 <section class="tp-sec">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">In the box</span><h2 class="h2" data-words>What you pay for.</h2></div>${t.start ? `<p class="lead" data-reveal>${t.price ? `Per person, from ${esc(t.start)} and back.` : `Starts and ends in ${esc(t.start)}.`} Tell us your city and we'll suggest the best way to get there.</p>` : ''}</div>
+    <div class="tp-head"><div><span class="eyebrow">In the box</span><h2 class="h2" data-words>What's included.</h2></div>${t.start ? `<p class="lead" data-reveal>Starts and ends in ${esc(t.start)}. Tell us where your college is and we'll suggest the best way to get there.</p>` : ''}</div>
     <div class="ti-box" data-stagger>
       <div class="ti-in"><h3>Included</h3>${t.incl ? `<ul class="ti-list yes">${t.incl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="ti-sm">We'll send the full list with the plan and the price.</p>`}</div>
-      <div class="ti-in"><h3>Not included</h3><ul class="ti-list no">${(t.excl || ['Travel insurance']).map(x => `<li>${esc(x)}${x === 'Travel insurance' ? ': we advise taking your own' : ''}</li>`).join('')}</ul><p class="ti-sm">Unsure about anything else? Ask us before you book.</p></div>
-      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">${t.pay ? esc(t.pay) : 'An advance confirms your seat; the balance is due before departure.'}</p><ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> until 7 days before</li></ul><a class="btn sm" href="safety.html">Refund rules <span class="ar"></span></a></div>
+      <div class="ti-in"><h3>Not included</h3><ul class="ti-list no">${(t.excl || ['Travel insurance']).map(x => `<li>${esc(x)}${x === 'Travel insurance' ? ': we advise taking it' : ''}</li>`).join('')}</ul><p class="ti-sm">Unsure about anything else? Ask us before you book.</p></div>
+      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">The price per student, the advance and the balance date come with your proposal.</p><ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> to another student, until 7 days before</li></ul><a class="btn sm" href="safety.html#refunds">Refund rules <span class="ar"></span></a></div>
     </div>
   </div>
 </section>
@@ -157,7 +155,7 @@ ${t.plan ? `
 ${others.length ? `
 <section class="tp-sec flush">
   <div class="wrap">
-    <div class="tp-head"><div><span class="eyebrow">More Open Trail trips</span><h2 class="h2" data-words>You might also like.</h2></div><a class="btn dark" href="trips.html">All trips <span class="ar"></span></a></div>
+    <div class="tp-head"><div><span class="eyebrow">More study tour ideas</span><h2 class="h2" data-words>You might also like.</h2></div><a class="btn dark" href="trips.html">All study tour ideas <span class="ar"></span></a></div>
     <div class="tp-grid" data-stagger>${others.map(x => card(x, k)).join('')}</div>
   </div>
 </section>` : ''}`;
@@ -184,7 +182,7 @@ const start = () => {
     });
     const show = (c, s) => (s.kind === 'All' || c.dataset.kind === s.kind) && (s.trail === 'all' || c.dataset.trails.split(' ').includes(s.trail));
     const setCount = (n, s) => {
-      if (count) count.innerHTML = `<b>${n}</b> ${n === 1 ? 'trip' : 'trips'}${s.trail !== 'all' ? ' on ' + TRAIL_NAMES[s.trail] : ''}`;
+      if (count) count.innerHTML = `<b>${n}</b> ${n === 1 ? 'place' : 'places'}`;
       if (empty) empty.hidden = n > 0;
     };
     /* on the all-trips grid, links and WhatsApp messages follow the chosen trail */

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://grittrail.in/</loc></url>
+  <url><loc>https://grittrail.in/colleges.html</loc></url>
+  <url><loc>https://grittrail.in/companies.html</loc></url>
   <url><loc>https://grittrail.in/trips.html</loc></url>
-  <url><loc>https://grittrail.in/colleges-companies.html</loc></url>
   <url><loc>https://grittrail.in/safety.html</loc></url>
   <url><loc>https://grittrail.in/about.html</loc></url>
   <url><loc>https://grittrail.in/faq.html</loc></url>
