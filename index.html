@@ -308,55 +308,49 @@
   </div>
 </section>
 
-<!-- ================= PLACES (sticky heading, cards scroll) ================= -->
+<!-- ================= STUDY TOUR IDEAS (short: each kind of place opens trips.html filtered) ================= -->
 <style>
-.places{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,140px)}
-.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px) minmax(0,.75fr);gap:clamp(24px,4vw,60px);align-items:start}
-.pl-head{position:sticky;top:120px}
-.pl-head .lead{margin-bottom:28px}
-.pl-list{display:grid;gap:18px}
-.dc{background:#fff;border-radius:26px;padding:10px;transition:box-shadow .6s var(--ease)}
-.dc:hover{box-shadow:0 24px 50px rgba(15,47,43,.1)}
-.dc .im{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--g)}
-.dc .im img,.dc .im .scene{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.dc:hover .im img,.dc:hover .im .scene{transform:scale(1.05)}
-.dc .bd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:end;padding:14px 8px 6px}
-.dc .tg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dc .pr{font:600 15px Archivo,sans-serif}
-.dc .pr.req{font-weight:500;color:var(--soft);font-size:13px}
-.dc h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.025em;line-height:1.15}
-.dc .meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin-top:6px}
-.dc .meta svg{width:13px;height:13px;flex:none}
-.pl-idx{position:sticky;top:42vh;padding-left:10px}
-.pl-idx ol{list-style:none;margin:0;padding:0}
-.pl-idx button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:8px 0;cursor:pointer;text-align:left;font-size:14px;color:var(--mute);transition:color .5s var(--ease)}
-.pl-idx button i{font:600 12px Archivo,sans-serif;font-style:normal;width:22px;opacity:0;transition:opacity .5s var(--ease)}
-.pl-idx button::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35;transform-origin:left;transform:scaleX(.25);transition:transform .7s var(--ease)}
-.pl-idx button.on{color:var(--ink)}
-.pl-idx button.on i{opacity:1}
-.pl-idx button.on::after{transform:scaleX(1)}
-.pl-nav{display:none;gap:10px;margin-top:18px}
+.places{padding:clamp(56px,7vw,100px) 0}
+.sx-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.sx-head .lead{margin-bottom:26px}
+.sx-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sx-k{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--g);color:#fff;text-decoration:none}
+.sx-k img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sx-k:hover img{transform:scale(1.06)}
+.sx-k::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,47,43,.8),rgba(15,47,43,0) 58%)}
+.sx-k span{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;font:600 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
+.sx-k.sx-own{display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:var(--gold);color:var(--g)}
+.sx-own::after{display:none}
+.sx-own b{font:600 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
+.sx-own small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--g)}
+.sx-own i{width:40px;height:40px;border-radius:50%;background:var(--g);color:var(--cream);display:grid;place-items:center}
+.sx-own i svg{width:16px;height:16px}
 @media(max-width:980px){
-  .pl-grid{grid-template-columns:1fr}
-  .pl-head{position:static}
-  .pl-idx{display:none}
-  .pl-list{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 8px;scrollbar-width:none}
-  .pl-list::-webkit-scrollbar{display:none}
-  .dc{flex:0 0 min(84%,380px);scroll-snap-align:start}
-  .pl-nav{display:flex}
+  .sx-grid{grid-template-columns:1fr;gap:26px}
+  .sx-kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad) * -1);padding:2px var(--pad) 6px;scrollbar-width:none}
+  .sx-kinds::-webkit-scrollbar{display:none}
+  .sx-k{flex:0 0 136px;scroll-snap-align:start}
+  .sx-k.sx-own{flex-basis:170px}
 }
 </style>
 <section class="places" id="places">
-  <div class="wrap pl-grid">
-    <div class="pl-head">
+  <div class="wrap sx-grid">
+    <div class="sx-head">
       <span class="eyebrow">Study tour ideas</span>
       <h2 class="h2" data-words>Places worth the trip.</h2>
-      <p class="lead" data-reveal>Mountains, beaches, deserts, backwaters, forests and cities, in India and abroad. Every tour is planned around your course, your dates and your group.</p>
+      <p class="lead" data-reveal>Mountains, beaches, deserts, backwaters, forests and cities, in India and abroad, each planned around your course and dates. Pick a kind of place to see the ideas.</p>
       <a class="btn dark" href="trips.html" data-reveal>See all study tour ideas <span class="ar"></span></a>
-      <div class="pl-nav"><button class="ibtn" type="button" data-dir="-1" aria-label="Previous places"><svg viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ibtn" type="button" data-dir="1" aria-label="Next places"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
-    <div class="pl-list" id="plList"></div>
-    <div class="pl-idx" aria-hidden="true"><ol id="plIdx"></ol></div>
+    <div class="sx-kinds" data-stagger>
+      <a class="sx-k" href="trips.html?kind=Mountains"><img src="img/new/kind-mountains.jpg" alt="" loading="lazy"><span>Mountains</span></a>
+      <a class="sx-k" href="trips.html?kind=Beaches"><img src="img/new/kind-beaches.jpg" alt="" loading="lazy"><span>Beaches</span></a>
+      <a class="sx-k" href="trips.html?kind=Deserts"><img src="img/new/kind-deserts.jpg" alt="" loading="lazy"><span>Deserts</span></a>
+      <a class="sx-k" href="trips.html?kind=Backwaters"><img src="img/new/kind-backwaters.jpg" alt="" loading="lazy"><span>Backwaters</span></a>
+      <a class="sx-k" href="trips.html?kind=Forests"><img src="img/new/kind-forests.jpg" alt="" loading="lazy"><span>Forests</span></a>
+      <a class="sx-k" href="trips.html?kind=Cities"><img src="img/new/kind-heritage.jpg" alt="" loading="lazy"><span>Cities</span></a>
+      <a class="sx-k" href="trips.html?kind=Abroad"><img src="img/new/kind-abroad.jpg" alt="" loading="lazy"><span>Abroad</span></a>
+      <a class="sx-k sx-own" href="colleges.html#ask"><span><b>Somewhere else?</b><small>Tell us where, and we’ll plan it.</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
   </div>
 </section>
 
@@ -671,26 +665,9 @@
 <script src="js/trips.js"></script>
 <script src="js/trail.js"></script>
 <script>
-/* Build the study tour cards and reels before site.js wires up images and reveals */
+/* Build the reels before site.js wires up images and reveals */
 (() => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ARR = '<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const PIN = '<svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>';
-const img = (t, cls = '') => `<img class="${cls}" src="${esc(t.img)}" ${t.fb ? `data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" loading="lazy">`;
-
-/* destinations: a mix that shows every kind of place, not only mountains */
-const pick = ['chitkul','goa','manali','jaisalmer','chopta','kerala','meghalaya','varanasi','auli','singapore'];
-const trips = pick.map(id => TRIPS.find(t => t.id === id)).filter(Boolean);
-document.getElementById('plList').innerHTML = trips.map((t, i) => `
-  <article class="dc" id="trip-${t.id}" data-i="${i}">
-    <div class="im">${img(t)}</div>
-    <div class="bd">
-      <div class="tg"><span class="pr req">${esc(t.kind)} · planned on request</span></div>
-      <div><h3>${esc(t.name)}</h3><div class="meta">${PIN}${esc(t.where)}${t.days ? ' · ' + esc(t.days) : ''}</div></div>
-      <a class="ibtn" href="trip.html?id=${t.id}" aria-label="See the ${esc(t.name)} study tour">${ARR}</a>
-    </div>
-  </article>`).join('');
-document.getElementById('plIdx').innerHTML = trips.map((t, i) => `<li><button type="button" data-i="${i}" class="${i ? '' : 'on'}"><i>${String(i + 1).padStart(2, '0')}</i>${esc(t.name.split(/,| &/)[0])}</button></li>`).join('');
 
 /* Instagram reels (REELS in js/trips.js): each cover links to the reel; no reels, no section */
 const rl = (window.REELS || []).filter(r => r.url && r.img).slice(0, 8);
@@ -721,13 +698,6 @@ $$('[data-acc]').forEach(list => {
     });
   });
 });
-
-/* ---------- places: index follows the cards; phone arrows ---------- */
-const cards = $$('.dc'), idx = $$('#plIdx button');
-const setIdx = i => idx.forEach((b, k) => b.classList.toggle('on', k === i));
-idx.forEach(b => b.addEventListener('click', () => { const c = cards[+b.dataset.i]; if (GT.lenis) GT.lenis.scrollTo(c, { offset: -140, duration: 1.4 }); else c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }));
-const list = $('#plList');
-$$('.pl-nav button').forEach(b => b.addEventListener('click', () => list.scrollBy({ left: +b.dataset.dir * (cards[0].offsetWidth + 12), behavior: reduce ? 'auto' : 'smooth' })));
 
 /* ---------- gallery coverflow ---------- */
 const cf = $('#cf'), slides = $$('.cf-s', cf), dotsBox = $('#cfDots');
@@ -796,9 +766,6 @@ gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'botto
   .fromTo('.hero-media', { yPercent: 0 }, { yPercent: 24, ease: 'none' }, 0)
   .fromTo('.hero-word', { yPercent: 0, opacity: 1 }, { yPercent: -40, opacity: .15, ease: 'none' }, 0)
   .fromTo('.hero-bottom', { y: 0 }, { y: -70, ease: 'none' }, 0);
-
-/* places index */
-cards.forEach((c, i) => ScrollTrigger.create({ trigger: c, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) setIdx(i); } }));
 
 /* marquee drifts on its own and speeds up with your scroll */
 const mt = $('.marq .mt');
