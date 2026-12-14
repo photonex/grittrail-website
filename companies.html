@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(h){var m={'#freshers':'#freshers','#challenge':'#sponsor','#host':'#host'};if(m[h])location.replace('colleges-companies.html'+m[h]);})(location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For companies · Fresher programmes, challenges and offsites · Grit &amp; Trail</title>
-<meta name="description" content="Grit & Trail for companies: outdoor programmes for new fresher batches, sponsored challenges across partner colleges, student visits with a real problem to solve, and team offsites, reward trips and workations.">
+<title>For companies · Team offsites, reward trips and workations · Grit &amp; Trail</title>
+<meta name="description" content="Grit & Trail for companies: team offsites of 2 to 4 days with a meeting room and activities, reward trips of 3 to 6 days for your best people, and workations of 7 to 20 days in stays checked for Wi-Fi, power backup and a real desk. One GST invoice.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grit & Trail">
 <meta property="og:title" content="Grit & Trail · For companies">
-<meta property="og:description" content="Fresher programmes, sponsored challenges, student visits, offsites, reward trips and workations.">
+<meta property="og:description" content="Team offsites, reward trips and workations, planned end to end with one GST invoice.">
 <meta property="og:image" content="https://grittrail.in/img/share.jpg">
 <meta property="og:url" content="https://grittrail.in/companies.html">
 <link rel="canonical" href="https://grittrail.in/companies.html">
@@ -35,6 +36,7 @@
     <a href="index.html">Home</a>
     <a href="colleges.html">Colleges</a>
     <a href="companies.html" class="on" aria-current="page">Companies</a>
+    <a href="colleges-companies.html">Colleges × Companies</a>
     <a href="trips.html">Study Tours</a>
     <a href="safety.html">Safety</a>
     <a href="about.html">About</a>
@@ -42,10 +44,11 @@
   <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20a%20proposal%20for%20my%20company." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
-<nav class="mnav" id="mnav" aria-label="Menu">
+<nav class="mnav" id="mnav" aria-label="Menu" data-lenis-prevent>
   <a href="index.html">Home</a>
-  <a href="colleges.html">For colleges <small>Trips, visits, induction</small></a>
-  <a href="companies.html" class="on">For companies <small>Freshers, offsites</small></a>
+  <a href="colleges.html">For colleges <small>Trips and visits</small></a>
+  <a href="companies.html" class="on">For companies <small>Team trips</small></a>
+  <a href="colleges-companies.html">Colleges × Companies</a>
   <a href="trips.html">Study tour ideas <small>Places for groups</small></a>
   <a href="safety.html">Safety &amp; refunds</a>
   <a href="about.html">About us</a>
@@ -75,18 +78,18 @@
     <div class="tp-top">
       <div>
         <span class="eyebrow">For companies</span>
-        <h1 class="tp-title" data-words>Meet tomorrow’s hires. Give today’s team a break.</h1>
+        <h1 class="tp-title" data-words>Time away that brings your team closer.</h1>
       </div>
       <div class="tp-side">
-        <p>We already work with colleges. Companies use that to meet good students early and welcome new freshers well, and we plan trips for their own teams too.</p>
-        <div class="tp-btns"><a class="btn" href="#ask">Request a proposal <span class="ar"></span></a><a class="btn line" href="#host">Host students <span class="ar"></span></a></div>
+        <p>Team offsites, reward trips and workations, planned end to end. We plan the stay, the travel, the activities and the evenings, and send one GST invoice.</p>
+        <div class="tp-btns"><a class="btn" href="#ask">Request a proposal <span class="ar"></span></a><a class="btn line" href="colleges-companies.html">Hiring freshers? <span class="ar"></span></a></div>
       </div>
     </div>
     <nav class="com-hang" aria-label="On this page">
-      <a class="com-jump" href="#freshers"><span class="n">01</span><span><b>Fresher programmes</b><small>For your new hires</small></span></a>
-      <a class="com-jump" href="#challenge"><span class="n">02</span><span><b>Sponsor a challenge</b><small>Across partner colleges</small></span></a>
-      <a class="com-jump" href="#host"><span class="n">03</span><span><b>Host students</b><small>A visit with a real problem</small></span></a>
-      <a class="com-jump" href="#offsites"><span class="n">04</span><span><b>Offsites and workations</b><small>For your own team</small></span></a>
+      <a class="com-jump" href="#team-offsite"><span class="n">01</span><span><b>Team offsites</b><small>2–4 days, the whole team</small></span></a>
+      <a class="com-jump" href="#reward-trip"><span class="n">02</span><span><b>Reward trips</b><small>3–6 days, your best people</small></span></a>
+      <a class="com-jump" href="#workation"><span class="n">03</span><span><b>Workations</b><small>7–20 days, work with a view</small></span></a>
+      <a class="com-jump" href="#how"><span class="n">04</span><span><b>How it works</b><small>From brief to one invoice</small></span></a>
     </nav>
   </div>
 </section>
@@ -97,109 +100,8 @@
   <div class="wrap tp-intro">
     <div><span class="eyebrow">How we work with companies</span></div>
     <div>
-      <p class="stmt" data-ink>Four ways in: an outdoor programme for your new freshers, a challenge for students across our partner colleges, a visit to your office or plant, and trips for your own team.</p>
-      <div class="tp-chips" data-stagger><span>Fresher programmes</span><span>Sponsored challenges</span><span>Student visits</span><span>Offsites, reward trips and workations</span><span>One GST invoice</span></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.cx-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px);align-items:center}
-.cx-split .lead{max-width:30em}
-.cx-split .tp-chips{margin-top:26px}
-.cx-split .tp-btns{margin-top:28px}
-.cx-art{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--g)}
-.cx-art img{width:100%;height:100%;object-fit:cover}
-.cx-art .lbl{position:absolute;left:16px;bottom:16px;background:rgba(255,253,248,.94);color:var(--g);border-radius:14px;padding:10px 14px;font:600 13px Archivo,sans-serif}
-@media(max-width:900px){.cx-split{grid-template-columns:1fr}.cx-art{aspect-ratio:16/10;order:-1}}
-</style>
-<!-- ================= FRESHERS (Campus to Corporate) ================= -->
-<section class="tp-sec cream" id="freshers">
-  <div class="wrap cx-split">
-    <div>
-      <span class="eyebrow">Campus to Corporate</span>
-      <h2 class="h2" data-words>Welcome your freshers outdoors.</h2>
-      <p class="lead" data-reveal>A one to three day programme for new hires, in groups of 20 to 30. Team challenges and outdoor activities, each followed by a short talk-through, so a new batch becomes a team before its first project.</p>
-      <div class="tp-chips" data-stagger><span>1–3 days</span><span>Groups of 20–30</span><span>At your campus, near your city or a short trip</span><span>Built from our college programmes</span></div>
-      <div class="tp-btns" data-reveal><a class="btn dark" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20to%20plan%20an%20outdoor%20programme%20for%20our%20new%20fresher%20batch." target="_blank" rel="noopener">Plan a fresher programme <span class="ar"></span></a></div>
-    </div>
-    <div class="cx-art" data-par="8"><img src="img/p092.jpg" alt="A group cheering together on a hilltop" loading="lazy"><span class="lbl">A new batch, one team</span></div>
-  </div>
-</section>
-
-<style>
-.cx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:cx}
-.cx-steps li{position:relative;background:var(--g2);border:1px solid rgba(255,244,220,.1);border-radius:24px;padding:clamp(22px,2.4vw,28px);min-height:220px;display:flex;flex-direction:column;transition:background .6s var(--ease),border-color .6s var(--ease)}
-.cx-steps li:hover{background:var(--g3);border-color:rgba(255,220,146,.25)}
-.cx-steps .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--g);font:600 13px Archivo,sans-serif;margin-bottom:auto}
-.cx-steps h3{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.02em;line-height:1.2;margin-top:34px}
-.cx-steps p{margin:8px 0 0;font-size:14px;color:rgba(255,244,220,.72)}
-.cx-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:14px;padding:clamp(20px,2.4vw,28px);border-radius:24px;background:#F08A3E;color:var(--g)}
-.cx-note p{margin:0;max-width:44em;font:500 clamp(16px,1.4vw,19px)/1.45 Archivo,sans-serif;letter-spacing:-.01em}
-.cx-note p b{font-weight:600}
-@media(max-width:1000px){.cx-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.cx-steps{grid-template-columns:1fr}.cx-steps li{min-height:0}.cx-steps h3{margin-top:22px}}
-</style>
-<!-- ================= SPONSOR A CHALLENGE ================= -->
-<section class="tp-sec dark on-dark" id="challenge">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Sponsor a challenge</span><h2 class="h2" data-words>Set a real problem. Meet the students who solve it.</h2></div>
-      <p class="lead" data-reveal>You set one case. Teams from our partner colleges compete, and the final happens at your office or at an outdoor venue.</p>
-    </div>
-    <ol class="cx-steps" data-stagger>
-      <li><span class="n">01</span><h3>You set the case</h3><p>A real problem from your work, and what a good answer would look like.</p></li>
-      <li><span class="n">02</span><h3>Colleges take part</h3><p>We bring in teams from our partner colleges and handle the paperwork with each one.</p></li>
-      <li><span class="n">03</span><h3>The final</h3><p>The best teams pitch to your people at your office or at an outdoor venue.</p></li>
-      <li><span class="n">04</span><h3>Your shortlist</h3><p>You meet the strongest students early, and your name gets known on campus.</p></li>
-    </ol>
-    <div class="cx-note" data-reveal><p><b>Starting small?</b> Begin with one college and one visit: host a group for a morning and set them a problem. It's the easiest way to try it.</p><a class="btn dark sm" href="#host">Host students <span class="ar"></span></a></div>
-  </div>
-</section>
-
-<!-- ================= HOST STUDENTS ================= -->
-<style>
-.co-host{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.co-hb{border-radius:30px;padding:clamp(24px,3.4vw,46px)}
-.co-hb.a{background:#fff}
-.co-hb.b{background:var(--g);color:var(--cream)}
-.co-hb h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin-bottom:22px}
-.co-hb ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.co-hb li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;font-size:16px;line-height:1.5}
-.co-hb li b{font-weight:600}
-.co-hb li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:-1px;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%23FFDC92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.co-hb.b li{color:rgba(255,244,220,.8)}
-.co-hb.b li b{color:var(--cream)}
-.co-hb.b li::before{background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%230F2F2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.co-hb .tp-btns{margin-top:28px}
-@media(max-width:900px){.co-host{grid-template-columns:1fr;gap:12px}}
-</style>
-<section class="tp-sec" id="host">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Host students</span><h2 class="h2" data-words>Open your doors for a morning. We handle the rest.</h2></div>
-      <p class="lead" data-reveal>Our college groups visit plants, offices, ports, cooperatives and resorts. Host one, and give the students a real problem to work on.</p>
-    </div>
-    <div class="co-host" data-stagger>
-      <div class="co-hb a">
-        <h3>Why host</h3>
-        <ul>
-          <li><span><b>Your name on campus.</b> Students and faculty remember the company that let them in.</span></li>
-          <li><span><b>An early look at talent.</b> See how students think before campus hiring starts.</span></li>
-          <li><span><b>Fresh ideas.</b> Student teams look at your problem with new eyes.</span></li>
-          <li><span><b>No paperwork for you.</b> We handle the college, the consent forms and the travel.</span></li>
-        </ul>
-      </div>
-      <div class="co-hb b">
-        <h3>What it takes</h3>
-        <ul>
-          <li><span><b>About two to three hours</b> of your day.</span></li>
-          <li><span><b>One person</b> to speak about the work.</span></li>
-          <li><span><b>One real problem</b> for the students to solve.</span></li>
-          <li><span><b>Feedback on the pitches,</b> and your signature on the certificates.</span></li>
-        </ul>
-        <div class="tp-btns"><a class="btn gold" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20our%20company%20would%20like%20to%20host%20a%20group%20of%20students." target="_blank" rel="noopener">Offer a visit <span class="ar"></span></a></div>
-      </div>
+      <p class="stmt" data-ink>Three ways to take your team away: an offsite to plan together, a reward trip for your best people, and a workation for anyone who wants to keep working with a new view.</p>
+      <div class="tp-chips" data-stagger><span>Team offsites</span><span>Reward trips</span><span>Workations</span><span>Planned on request</span><span>One GST invoice</span></div>
     </div>
   </div>
 </section>
@@ -210,9 +112,9 @@
 .wk-fmt{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:28px;padding:clamp(24px,2.8vw,36px);min-height:330px;transition:background .6s var(--ease),color .6s var(--ease)}
 .wk-fmt .no{font:500 13px Archivo,sans-serif;color:var(--mute);transition:color .6s var(--ease)}
 .wk-fmt .dur{position:absolute;top:clamp(20px,2.4vw,30px);right:clamp(20px,2.4vw,30px);background:var(--bg);border-radius:999px;padding:8px 13px;font:600 13px Archivo,sans-serif;transition:background .6s var(--ease),color .6s var(--ease)}
-.wk-fmt h3{font-size:clamp(28px,2.8vw,40px);margin-top:auto;padding-top:60px}
+.wk-fmt h3{font-size:clamp(28px,2.8vw,40px);padding-top:60px}
 .wk-fmt p{margin:12px 0 0;color:var(--soft);font-size:15px;transition:color .6s var(--ease)}
-.wk-fmt .ask{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:600 14px Poppins,sans-serif;text-decoration:none}
+.wk-fmt .ask{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;align-self:flex-start;font:600 14px Poppins,sans-serif;text-decoration:none}
 .wk-fmt .ask svg{width:14px;height:14px;transition:transform .5s var(--ease)}
 .wk-fmt .ask:hover svg{transform:translateX(4px)}
 .wk-fmt:hover{background:var(--g);color:var(--cream)}
@@ -224,14 +126,52 @@
 <section class="tp-sec cream" id="offsites">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">For your own team</span><h2 class="h2" data-words>For you, your best people, or the whole team.</h2></div>
+      <div><span class="eyebrow">What we plan</span><h2 class="h2" data-words>For the whole team, your best people, or you.</h2></div>
       <p class="lead" data-reveal>Tell us which one fits. We plan the stay, the travel and the evenings.</p>
     </div>
     <div class="wk-fmts" data-stagger>
-      <article class="wk-fmt"><span class="no">01</span><span class="dur">7–20 days</span><h3>Workation</h3><p>Keep your job, change your view. Stays checked for Wi-Fi, power backup and a real desk.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20a%20workation." target="_blank" rel="noopener">Plan a workation <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-      <article class="wk-fmt"><span class="no">02</span><span class="dur">3–6 days</span><h3>Reward trip</h3><p>A fully paid trip for your top performers, with no laptops.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20to%20plan%20a%20reward%20trip%20for%20our%20team." target="_blank" rel="noopener">Plan a reward trip <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
-      <article class="wk-fmt"><span class="no">03</span><span class="dur">2–4 days</span><h3>Team offsite</h3><p>The whole team together, with a meeting room, activities and one GST invoice.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20to%20plan%20a%20team%20offsite." target="_blank" rel="noopener">Plan an offsite <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+      <article class="wk-fmt" id="team-offsite"><span class="no">01</span><span class="dur">2–4 days</span><h3>Team offsite</h3><p>The whole team together, with a meeting room, activities and one GST invoice.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20to%20plan%20a%20team%20offsite." target="_blank" rel="noopener">Plan an offsite <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+      <article class="wk-fmt" id="reward-trip"><span class="no">02</span><span class="dur">3–6 days</span><h3>Reward trip</h3><p>A fully paid trip for your top performers, with no laptops.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20to%20plan%20a%20reward%20trip%20for%20our%20team." target="_blank" rel="noopener">Plan a reward trip <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+      <article class="wk-fmt" id="workation"><span class="no">03</span><span class="dur">7–20 days</span><h3>Workation</h3><p>Keep your job, change your view. Stays checked for Wi-Fi, power backup and a real desk.</p><a class="ask" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20plan%20a%20workation." target="_blank" rel="noopener">Plan a workation <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
     </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<style>
+.ck-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ck-how li{position:relative;background:#fff;border-radius:24px;padding:clamp(20px,2.2vw,28px);min-height:220px;display:flex;flex-direction:column}
+.ck-how li:not(:last-child)::after{content:"";position:absolute;z-index:2;top:calc(clamp(20px,2.2vw,28px) + 20px);right:-12px;width:12px;height:2px;background:var(--g);opacity:.25}
+.ck-how .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--g);color:var(--gold);font:600 13px Archivo,sans-serif}
+.ck-how h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2;margin-top:40px}
+.ck-how p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.ck-how li:last-child{background:#392F7B;color:#fff}
+.ck-how li:last-child .n{background:var(--gold);color:var(--g)}
+.ck-how li:last-child p{color:rgba(255,255,255,.78)}
+.ck-hire{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:14px;padding:clamp(20px,2.4vw,28px);border-radius:24px;background:#F08A3E;color:var(--g)}
+.ck-hire p{margin:0;max-width:44em;font:500 clamp(16px,1.4vw,19px)/1.45 Archivo,sans-serif;letter-spacing:-.01em}
+.ck-hire p b{font-weight:600}
+@media(max-width:1000px){.ck-how{grid-template-columns:1fr 1fr}.ck-how li::after{display:none}}
+@media(max-width:600px){
+  .ck-how{grid-template-columns:1fr}
+  .ck-how li{min-height:0;display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 16px;padding:20px}
+  .ck-how .n{grid-row:span 2;margin:0}
+  .ck-how h3{margin-top:0}
+}
+</style>
+<section class="tp-sec" id="how">
+  <div class="wrap">
+    <div class="tp-head">
+      <div><span class="eyebrow">How it works</span><h2 class="h2" data-words>Tell us the team. We plan the rest.</h2></div>
+      <p class="lead" data-reveal>Every trip is planned on request, around your team, your dates and your budget.</p>
+    </div>
+    <ol class="ck-how" data-stagger>
+      <li><span class="n">01</span><h3>Tell us</h3><p>The team size, the dates, the budget and which kind of trip you want.</p></li>
+      <li><span class="n">02</span><h3>Get a plan</h3><p>The place, the stay, the activities and a quote, sent on WhatsApp.</p></li>
+      <li><span class="n">03</span><h3>One invoice</h3><p>One GST invoice for the whole trip, for your accounts team.</p></li>
+      <li><span class="n">04</span><h3>We run it</h3><p>The travel, the stay, the activities and the evenings, so your team only has to show up.</p></li>
+    </ol>
+    <div class="ck-hire" data-reveal><p><b>Hiring freshers?</b> Meet good students before campus hiring starts: host a student visit, sponsor a challenge, or welcome your new batch with a Campus to Corporate programme.</p><a class="btn dark sm" href="colleges-companies.html">Colleges × Companies <span class="ar"></span></a></div>
   </div>
 </section>
 
@@ -301,7 +241,7 @@
       <form class="tp-form" data-wa="Hi Grit & Trail, I'm {name} from {co|our company}. We'd like to {type}. Number of people: {size|not sure yet}. When: {when|dates to be decided}.">
         <label class="fld"><span>Your name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
         <label class="fld"><span>Company</span><input name="co" autocomplete="organization" placeholder="Company name"></label>
-        <label class="fld full"><span>I want</span><select name="type"><option value="plan a fresher programme for new hires">A fresher programme for new hires</option><option value="sponsor a student challenge">Sponsor a student challenge</option><option value="host a group of students">Host a group of students</option><option value="plan a team offsite">A team offsite</option><option value="plan a reward trip for our team">A reward trip for my team</option><option value="plan a workation">A workation</option></select></label>
+        <label class="fld full"><span>I want</span><select name="type"><option value="plan a team offsite">A team offsite</option><option value="plan a reward trip for our team">A reward trip for my team</option><option value="plan a workation">A workation</option><option value="plan something else for our team">Something else for my team</option></select></label>
         <label class="fld"><span>How many people (optional)</span><input name="size" inputmode="numeric" placeholder="e.g. 25"></label>
         <label class="fld"><span>When (optional)</span><input name="when" placeholder="e.g. March"></label>
         <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
@@ -337,16 +277,22 @@
     <div class="ft-cols">
       <nav class="ft-col" aria-label="For colleges">
         <h3>For colleges</h3>
-        <a href="colleges.html">Trips, visits and induction</a>
-        <a href="colleges.html#challenge">Industry challenges</a>
+        <a href="colleges.html">Trips, visits and outdoor learning</a>
+        <a href="colleges.html#induction">MBA and BBA induction</a>
         <a href="trips.html">Study tour ideas</a>
         <a href="faq.html">Questions</a>
       </nav>
       <nav class="ft-col" aria-label="For companies">
         <h3>For companies</h3>
-        <a href="companies.html" aria-current="page">Fresher programmes</a>
-        <a href="companies.html#host">Host students</a>
-        <a href="companies.html#offsites">Offsites and workations</a>
+        <a href="companies.html#team-offsite" aria-current="page">Team offsites</a>
+        <a href="companies.html#reward-trip">Reward trips</a>
+        <a href="companies.html#workation">Workations</a>
+      </nav>
+      <nav class="ft-col" aria-label="Colleges × Companies">
+        <h3>Colleges × Companies</h3>
+        <a href="colleges-companies.html#how">How it works</a>
+        <a href="colleges-companies.html#host">Host students</a>
+        <a href="colleges-companies.html#ways">Challenges and freshers</a>
       </nav>
       <nav class="ft-col" aria-label="Company">
         <h3>Grit &amp; Trail</h3>

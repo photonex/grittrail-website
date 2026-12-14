@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hash==='#challenge')location.replace('colleges-companies.html#challenge');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For colleges · Study tours, industrial visits and induction · Grit &amp; Trail</title>
-<meta name="description" content="Grit & Trail for colleges: study tours, industrial visits with live industry challenges, outdoor learning, fun learning trips and MBA and BBA induction programmes. MOU, consent forms, a coordinator on the ground and a certificate for every student.">
+<title>For colleges · Study tours, industrial visits and outdoor learning · Grit &amp; Trail</title>
+<meta name="description" content="Grit & Trail for colleges: study tours, industrial visits matched to the course, outdoor learning, campus team days, fun learning trips and MBA and BBA induction programmes. MOU, consent forms, a coordinator on the ground and a certificate for every student.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grit & Trail">
 <meta property="og:title" content="Grit & Trail · For colleges">
-<meta property="og:description" content="Study tours, industrial visits with live challenges, outdoor learning and induction programmes, planned around your course.">
+<meta property="og:description" content="Study tours, industrial visits, outdoor learning, campus team days, fun learning trips and induction programmes, planned around your course.">
 <meta property="og:image" content="https://grittrail.in/img/share.jpg">
 <meta property="og:url" content="https://grittrail.in/colleges.html">
 <link rel="canonical" href="https://grittrail.in/colleges.html">
@@ -35,6 +36,7 @@
     <a href="index.html">Home</a>
     <a href="colleges.html" class="on" aria-current="page">Colleges</a>
     <a href="companies.html">Companies</a>
+    <a href="colleges-companies.html">Colleges × Companies</a>
     <a href="trips.html">Study Tours</a>
     <a href="safety.html">Safety</a>
     <a href="about.html">About</a>
@@ -42,10 +44,11 @@
   <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20a%20proposal%20for%20my%20college." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
-<nav class="mnav" id="mnav" aria-label="Menu">
+<nav class="mnav" id="mnav" aria-label="Menu" data-lenis-prevent>
   <a href="index.html">Home</a>
-  <a href="colleges.html" class="on">For colleges <small>Trips, visits, induction</small></a>
-  <a href="companies.html">For companies <small>Freshers, offsites</small></a>
+  <a href="colleges.html" class="on">For colleges <small>Trips and visits</small></a>
+  <a href="companies.html">For companies <small>Team trips</small></a>
+  <a href="colleges-companies.html">Colleges × Companies</a>
   <a href="trips.html">Study tour ideas <small>Places for groups</small></a>
   <a href="safety.html">Safety &amp; refunds</a>
   <a href="about.html">About us</a>
@@ -78,14 +81,14 @@
         <h1 class="tp-title" data-words>Learning outside the classroom, planned for your college.</h1>
       </div>
       <div class="tp-side">
-        <p>Study tours, industrial visits, outdoor learning, fun learning trips and induction programmes, planned around your course and your dates. We do the paperwork, run the trip and bring companies in.</p>
+        <p>Study tours, industrial visits, outdoor learning, campus team days, fun learning trips and induction programmes, planned around your course and your dates. We do the paperwork and run the trip.</p>
         <div class="tp-btns"><a class="btn" href="#ask">Request a proposal <span class="ar"></span></a><a class="btn line" href="trips.html">Study tour ideas <span class="ar"></span></a></div>
       </div>
     </div>
     <nav class="col-hang" aria-label="On this page">
-      <a class="col-jump" href="#programmes"><span class="n">01</span><span><b>Programmes</b><small>From one day to a full tour</small></span></a>
-      <a class="col-jump" href="#challenge"><span class="n">02</span><span><b>Live challenges</b><small>A real problem from a company</small></span></a>
-      <a class="col-jump" href="#induction"><span class="n">03</span><span><b>Induction</b><small>For new MBA and BBA batches</small></span></a>
+      <a class="col-jump" href="#programmes"><span class="n">01</span><span><b>What we run</b><small>From one day to a full tour</small></span></a>
+      <a class="col-jump" href="#how"><span class="n">02</span><span><b>How it works</b><small>From your brief to the report</small></span></a>
+      <a class="col-jump" href="#visits"><span class="n">03</span><span><b>Industrial visits</b><small>Matched to the course</small></span></a>
       <a class="col-jump" href="#care"><span class="n">04</span><span><b>Paperwork and care</b><small>What the college gets</small></span></a>
     </nav>
   </div>
@@ -112,7 +115,7 @@
       <div><span class="eyebrow">How we work with colleges</span></div>
       <div>
         <p class="stmt" data-ink>We plan every tour around the syllabus, run it with a coordinator on the ground, and keep faculty updated the whole way. The college gets the paperwork before the trip and a report after it.</p>
-        <div class="tp-chips" data-stagger><span>MOU with the college</span><span>Bilingual consent forms</span><span>Pre-trip briefing</span><span>Certificates for every student</span><span>Companies brought in</span></div>
+        <div class="tp-chips" data-stagger><span>MOU with the college</span><span>Bilingual consent forms</span><span>Pre-trip briefing</span><span>Certificates for every student</span><span>A trip report afterwards</span></div>
       </div>
     </div>
     <p class="cp-colcap">15+ partner colleges, including</p>
@@ -124,49 +127,80 @@
   </div>
 </section>
 
-<!-- ================= PROGRAMMES (stairs) ================= -->
+<!-- ================= WHAT WE RUN (six cards) ================= -->
+<style>
+.cl-run{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cl-card{display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;color:var(--ink);text-decoration:none;transition:background .6s var(--ease),color .6s var(--ease)}
+.cl-im{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--g)}
+.cl-im img,.cl-im .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cl-card:hover .cl-im img,.cl-card:hover .cl-im .scene{transform:scale(1.05)}
+.cl-len{position:absolute;z-index:2;left:14px;top:14px;background:rgba(255,253,248,.94);color:var(--g);border-radius:999px;padding:8px 12px;font:600 12px/1 Archivo,sans-serif}
+.cl-tx{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2.2vw,28px)}
+.cl-no{font:500 13px Archivo,sans-serif;color:var(--mute);transition:color .6s var(--ease)}
+.cl-tx h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em;margin-top:10px}
+.cl-tx p{margin:10px 0 0;font-size:15px;color:var(--soft);transition:color .6s var(--ease)}
+.cl-go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font:600 14px Poppins,sans-serif}
+.cl-go svg{width:14px;height:14px;transition:transform .5s var(--ease)}
+.cl-card:hover{background:var(--g);color:var(--cream)}
+.cl-card:hover p{color:rgba(255,244,220,.72)}
+.cl-card:hover .cl-no{color:rgba(255,244,220,.5)}
+.cl-card:hover .cl-go svg{transform:translateX(4px)}
+.cl-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:14px;padding:clamp(20px,2.4vw,28px);border-radius:24px;background:#F08A3E;color:var(--g)}
+.cl-note p{margin:0;max-width:44em;font:500 clamp(16px,1.4vw,19px)/1.45 Archivo,sans-serif;letter-spacing:-.01em}
+.cl-note p b{font-weight:600}
+@media(max-width:1000px){.cl-run{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cl-run{grid-template-columns:1fr}}
+</style>
 <section class="tp-sec cream" id="programmes">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">Programmes</span><h2 class="h2" data-words>Start with a day. Grow into a study tour.</h2></div>
-      <p class="lead" data-reveal>Four ways to take learning outside, from a single day on campus to a full tour in India or abroad. Add a live challenge to any of them.</p>
+      <div><span class="eyebrow">What we run</span><h2 class="h2" data-words>Start with a day. Grow into a study tour.</h2></div>
+      <p class="lead" data-reveal>Six ways to take learning outside the classroom, from a single day on campus to a full tour in India or abroad. Every plan is made on request.</p>
     </div>
-    <ol class="tp-steps stairs" data-stagger>
-      <li><span class="n">01</span><h3>Campus team day</h3><p>Team challenges and outdoor activities on your campus.</p><span class="sm">On campus</span></li>
-      <li><span class="n">02</span><h3>Industrial visit day</h3><p>A guided visit linked to the course, with a learning report. Add a live challenge from the host company.</p><span class="sm">One day</span></li>
-      <li><span class="n">03</span><h3>Fun learning trip</h3><p>Two or three days at a hill station, forest or beach. Fun first, with team challenges that teach something.</p><span class="sm">2–3 days</span></li>
-      <li><span class="n">04</span><h3>Study tour</h3><p>A full tour in India or abroad, with industrial visits built in.</p><span class="sm">India or abroad</span></li>
-    </ol>
+    <div class="cl-run" data-stagger>
+      <a class="cl-card" href="trips.html"><span class="cl-im"><img src="img/new/kind-heritage.jpg" alt="The stone ghats of Varanasi on the Ganga at dawn" loading="lazy"><span class="cl-len">India or abroad</span></span><span class="cl-tx"><span class="cl-no">01</span><h3>Study tours</h3><p>A full tour planned around the syllabus, with industrial visits built in. Mountains, beaches, deserts, heritage cities or abroad.</p><span class="cl-go">See study tour ideas <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="cl-card" href="#visits"><span class="cl-im" data-scene="city"><span class="cl-len">One day or part of a tour</span></span><span class="cl-tx"><span class="cl-no">02</span><h3>Industrial visits</h3><p>A guided visit matched to the course: power projects, ports, cooperatives, tech parks or resorts. Each visit is confirmed in writing with the site.</p><span class="cl-go">Visits by course <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="cl-card" href="#ask"><span class="cl-im"><img src="img/new/kind-mountains.jpg" alt="Trekkers on a trail climbing toward a Himalayan snow peak at sunrise" loading="lazy"><span class="cl-len">Camps and treks</span></span><span class="cl-tx"><span class="cl-no">03</span><h3>Outdoor learning</h3><p>Weekend camps, treks and team challenges that build teamwork, confidence and leadership, with a short talk-through after each one.</p><span class="cl-go">Ask for a plan <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="cl-card" href="#ask"><span class="cl-im"><img src="img/p092.jpg" alt="A group cheering together on a hilltop" loading="lazy"><span class="cl-len">On campus</span></span><span class="cl-tx"><span class="cl-no">04</span><h3>Campus team days</h3><p>Team challenges and outdoor activities on your own campus, in a single day. The easiest way to start.</p><span class="cl-go">Ask for a plan <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="cl-card" href="#ask"><span class="cl-im"><img src="img/new/kind-beaches.jpg" alt="Two friends walking along a white-sand beach at golden hour" loading="lazy"><span class="cl-len">2–3 days</span></span><span class="cl-tx"><span class="cl-no">05</span><h3>Fun learning trips</h3><p>A class or department trip to a hill station, forest or beach. Fun first, with team challenges that teach something.</p><span class="cl-go">Ask for a plan <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="cl-card" href="#induction"><span class="cl-im"><img src="img/p016.jpg" alt="A student group on a summit with a flag" loading="lazy"><span class="cl-len">1–3 days</span></span><span class="cl-tx"><span class="cl-no">06</span><h3>MBA and BBA induction</h3><p>An outdoor leadership programme during orientation, so a new batch works as one team before classes begin.</p><span class="cl-go">About induction <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    </div>
+    <div class="cl-note" data-reveal><p><b>Want a company on your trip?</b> Add a live challenge to any visit or study tour. The host company sets a real problem, and names its best students for an interview or internship talk.</p><a class="btn dark sm" href="colleges-companies.html">Colleges × Companies <span class="ar"></span></a></div>
   </div>
 </section>
 
+<!-- ================= HOW IT WORKS ================= -->
 <style>
-.cx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:cx}
-.cx-steps li{position:relative;background:var(--g2);border:1px solid rgba(255,244,220,.1);border-radius:24px;padding:clamp(22px,2.4vw,28px);min-height:220px;display:flex;flex-direction:column;transition:background .6s var(--ease),border-color .6s var(--ease)}
-.cx-steps li:hover{background:var(--g3);border-color:rgba(255,220,146,.25)}
-.cx-steps .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--g);font:600 13px Archivo,sans-serif;margin-bottom:auto}
-.cx-steps h3{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.02em;line-height:1.2;margin-top:34px}
-.cx-steps p{margin:8px 0 0;font-size:14px;color:rgba(255,244,220,.72)}
-.cx-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:14px;padding:clamp(20px,2.4vw,28px);border-radius:24px;background:#F08A3E;color:var(--g)}
-.cx-note p{margin:0;max-width:44em;font:500 clamp(16px,1.4vw,19px)/1.45 Archivo,sans-serif;letter-spacing:-.01em}
-.cx-note p b{font-weight:600}
-@media(max-width:1000px){.cx-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.cx-steps{grid-template-columns:1fr}.cx-steps li{min-height:0}.cx-steps h3{margin-top:22px}}
+.cl-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cl-how li{position:relative;background:#fff;border-radius:24px;padding:clamp(20px,1.9vw,26px);min-height:230px;display:flex;flex-direction:column}
+.cl-how li:not(:last-child)::after{content:"";position:absolute;z-index:2;top:calc(clamp(20px,1.9vw,26px) + 20px);right:-12px;width:12px;height:2px;background:var(--g);opacity:.25}
+.cl-how .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--g);color:var(--gold);font:600 13px Archivo,sans-serif}
+.cl-how h3{font-size:clamp(20px,1.6vw,23px);letter-spacing:-.02em;line-height:1.2;margin-top:40px}
+.cl-how p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.cl-how li:last-child{background:var(--g);color:var(--cream)}
+.cl-how li:last-child .n{background:var(--gold);color:var(--g)}
+.cl-how li:last-child p{color:rgba(255,244,220,.72)}
+@media(max-width:1100px){.cl-how{grid-template-columns:repeat(3,minmax(0,1fr))}.cl-how li::after{display:none}}
+@media(max-width:700px){
+  .cl-how{grid-template-columns:1fr}
+  .cl-how li{min-height:0;display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 16px;padding:20px}
+  .cl-how .n{grid-row:span 2;margin:0}
+  .cl-how h3{margin-top:0}
+}
 </style>
-<!-- ================= LIVE CHALLENGE ================= -->
-<section class="tp-sec dark on-dark" id="challenge">
+<section class="tp-sec" id="how">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">Industrial visit + live challenge</span><h2 class="h2" data-words>Students don't just watch. They solve.</h2></div>
-      <p class="lead" data-reveal>Add a live challenge to any industrial visit or study tour. The host company sets a real problem, and students work on it in teams.</p>
+      <div><span class="eyebrow">How it works</span><h2 class="h2" data-words>From your brief to the trip report.</h2></div>
+      <p class="lead" data-reveal>Five steps, with nothing for faculty to chase. Every plan is made around your course, your group and your dates.</p>
     </div>
-    <ol class="cx-steps" data-stagger>
-      <li><span class="n">01</span><h3>The company sets a problem</h3><p>On the first day, the host shares a real problem from its own work.</p></li>
-      <li><span class="n">02</span><h3>Teams work on it</h3><p>Small teams research and build an answer during the trip, with our coordinator on hand.</p></li>
-      <li><span class="n">03</span><h3>Pitch on the last day</h3><p>Each team presents its answer to people from the company.</p></li>
-      <li><span class="n">04</span><h3>Feedback and a shortlist</h3><p>The company gives feedback, signs the certificates and names its best students for an interview or internship talk.</p></li>
+    <ol class="cl-how" data-stagger>
+      <li><span class="n">01</span><h3>Tell us</h3><p>The course, the number of students, the month, and a place if you have one in mind.</p></li>
+      <li><span class="n">02</span><h3>Get a plan</h3><p>A day-by-day plan and a price per student, sent on WhatsApp.</p></li>
+      <li><span class="n">03</span><h3>Approve</h3><p>Once the college approves, we sign the MOU and send consent forms for every student.</p></li>
+      <li><span class="n">04</span><h3>Travel</h3><p>A briefing before the trip, our coordinator with the group throughout, and regular updates to faculty.</p></li>
+      <li><span class="n">05</span><h3>Afterwards</h3><p>A certificate for every student, photos and reels, and a short trip report for the college.</p></li>
     </ol>
-    <div class="cx-note" data-reveal><p><b>Sponsored challenges.</b> A company can also set one case for teams from several of our partner colleges, with the final at its office or an outdoor venue. Your students can take part.</p><a class="btn dark sm" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20we%27d%20like%20our%20students%20to%20take%20part%20in%20a%20live%20industry%20challenge." target="_blank" rel="noopener">Ask about challenges <span class="ar"></span></a></div>
   </div>
 </section>
 
@@ -282,7 +316,7 @@
         <label class="fld"><span>College or school</span><input name="college" required placeholder="College name"></label>
         <label class="fld"><span>Department</span><input name="dept" placeholder="e.g. BBA"></label>
         <label class="fld"><span>Students</span><input name="size" inputmode="numeric" placeholder="e.g. 40"></label>
-        <label class="fld"><span>Programme</span><select name="prog"><option value="a study tour">Study tour</option><option value="an industrial visit day">Industrial visit day</option><option value="an industrial visit with a live challenge">Industrial visit with a live challenge</option><option value="a fun learning trip">Fun learning trip</option><option value="a campus team day">Campus team day</option><option value="an induction programme">Induction programme</option></select></label>
+        <label class="fld"><span>Programme</span><select name="prog"><option value="a study tour">Study tour</option><option value="an industrial visit day">Industrial visit day</option><option value="an industrial visit with a live challenge">Industrial visit with a live challenge</option><option value="an outdoor learning camp or trek">Outdoor learning (camp or trek)</option><option value="a campus team day">Campus team day</option><option value="a fun learning trip">Fun learning trip</option><option value="an induction programme">Induction programme</option></select></label>
         <label class="fld"><span>Preferred month</span><input name="month" placeholder="e.g. March"></label>
         <label class="fld full"><span>Where (optional)</span><input name="where" placeholder="A place you have in mind, or leave it to us"></label>
         <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
@@ -318,16 +352,22 @@
     <div class="ft-cols">
       <nav class="ft-col" aria-label="For colleges">
         <h3>For colleges</h3>
-        <a href="colleges.html" aria-current="page">Trips, visits and induction</a>
-        <a href="colleges.html#challenge">Industry challenges</a>
+        <a href="colleges.html" aria-current="page">Trips, visits and outdoor learning</a>
+        <a href="colleges.html#induction">MBA and BBA induction</a>
         <a href="trips.html">Study tour ideas</a>
         <a href="faq.html">Questions</a>
       </nav>
       <nav class="ft-col" aria-label="For companies">
         <h3>For companies</h3>
-        <a href="companies.html">Fresher programmes</a>
-        <a href="companies.html#host">Host students</a>
-        <a href="companies.html#offsites">Offsites and workations</a>
+        <a href="companies.html#team-offsite">Team offsites</a>
+        <a href="companies.html#reward-trip">Reward trips</a>
+        <a href="companies.html#workation">Workations</a>
+      </nav>
+      <nav class="ft-col" aria-label="Colleges × Companies">
+        <h3>Colleges × Companies</h3>
+        <a href="colleges-companies.html#how">How it works</a>
+        <a href="colleges-companies.html#host">Host students</a>
+        <a href="colleges-companies.html#ways">Challenges and freshers</a>
       </nav>
       <nav class="ft-col" aria-label="Company">
         <h3>Grit &amp; Trail</h3>
@@ -364,7 +404,7 @@
 /* course tabs: a sliding pill and a soft cross-fade between panels */
 (() => {
 const { $, $$, scene, reduce } = GT;
-$$('.cp-art[data-scene]').forEach(el => el.insertAdjacentHTML('afterbegin', '<span class="scene">' + scene(el.dataset.scene) + '</span>'));
+$$('.cp-art[data-scene], .cl-im[data-scene]').forEach(el => el.insertAdjacentHTML('afterbegin', '<span class="scene">' + scene(el.dataset.scene) + '</span>'));
 const tabs = $('#cpTabs'), ind = $('.cp-ind', tabs), btns = $$('[role=tab]', tabs);
 const place = b => { ind.style.left = b.offsetLeft + 'px'; ind.style.width = b.offsetWidth + 'px'; };
 const pick = (b, focus) => {

@@ -35,6 +35,7 @@
     <a href="index.html">Home</a>
     <a href="colleges.html">Colleges</a>
     <a href="companies.html">Companies</a>
+    <a href="colleges-companies.html">Colleges × Companies</a>
     <a href="trips.html">Study Tours</a>
     <a href="safety.html">Safety</a>
     <a href="about.html" class="on" aria-current="page">About</a>
@@ -42,10 +43,11 @@
   <a class="btn sm cta" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20I%27d%20like%20to%20know%20more%20about%20what%20you%20plan%20for%20colleges%20and%20companies." target="_blank" rel="noopener">WhatsApp us <span class="ar"></span></a>
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
-<nav class="mnav" id="mnav" aria-label="Menu">
+<nav class="mnav" id="mnav" aria-label="Menu" data-lenis-prevent>
   <a href="index.html">Home</a>
-  <a href="colleges.html">For colleges <small>Trips, visits, induction</small></a>
-  <a href="companies.html">For companies <small>Freshers, offsites</small></a>
+  <a href="colleges.html">For colleges <small>Trips and visits</small></a>
+  <a href="companies.html">For companies <small>Team trips</small></a>
+  <a href="colleges-companies.html">Colleges × Companies</a>
   <a href="trips.html">Study tour ideas <small>Places for groups</small></a>
   <a href="safety.html">Safety &amp; refunds</a>
   <a href="about.html" class="on">About us</a>
@@ -145,12 +147,13 @@
 <section class="tp-sec flush">
   <div class="wrap">
     <div class="tp-head">
-      <div><span class="eyebrow">What we run</span><h2 class="h2" data-words>For colleges, and for companies.</h2></div>
+      <div><span class="eyebrow">What we run</span><h2 class="h2" data-words>For colleges, for companies, and for both.</h2></div>
       <p class="lead" data-reveal>Same team, same safety rules. <a href="safety.html">Read the safety rules</a>.</p>
     </div>
-    <div class="tp-oth" data-stagger>
-      <a class="tp-ocard" href="colleges.html"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Trips · visits · induction</span><h3>For colleges</h3><p>Study tours, industrial visits, outdoor learning, fun learning trips and induction programmes.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="tp-ocard" href="companies.html"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">Freshers · challenges · offsites</span><h3>For companies</h3><p>Fresher programmes, sponsored challenges, student visits, offsites, reward trips and workations.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <div class="tp-oth three" data-stagger>
+      <a class="tp-ocard" href="colleges.html"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Trips · visits · outdoor learning</span><h3>For colleges</h3><p>Study tours, industrial visits, outdoor learning, campus team days and fun learning trips.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="colleges-companies.html"><img src="img/p092.jpg" alt="A group cheering together on a hilltop" loading="lazy"><span class="in"><span><span class="wd">Challenges · visits · freshers</span><h3>Colleges × Companies</h3><p>Bring a company into a college visit. Students solve a real problem, and the best get noticed.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="tp-ocard" href="companies.html"><img src="img/new/trail-work.jpg" data-fb="img/p018.jpg" alt="A professional working on a laptop on a veranda above the Munnar tea gardens" loading="lazy"><span class="in"><span><span class="wd">Offsites · reward trips · workations</span><h3>For companies</h3><p>Team offsites, reward trips and workations, with one GST invoice.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
     </div>
   </div>
 </section>
@@ -226,16 +229,22 @@
     <div class="ft-cols">
       <nav class="ft-col" aria-label="For colleges">
         <h3>For colleges</h3>
-        <a href="colleges.html">Trips, visits and induction</a>
-        <a href="colleges.html#challenge">Industry challenges</a>
+        <a href="colleges.html">Trips, visits and outdoor learning</a>
+        <a href="colleges.html#induction">MBA and BBA induction</a>
         <a href="trips.html">Study tour ideas</a>
         <a href="faq.html">Questions</a>
       </nav>
       <nav class="ft-col" aria-label="For companies">
         <h3>For companies</h3>
-        <a href="companies.html">Fresher programmes</a>
-        <a href="companies.html#host">Host students</a>
-        <a href="companies.html#offsites">Offsites and workations</a>
+        <a href="companies.html#team-offsite">Team offsites</a>
+        <a href="companies.html#reward-trip">Reward trips</a>
+        <a href="companies.html#workation">Workations</a>
+      </nav>
+      <nav class="ft-col" aria-label="Colleges × Companies">
+        <h3>Colleges × Companies</h3>
+        <a href="colleges-companies.html#how">How it works</a>
+        <a href="colleges-companies.html#host">Host students</a>
+        <a href="colleges-companies.html#ways">Challenges and freshers</a>
       </nav>
       <nav class="ft-col" aria-label="Company">
         <h3>Grit &amp; Trail</h3>
