@@ -94,356 +94,425 @@
 </nav>
 
 <main>
-<!-- ================= HERO ================= -->
+<!-- Home page laid out after bykojourneys.com (15 Dec 2026): hero with search, trips by kind, solo banner,
+     numbers, departures by date, where we go, for colleges, photos, a reminder, nine reasons, call to action.
+     Our own words, photos and facts only. Section classes: hm- shared, hx- hero, kd- trips, bn- banner,
+     nb- numbers, dp- departures, mp- where we go, cg- colleges, cf-/gal- photos, rm- reminder, wy- reasons, ct- call to action. -->
 <style>
-.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:var(--g)}
-.hero-media{position:absolute;inset:-2% 0 0;will-change:transform}
-.hero-media picture,.hero-img{display:block;width:100%;height:100%}
-.hero-img{object-fit:cover;object-position:50% 62%}
-.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,47,43,.55) 0%,rgba(15,47,43,0) 24%,rgba(15,47,43,0) 46%,rgba(15,47,43,.7) 100%)}
-.hero-word{position:absolute;left:0;right:0;top:calc(var(--hd) + 1vh);z-index:2;text-align:center;pointer-events:none}
-.hw{display:inline-block;margin:0;font:600 clamp(64px,min(21.5vw,34vh),330px)/.88 Archivo,sans-serif;letter-spacing:-.055em;white-space:nowrap;color:#fff;-webkit-mask-image:linear-gradient(180deg,#000 28%,rgba(0,0,0,.1) 98%);mask-image:linear-gradient(180deg,#000 28%,rgba(0,0,0,.1) 98%)}
-.hw .hwd{display:inline-block;white-space:nowrap}
-.hw .l{display:inline-block}
-.hero-bottom{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-.hero-copy h1{font-size:clamp(30px,3.6vw,54px);font-weight:500;max-width:13em;line-height:1.06}
-.hero-copy p{font-size:16px;opacity:.9;margin:16px 0 26px;max-width:31em}
-.hm-btns{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:480px){.hm-btns .btn{flex:1 1 100%;justify-content:space-between}}
-/* hero trail picker: frosted glass over the photo, no image inside */
-.hcard{width:min(340px,100%);flex:none;color:#fff;border-radius:24px;padding:8px;background:rgba(15,47,43,.42);border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(10,30,27,.28),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hcard{background:rgba(15,47,43,.26)}}
-.hcard .hc-top{padding:12px 12px 8px}
-.hcard .t{display:flex;align-items:center;gap:8px;font:600 15px/1.2 Archivo,sans-serif;margin:0}
-.hcard .t::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.hcard .s{font-size:13px;color:rgba(255,255,255,.78);margin:5px 0 0;line-height:1.5}
-.htr{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
-.htr a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;color:#fff;text-decoration:none;transition:background .45s var(--ease)}
-.htr a:hover,.htr a:focus-visible{background:rgba(255,255,255,.12)}
-.htr li+li a{position:relative}
-.htr li+li a::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:rgba(255,255,255,.14);transition:opacity .45s var(--ease)}
-.htr li:hover+li a::before,.htr a:hover::before{opacity:0}
-.htr img,.htr .hed{width:36px;height:36px;border-radius:10px;flex:none;object-fit:cover}
-.htr .hed{display:grid;place-items:center;background:var(--open);color:#fff;font:600 10.5px/1 Archivo,sans-serif;letter-spacing:-.01em}
-.htr .hed.b{background:var(--gold);color:var(--g)}
-.htr b{display:block;font:600 15px/1.2 Archivo,sans-serif}
-.htr small{font-size:12px;color:rgba(255,255,255,.72)}
-.htr .go{margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none;transition:transform .55s var(--ease),background .4s var(--ease),color .4s var(--ease)}
-.htr .go svg{width:12px;height:12px}
-.htr a:hover .go{transform:rotate(-45deg);background:var(--gold);color:var(--g)}
-@media(max-width:900px){
-  .hero{height:auto;min-height:100svh;padding:calc(var(--hd) + 10px) var(--pad) 22px;display:flex;flex-direction:column}
-  .hero-word{position:relative;top:auto;text-align:left}
-  .hw{font-size:clamp(60px,28vw,200px);white-space:normal;line-height:.84;-webkit-mask-image:linear-gradient(180deg,#000 50%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(180deg,#000 50%,rgba(0,0,0,.3) 100%)}
-  .hero-bottom{position:relative;left:auto;right:auto;bottom:auto;flex-direction:column;align-items:stretch;gap:28px;margin-top:auto;padding-top:26px}
-  .hcard{width:100%}
+.hm-sec{padding:clamp(72px,8vw,116px) 0}
+.hm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 48px;margin-bottom:clamp(26px,3vw,40px)}
+.hm-head .lead{margin:0;max-width:26em}
+.hm-h{font-size:clamp(40px,5.6vw,80px);line-height:.98;letter-spacing:-.05em}
+.hm-h em{font-style:normal;color:var(--open)}
+.on-dark .hm-h em{color:var(--gold)}
+.hm-more{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 Archivo,sans-serif;color:var(--g);text-decoration:none;padding:0 0 7px;border-bottom:2px solid var(--gold);white-space:nowrap}
+.hm-more svg{width:14px;height:14px;transition:transform .5s var(--ease)}
+.hm-more:hover svg{transform:translateX(4px)}
+.on-dark .hm-more{color:var(--cream)}
+.hm-arrows{display:flex;gap:8px}
+.hm-arrows .ibtn svg{width:15px;height:15px}
+.hm-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 4);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px;margin:0 -2px}
+.hm-rail::-webkit-scrollbar{display:none}
+.hm-rail>*{scroll-snap-align:start}
+@media(max-width:1100px){.hm-rail{grid-auto-columns:calc((100% - 32px) / 3)}}
+@media(max-width:760px){.hm-rail{grid-auto-columns:calc((100% - 16px) / 1.6)}}
+@media(max-width:480px){.hm-rail{grid-auto-columns:80%}}
+</style>
+
+<!-- ================= HERO: photo, headline, badges, trip search ================= -->
+<style>
+.hx{position:relative;z-index:3;min-height:100svh;display:flex;color:#fff;background:var(--g)}
+.hx-bg{position:absolute;inset:0;overflow:hidden}
+.hx-media{position:absolute;inset:-2% 0 0;will-change:transform}
+.hx-media picture,.hx-img{display:block;width:100%;height:100%}
+.hx-img{object-fit:cover;object-position:50% 62%}
+.hx-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,47,43,.8) 0%,rgba(15,47,43,.45) 42%,rgba(15,47,43,.05) 72%),linear-gradient(180deg,rgba(15,47,43,.5) 0%,rgba(15,47,43,0) 22%,rgba(15,47,43,0) 58%,rgba(15,47,43,.72) 100%)}
+.hx-in{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;padding-top:calc(var(--hd) + 40px);padding-bottom:clamp(24px,4vh,44px)}
+.hx-copy{margin-top:auto;max-width:760px}
+.hx-eb{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 12px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hx-eb::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.hx-h{font-size:clamp(46px,6.6vw,104px);line-height:.94;letter-spacing:-.05em}
+.hx-h em{font-style:normal;color:var(--gold)}
+.hx-p{font-size:clamp(15px,1.2vw,17px);max-width:32em;margin:20px 0 28px;color:rgba(255,255,255,.88)}
+.hx-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.hx-ghost{--bb:rgba(255,255,255,.1);--bt:#fff;--ab:#fff;--at:var(--g);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hx-badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;padding:0;font-size:13px;color:rgba(255,255,255,.85)}
+.hx-badges li{display:flex;align-items:center;gap:8px}
+.hx-badges svg{width:16px;height:16px;color:var(--gold);flex:none}
+.hx-find{position:relative;width:min(680px,100%);margin:clamp(36px,7vh,76px) auto 0}
+.hx-search{display:flex;align-items:center;gap:12px;background:#fff;color:var(--g);border-radius:22px;padding:10px 10px 10px 12px;box-shadow:0 24px 60px rgba(8,24,21,.35)}
+.hx-sic{width:42px;height:42px;border-radius:14px;background:var(--cream);display:grid;place-items:center;flex:none}
+.hx-sic svg{width:18px;height:18px}
+.hx-fld{flex:1;min-width:0;display:flex;flex-direction:column}
+.hx-fld label{font:600 10.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.hx-fld input{border:0;outline:0;background:none;font:500 16px/1.3 Poppins,sans-serif;color:var(--g);padding:6px 0 2px;width:100%;-webkit-appearance:none;appearance:none}
+.hx-fld input::placeholder{color:#7D8D88}
+.hx-fld input::-webkit-search-cancel-button{display:none}
+.hx-search:focus-within{box-shadow:0 24px 60px rgba(8,24,21,.35),0 0 0 3px var(--gold)}
+.hx-go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;background:var(--g);color:var(--cream);font:600 14px/1 Poppins,sans-serif;padding:0 18px;height:48px;cursor:pointer;flex:none;transition:background .4s var(--ease)}
+.hx-go:hover{background:var(--g3)}
+.hx-go svg{width:14px;height:14px}
+.hx-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;background:#fff;color:var(--g);border-radius:18px;box-shadow:0 24px 60px rgba(8,24,21,.3);max-height:min(380px,52vh);overflow:auto}
+.hx-list a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--g)}
+.hx-list li.on a,.hx-list a:hover{background:var(--bg)}
+.hx-list img,.hx-list .scene,.hx-list .hx-ph{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;overflow:hidden}
+.hx-list .hx-ph{background:var(--mint)}
+.hx-list b{display:block;font:600 15px/1.25 Archivo,sans-serif}
+.hx-list small{display:block;font-size:12px;color:var(--soft);line-height:1.4}
+.hx-list .tag{margin-left:auto}
+.hx-list .none a{font-size:14px;justify-content:space-between}
+.hx-list .none svg{width:14px;height:14px;flex:none}
+.hx-pop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.hx-pop>span{font:600 11px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-right:4px}
+.hx-pop a{color:#fff;text-decoration:none;font-size:13px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .4s var(--ease),color .4s var(--ease)}
+.hx-pop a:hover{background:#fff;color:var(--g)}
+@media(max-width:760px){
+  .hx-shade{background:linear-gradient(180deg,rgba(15,47,43,.55) 0%,rgba(15,47,43,.12) 26%,rgba(15,47,43,.5) 55%,rgba(15,47,43,.92) 100%)}
+  .hx-btns .btn{flex:1 1 100%;justify-content:space-between}
+  .hx-search{padding:8px 8px 8px 10px;gap:10px}
+  .hx-sic{width:36px;height:36px;border-radius:12px}
+  .hx-go{padding:0 14px;height:44px}
+  .hx-pop{justify-content:flex-start}
 }
 </style>
-<section class="hero" id="top">
-  <div class="hero-media">
-    <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="img/new/hero-mobile.jpg" data-fb="img/hero-mobile.webp">
-      <img class="hero-img" src="img/new/hero-desktop.jpg" data-fb="img/hero-desktop.webp" alt="Snow mountains at dusk above a valley" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="hero-shade"></div>
-  <div class="hero-word" aria-hidden="true"><p class="hw">Grit &amp; Trail</p></div>
-  <div class="hero-bottom">
-    <div class="hero-copy">
-      <h1><span class="sr">Grit &amp; Trail: </span><span id="heroTitle">Come alone. Leave with a crew.</span></h1>
-      <p>Group trips from Delhi to the mountains, with travellers your age. Every traveller's ID is checked and rooms are single-gender. We plan college trips and treks too.</p>
-      <div class="hm-btns"><a class="btn" href="trips.html">See upcoming trips <span class="ar"></span></a><a class="btn gold" href="colleges.html">For colleges <span class="ar"></span></a></div>
+<section class="hx" id="top">
+  <div class="hx-bg">
+    <div class="hx-media">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/new/hero-mobile.jpg" data-fb="img/hero-mobile.webp">
+        <img class="hx-img" src="img/new/hero-desktop.jpg" data-fb="img/hero-desktop.webp" alt="Snow mountains at dusk above a valley" fetchpriority="high">
+      </picture>
     </div>
-    <aside class="hcard" aria-label="Next trips from Delhi">
-      <div class="hc-top">
-        <p class="t">Next trips from Delhi</p>
-        <p class="s">Open group trips. Come solo or bring a friend.</p>
-      </div>
-      <ul class="htr" id="heroTrips">
-        <li><a href="trip.html?id=manali" data-trip="manali"><img src="img/p000.jpg" alt=""><span><b>Manali, Kasol &amp; Sissu</b><small>From Delhi</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="trip.html?id=chitkul" data-trip="chitkul"><img src="img/p009.jpg" alt=""><span><b>Chitkul, Sangla &amp; Kalpa</b><small>From Delhi</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="trip.html?id=chopta" data-trip="chopta"><img src="img/p016.jpg" alt=""><span><b>Chopta, Chandrashila &amp; Rishikesh</b><small>From Delhi</small></span><span class="go"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <div class="hx-shade"></div>
+  </div>
+  <div class="wrap hx-in">
+    <div class="hx-copy">
+      <p class="hx-eb">Group trips from Delhi</p>
+      <h1 class="hx-h"><span class="sr">Grit &amp; Trail: </span><span id="heroTitle">Come alone.<br><em>Leave with a crew.</em></span></h1>
+      <p class="hx-p">Trips from Delhi to the mountains with travellers your age. Every traveller's ID is checked and rooms are single-gender. We plan college trips and treks too.</p>
+      <div class="hx-btns"><a class="btn gold" href="trips.html">See upcoming trips <span class="ar"></span></a><a class="btn hx-ghost" href="colleges.html">For colleges <span class="ar"></span></a></div>
+      <ul class="hx-badges">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5s-5.5-5-5.5-9a5.5 5.5 0 0 1 11 0c0 4-5.5 9-5.5 9z"/><circle cx="10" cy="8.5" r="2"/></g></svg><span><span data-count="open">5</span> trips from Delhi</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9.3" r="1.8"/><path d="M4.8 13.2c.6-1.1 1.5-1.6 2.7-1.6s2.1.5 2.7 1.6M12 8.5h3.5M12 11h2.5"/></g></svg>ID check for everyone</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7.5" r="2.6"/><circle cx="14" cy="8.5" r="2.2"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4"/></g></svg>Ages 18–25 and 26–36</li>
       </ul>
-    </aside>
+    </div>
+    <div class="hx-find">
+      <form class="hx-search" id="hxSearch" role="search" action="trips.html">
+        <span class="hx-sic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></g></svg></span>
+        <span class="hx-fld"><label for="hxQ">Where to?</label><input id="hxQ" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Manali, Chitkul, Chopta…" role="combobox" aria-autocomplete="list" aria-controls="hxList" aria-expanded="false"></span>
+        <button class="hx-go" type="submit">Search <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <ul class="hx-list" id="hxList" role="listbox" aria-label="Matching trips" hidden></ul>
+      <div class="hx-pop" id="hxPop"><span>Popular</span></div>
+    </div>
   </div>
 </section>
 
-<!-- ================= INTRO + NUMBERS ================= -->
+<!-- ================= TRIPS BY KIND: tabs and a card rail ================= -->
 <style>
-.intro{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,120px)}
-.in-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.1fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:end}
-.in-a,.in-b{border-radius:22px;overflow:hidden;position:relative}
-.in-a{aspect-ratio:1/1.08}
-.in-b{aspect-ratio:3/4;margin-bottom:-90px}
-.in-a img,.in-b img{width:100%;height:100%;object-fit:cover}
-.in-txt .stmt{font:500 clamp(22px,2.45vw,36px)/1.28 Archivo,sans-serif;letter-spacing:-.022em;margin:0 0 30px;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(80px,10vw,140px)}
-.stat{position:relative;background:#fff;border-radius:24px;padding:26px;min-height:clamp(190px,17vw,230px);display:flex;flex-direction:column;justify-content:flex-end;transition:background .7s var(--ease),color .7s var(--ease)}
-.stat .tag{position:absolute;top:22px;left:22px}
-.stat .ic{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:background .7s var(--ease),color .7s var(--ease)}
-.stat .ic svg{width:18px;height:18px}
-.stat .num{font:500 clamp(48px,5.4vw,80px)/1 Archivo,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat .lab{font:600 12px/1.4 Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin-top:12px;min-height:2.8em;transition:color .7s var(--ease)}
-.stat:hover{background:var(--g);color:var(--cream)}
-.stat:hover .lab{color:rgba(255,244,220,.72)}
-.stat:hover .ic{background:var(--gold);color:var(--g)}
-@media(max-width:900px){
-  .in-grid{grid-template-columns:1fr 1fr;align-items:start}
-  .in-txt{grid-column:1/-1;order:-1}
-  .in-b{margin:40px 0 0}
-  .stats{grid-template-columns:1fr}
-}
+.kd-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.kd-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0}
+.kd-tabs::-webkit-scrollbar{display:none}
+.kd-tab{flex:none;display:inline-flex;align-items:center;gap:9px;padding:5px 15px 5px 5px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 13px/1 Archivo,sans-serif;color:var(--g);cursor:pointer;white-space:nowrap;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.kd-tab img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.kd-tab:hover{border-color:var(--g)}
+.kd-tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){.kd-bar .hm-arrows{display:none}.kd-tabs{margin:0 calc(var(--pad) * -1);padding:2px var(--pad)}}
+.kd-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:var(--g2);isolation:isolate}
+.kd-card[hidden]{display:none}
+.kd-card>img,.kd-card>.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.1s var(--ease)}
+.kd-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,47,43,.18) 0%,rgba(15,47,43,0) 28%,rgba(15,47,43,.2) 52%,rgba(15,47,43,.93) 100%)}
+.kd-card:hover>img,.kd-card:hover>.scene{transform:scale(1.06)}
+.kd-tags{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px}
+.kd-tags span{font:600 11.5px/1 Poppins,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(255,253,248,.93);color:var(--g)}
+.kd-tags span.o{background:var(--openT);color:var(--open)}
+.kd-tags span.c{background:var(--mint);color:var(--campus)}
+.kd-b{padding:18px}
+.kd-t{display:block;font:500 clamp(19px,1.5vw,22px)/1.15 Archivo,sans-serif;letter-spacing:-.02em}
+.kd-w{display:block;font-size:12.5px;color:rgba(255,255,255,.8);margin-top:6px;line-height:1.45}
+.kd-d{display:block;font-size:12.5px;color:var(--gold);margin-top:4px}
+.kd-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:13px}
+.kd-f b{font:600 14px/1.2 Archivo,sans-serif}
+.kd-v{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600;white-space:nowrap}
+.kd-v svg{width:13px;height:13px;transition:transform .5s var(--ease)}
+.kd-card:hover .kd-v svg{transform:translateX(3px)}
 </style>
-<section class="intro" id="about-us">
+<section class="hm-sec" id="trips">
   <div class="wrap">
-    <div class="in-grid">
-      <div class="in-a" data-par="6"><img src="img/new/home-intro-a.jpg" data-fb="img/p009.jpg" data-fb-alt="A group at the Chitkul village sign" alt="Students sharing chai at a hillside café on a study tour" loading="lazy"></div>
-      <div class="in-txt">
-        <span class="eyebrow">What Grit &amp; Trail does</span>
-        <p class="stmt" data-ink>We run group trips from Delhi for people who want to travel but don't want to wait for friends to say yes. And we plan study tours and treks for colleges. Same team and the same care, whether you come solo or with your whole class.</p>
-        <a class="btn dark" href="about.html">Meet the team <span class="ar"></span></a>
+    <div class="hm-head">
+      <div><span class="eyebrow">Open trips · from Delhi</span><h2 class="h2 hm-h" data-words>Trips from Delhi,<br><em>ready to join.</em></h2></div>
+      <a class="hm-more" href="trips.html">See all upcoming trips <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="kd-bar">
+      <div class="kd-tabs" role="group" aria-label="Show trips">
+        <button class="kd-tab" type="button" data-tab="all" aria-pressed="true" aria-controls="kdRail"><img src="img/p092.jpg" alt="">All open trips</button>
+        <button class="kd-tab" type="button" data-tab="hp" aria-pressed="false" aria-controls="kdRail"><img src="img/p000.jpg" alt="">Himachal</button>
+        <button class="kd-tab" type="button" data-tab="uk" aria-pressed="false" aria-controls="kdRail"><img src="img/p016.jpg" alt="">Uttarakhand</button>
+        <button class="kd-tab" type="button" data-tab="col" aria-pressed="false" aria-controls="kdRail"><img src="img/p010.jpg" alt="">College study tours</button>
       </div>
-      <div class="in-b" data-par="10"><img src="img/new/home-intro-b.jpg" data-fb="img/p013.jpg" data-fb-alt="Friends river rafting" alt="A student walking through a blue lane in Jodhpur" loading="lazy"></div>
+      <div class="hm-arrows"><button class="ibtn" type="button" data-rail="kdRail" data-dir="-1" aria-label="Previous trips"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ibtn" type="button" data-rail="kdRail" data-dir="1" aria-label="More trips"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
-    <div class="stats" data-stagger>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><circle cx="7" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="num" data-odo data-value="500+">500+</div><div class="lab">Students and travellers on our team’s trips</div></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><path d="M2 8l8-4 8 4-8 4zM5 9.5V14c0 1 2.2 2 5 2s5-1 5-2V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div class="num" data-odo data-value="15+">15+</div><div class="lab">Partner colleges</div></div>
-      <div class="stat"><span class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 6V4.5h5V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div class="num" data-odo data-value="50+">50+</div><div class="lab">Working professionals hosted</div></div>
-    </div>
+    <div class="hm-rail" id="kdRail" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ================= UPCOMING TRIPS (cards and departures built from js/trips.js) ================= -->
+<!-- ================= BANNER: travelling on your own ================= -->
 <style>
-.hm-dq{margin:0 0 12px;font:600 13px Archivo,sans-serif;color:var(--soft)}
-.hm-deps{margin:0 0 clamp(26px,3vw,40px)}
-.hm-more{display:flex;justify-content:center;margin:clamp(26px,3vw,38px) 0 0}
-@media(max-width:980px){.hm-deps .tp-deps{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}}
+.bn-sec{padding:0 0 clamp(60px,7vw,96px)}
+.bn{position:relative;overflow:hidden;border-radius:32px;background:radial-gradient(120% 90% at 85% 8%,#22514A 0%,#163C36 42%,var(--g) 78%);color:var(--cream);padding:clamp(28px,4.4vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.bn-ridge{position:absolute;left:0;right:0;bottom:-1px;height:30%;pointer-events:none}
+.bn-ridge svg{width:100%;height:100%}
+.bn-copy,.bn-art{position:relative;z-index:1}
+.bn-eb{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 12px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bn-eb::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.bn-h{font-size:clamp(36px,4.6vw,66px);line-height:.98;letter-spacing:-.045em;color:#fff}
+.bn-h em{font-style:normal;color:var(--gold)}
+.bn-tiles{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.bn-tiles li{min-width:96px;padding:13px 14px;border-radius:14px;background:rgba(255,244,220,.08);border:1px solid rgba(255,244,220,.16);text-align:center}
+.bn-tiles b{display:block;font:500 26px/1 Archivo,sans-serif;letter-spacing:-.03em;color:#fff}
+.bn-tiles small{display:block;margin-top:7px;font:600 10.5px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,244,220,.7)}
+.bn-facts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:22px 0 28px}
+.bn-facts small{display:block;font:600 10.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,244,220,.62)}
+.bn-facts b{display:block;margin-top:7px;font:500 18px/1.1 Archivo,sans-serif;color:#fff}
+.bn-art{min-height:360px;height:100%}
+.bn-pol{position:absolute;margin:0;background:#fff;padding:10px 10px 40px;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.35);width:clamp(170px,17vw,240px)}
+.bn-pol img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.bn-pol figcaption{position:absolute;left:0;right:0;bottom:11px;text-align:center;font:italic 500 17px/1 Fraunces,serif;color:var(--g)}
+.bn-pol::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:rgba(255,220,146,.86);transform:rotate(-3deg)}
+.bn-pol.a{left:6%;top:0;transform:rotate(-6deg)}
+.bn-pol.b{right:2%;bottom:2%;transform:rotate(5deg)}
+.bn-stick{position:absolute;left:34%;top:46%;transform:rotate(-9deg);background:var(--gold);color:var(--g);font:italic 600 19px/1 Fraunces,serif;padding:11px 16px;border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.25);white-space:nowrap}
+@media(max-width:900px){.bn{grid-template-columns:1fr}.bn-art{min-height:320px}.bn-pol{width:min(48%,220px)}.bn-stick{left:auto;right:4%;top:8%}}
+@media(max-width:520px){.bn-tiles{flex-wrap:nowrap}.bn-tiles li{flex:1 1 0;min-width:0;padding:12px 8px}.bn-tiles b{font-size:23px}}
 </style>
-<section class="tp-sec cream" id="trips">
+<section class="bn-sec" aria-label="Travelling on your own">
   <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Upcoming trips</span><h2 class="h2" data-words>Trips from Delhi, ready to join.</h2></div>
-      <p class="lead" data-reveal>Snow, rivers, old villages and long mountain roads. Every trip starts and ends in Delhi, with our coordinator from start to finish.</p>
-    </div>
-    <div class="hm-deps" data-deps-wrap><p class="hm-dq">Next departures</p><ul class="tp-deps" data-trail="open" aria-label="Next departures"></ul></div>
-    <div class="tp-grid" data-trail="open" data-stagger></div>
-    <p class="hm-more"><a class="btn dark" href="trips.html">See all upcoming trips <span class="ar"></span></a></p>
-  </div>
-</section>
-
-<!-- ================= WHY TRAVEL WITH US (open trips and college trips) ================= -->
-<style>
-.hm-bf{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.hm-bb{border-radius:30px;padding:clamp(24px,3.4vw,46px)}
-.hm-bb.a{background:var(--paper);color:var(--ink)}
-.hm-bb.b{background:rgba(255,244,220,.06);border:1px solid rgba(255,244,220,.14)}
-.hm-bb h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin-bottom:22px}
-.hm-bb ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.hm-bb li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;font-size:16px;line-height:1.5}
-.hm-bb li b{font-weight:600}
-.hm-bb li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:-1px}
-.hm-bb.a li::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%23FFDC92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.hm-bb.b li{color:rgba(255,244,220,.8)}
-.hm-bb.b li b{color:var(--cream)}
-.hm-bb.b li::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 13.4l3.4 3.4L18.4 9' fill='none' stroke='%230F2F2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.hm-stamp{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;z-index:2;border-radius:50%;background:#F08A3E;color:var(--g);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.hm-stamp svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:hm-spin 22s linear infinite}
-.hm-stamp text{font:700 11.5px Archivo,sans-serif;letter-spacing:.18em;fill:var(--g)}
-.hm-stamp b{font:italic 500 30px/1 Fraunces,serif;color:var(--cream)}
-@keyframes hm-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.hm-stamp svg{animation:none}}
-@media(min-width:901px){.hm-bb.a{padding-right:84px}.hm-bb.b{padding-left:84px}}
-.hm-sign{margin:clamp(28px,3vw,40px) 0 0;text-align:center;font:italic 400 20px Fraunces,serif;color:var(--gold)}
-@media(max-width:900px){.hm-bf{grid-template-columns:1fr;gap:12px}.hm-stamp{position:relative;left:auto;top:auto;margin:-40px auto -40px;width:104px;height:104px}.hm-stamp b{font-size:24px}}
-</style>
-<section class="tp-sec dark on-dark" id="why">
-  <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Why travel with us</span><h2 class="h2" data-words>Easy to join on your own.</h2></div>
-      <p class="lead" data-reveal>Open trips are made for people who come on their own. These are the rules that make that easy, and the ones we follow for every college group.</p>
-    </div>
-    <div class="hm-bf" data-stagger>
-      <div class="hm-bb a">
-        <h3>On every open trip</h3>
-        <ul>
-          <li><span><b>ID check for everyone.</b> We check a government ID for every traveller before the trip. If we can't verify someone, their advance is refunded in full.</span></li>
-          <li><span><b>Separate age groups,</b> 18–25 and 26–36, so you travel with people at your stage of life.</span></li>
-          <li><span><b>Single-gender rooms.</b> You always share a room with travellers of the same gender.</span></li>
-          <li><span><b>A coordinator from Delhi and back,</b> one person to call for anything, start to finish.</span></li>
+    <div class="bn on-dark" data-reveal>
+      <div class="bn-ridge" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 L140 70 L250 110 L380 40 L520 120 L640 80 L760 130 L900 60 L1040 115 L1200 75 L1200 200 L0 200Z" fill="rgba(255,244,220,.05)"/><path d="M0 160 L170 115 L300 150 L450 100 L600 155 L760 120 L920 165 L1080 125 L1200 150 L1200 200 L0 200Z" fill="rgba(255,244,220,.07)"/></svg></div>
+      <div class="bn-copy">
+        <p class="bn-eb">Travelling on your own?</p>
+        <h2 class="bn-h" data-words>Solo, but never<br><em>on your own.</em></h2>
+        <ul class="bn-tiles">
+          <li><b>ID</b><small>Checked for all</small></li>
+          <li><b>18–25</b><small>Age group</small></li>
+          <li><b>26–36</b><small>Age group</small></li>
         </ul>
+        <div class="bn-facts">
+          <div><small>Rooms</small><b>Single-gender</b></div>
+          <div><small>Coordinator</small><b>Delhi and back</b></div>
+          <div><small>Can't verify an ID?</small><b>Advance refunded</b></div>
+        </div>
+        <a class="btn gold" href="safety.html#open-trips">How we keep it safe <span class="ar"></span></a>
       </div>
-      <div class="hm-stamp" aria-hidden="true">
-        <svg viewBox="0 0 116 116"><defs><path id="hmRing" d="M58 58m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#hmRing">LEARN ✦ EXPLORE ✦ UNWIND ✦ LEARN ✦ EXPLORE ✦</textPath></text></svg>
-        <b>✦</b>
-      </div>
-      <div class="hm-bb b">
-        <h3>On every college trip</h3>
-        <ul>
-          <li><span><b>The paperwork, done.</b> An MOU, bilingual consent forms for every student and a briefing before the trip.</span></li>
-          <li><span><b>Care on the ground.</b> A coordinator throughout, a female coordinator on mixed groups, and rooms shared by gender.</span></li>
-          <li><span><b>Learning built in.</b> Industrial visits and activities matched to the course, not just sightseeing.</span></li>
-          <li><span><b>Proof afterwards.</b> A certificate for every student and a short trip report with photos and reels.</span></li>
-        </ul>
+      <div class="bn-art" aria-hidden="true">
+        <figure class="bn-pol a"><img src="img/p009.jpg" alt="" loading="lazy"><figcaption>Chitkul</figcaption></figure>
+        <figure class="bn-pol b"><img src="img/p092.jpg" alt="" loading="lazy"><figcaption>Hilltop</figcaption></figure>
+        <span class="bn-stick">Come solo!</span>
       </div>
     </div>
-    <p class="hm-sign" data-reveal>See you on the trail. Team Grit &amp; Trail</p>
   </div>
 </section>
 
-<!-- ================= FOR COLLEGES (short: each kind of place opens colleges.html#tours filtered) ================= -->
+<!-- ================= NUMBERS ================= -->
 <style>
-.places{padding:clamp(56px,7vw,100px) 0}
-.sx-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);align-items:center}
-.sx-head .lead{margin-bottom:26px}
-.sx-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.sx-k{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--g);color:#fff;text-decoration:none}
-.sx-k img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.sx-k:hover img{transform:scale(1.06)}
-.sx-k::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,47,43,.8),rgba(15,47,43,0) 58%)}
-.sx-k span{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;font:600 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
-.sx-k.sx-own{display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:var(--gold);color:var(--g)}
-.sx-own::after{display:none}
-.sx-own b{font:600 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
-.sx-own small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--g)}
-.sx-own i{width:40px;height:40px;border-radius:50%;background:var(--g);color:var(--cream);display:grid;place-items:center}
-.sx-own i svg{width:16px;height:16px}
-@media(max-width:980px){
-  .sx-grid{grid-template-columns:1fr;gap:26px}
-  .sx-kinds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad) * -1);padding:2px var(--pad) 6px;scrollbar-width:none}
-  .sx-kinds::-webkit-scrollbar{display:none}
-  .sx-k{flex:0 0 136px;scroll-snap-align:start}
-  .sx-k.sx-own{flex-basis:170px}
-}
+.nb{background:#fff;border-block:1px solid var(--line)}
+.nb-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb-c{text-align:center;padding:clamp(22px,3vw,34px) 10px}
+.nb-c+.nb-c{border-left:1px solid var(--line)}
+.nb-c b{display:block;font:500 clamp(30px,3.2vw,44px)/1 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nb-c small{display:block;margin-top:9px;font:600 11px/1.35 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:700px){.nb-in{grid-template-columns:1fr 1fr}.nb-c:nth-child(3){border-left:0}.nb-c:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
-<section class="places" id="places">
-  <div class="wrap sx-grid">
-    <div class="sx-head">
-      <span class="eyebrow">For colleges</span>
-      <h2 class="h2" data-words>College trips and treks.</h2>
-      <p class="lead" data-reveal>Study tours, industrial visits, treks and camps for college groups, planned on request around your course. Pick a kind of place to see study tour ideas.</p>
-      <a class="btn dark" href="colleges.html" data-reveal>Plan a college trip <span class="ar"></span></a>
-    </div>
-    <div class="sx-kinds" data-stagger>
-      <a class="sx-k" href="colleges.html?kind=Mountains#tours"><img src="img/new/kind-mountains.jpg" alt="" loading="lazy"><span>Mountains</span></a>
-      <a class="sx-k" href="colleges.html?kind=Beaches#tours"><img src="img/new/kind-beaches.jpg" alt="" loading="lazy"><span>Beaches</span></a>
-      <a class="sx-k" href="colleges.html?kind=Deserts#tours"><img src="img/new/kind-deserts.jpg" alt="" loading="lazy"><span>Deserts</span></a>
-      <a class="sx-k" href="colleges.html?kind=Backwaters#tours"><img src="img/new/kind-backwaters.jpg" alt="" loading="lazy"><span>Backwaters</span></a>
-      <a class="sx-k" href="colleges.html?kind=Forests#tours"><img src="img/new/kind-forests.jpg" alt="" loading="lazy"><span>Forests</span></a>
-      <a class="sx-k" href="colleges.html?kind=Cities#tours"><img src="img/new/kind-heritage.jpg" alt="" loading="lazy"><span>Cities</span></a>
-      <a class="sx-k" href="colleges.html?kind=Abroad#tours"><img src="img/new/kind-abroad.jpg" alt="" loading="lazy"><span>Abroad</span></a>
-      <a class="sx-k sx-own" href="colleges.html#ask"><span><b>Somewhere else?</b><small>Tell us where, and we’ll plan it.</small></span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-    </div>
+<section class="nb" aria-label="Our team in numbers">
+  <div class="wrap nb-in">
+    <div class="nb-c"><b data-odo data-value="500+">500+</b><small>Travellers on our team's trips</small></div>
+    <div class="nb-c"><b data-odo data-value="15+">15+</b><small>Partner colleges</small></div>
+    <div class="nb-c"><b data-odo data-value="50+">50+</b><small>Working professionals hosted</small></div>
+    <div class="nb-c"><b data-odo data-count="open" data-value="5">5</b><small>Open trips from Delhi</small></div>
   </div>
 </section>
 
-<!-- ================= HOW AN OPEN TRIP WORKS (pinned route, dark) ================= -->
+<!-- ================= DEPARTURES BY DATE (built from dates in js/trips.js; a WhatsApp box until there are dates) ================= -->
 <style>
-.route{background:var(--g);color:var(--cream);overflow:hidden}
-.marq{padding-top:clamp(50px,6vw,80px);overflow:hidden;white-space:nowrap;pointer-events:none}
-.marq .mt{display:inline-flex;font:600 clamp(64px,10vw,150px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(255,220,146,.32);will-change:transform}
-.marq .mt span{padding-right:.4em}
-.rt-pin{min-height:100vh;padding:clamp(30px,5vh,56px) 0 clamp(40px,6vh,70px);display:flex;flex-direction:column}
-.rt-pin>.wrap{width:100%;flex:1;display:flex;flex-direction:column}
-.rt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.rt-head h2{max-width:12em}
-.rt-count{position:relative}
-.rt-more{position:absolute;right:0;bottom:100%;margin-bottom:16px;white-space:nowrap}
-@media(max-width:980px){.rt-more{position:static;margin:0 0 18px}}
-.rt-count{text-align:right}
-.rt-count b{display:block;font:500 clamp(46px,5vw,72px)/1 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.rt-count b em{font-style:normal;color:var(--gold)}
-.rt-count small{display:block;font-size:13px;opacity:.7;max-width:19em;margin:8px 0 0 auto}
-.rt-track{position:relative;flex:1;min-height:560px;margin-top:44px}
-.rt-line{position:absolute;left:10%;right:10%;top:50%;height:2px;margin-top:-1px;background:rgba(255,244,220,.14)}
-.rt-fill{position:absolute;inset:0;background:var(--gold);transform-origin:left center;transform:scaleX(0)}
-.rt-stop{position:absolute;top:50%;width:min(224px,17vw);transform:translateX(-50%)}
-.rt-node{position:absolute;left:50%;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1.5px solid rgba(255,244,220,.4);background:var(--g);display:grid;place-items:center;font:600 12px Archivo,sans-serif;z-index:2;transition:background .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease),box-shadow .6s var(--ease)}
-.rt-stop.past .rt-node{background:var(--cream);color:var(--g);border-color:var(--cream)}
-.rt-stop.on .rt-node{background:var(--gold);color:var(--g);border-color:var(--gold);box-shadow:0 0 0 9px rgba(255,220,146,.16)}
-.rt-card{position:absolute;left:0;right:0;background:var(--g2);border:1px solid rgba(255,244,220,.1);border-radius:20px;padding:8px;opacity:.42;transform:translateY(var(--dy,0));transition:background .7s var(--ease),color .7s var(--ease),opacity .7s var(--ease),transform .9s var(--ease)}
-.rt-stop.up .rt-card{bottom:40px;--dy:14px}
-.rt-stop.dn .rt-card{top:40px;--dy:-14px}
-.rt-stop.past .rt-card,.rt-stop.on .rt-card{opacity:1;--dy:0px}
-.rt-stop.on .rt-card{background:var(--gold);color:var(--g)}
-.rt-card .im{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--g)}
-.rt-card .im img{width:100%;height:100%;object-fit:cover}
-.rt-card .k{display:block;font:600 11px Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:12px 6px 4px;transition:color .7s var(--ease)}
-.rt-stop.on .rt-card .k{color:var(--g)}
-.rt-card h3{font-size:18px;margin:0 6px;letter-spacing:-.02em}
-.rt-card p{font-size:13px;line-height:1.5;margin:6px 6px 6px;opacity:.78}
-@media(max-width:980px),(prefers-reduced-motion:reduce){
-  .rt-pin{min-height:0}
-}
-@media(max-width:980px){
-  .rt-count{text-align:left}.rt-count small{margin-left:0}
-  .rt-track{min-height:0;margin-top:36px}
-  .rt-line{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0}
-  .rt-fill{transform-origin:center top;transform:scaleY(0)}
-  .rt-stop{position:relative;top:auto;left:auto!important;width:auto;transform:none;padding-left:62px;margin-bottom:18px}
-  .rt-node{left:21px;top:22px}
-  .rt-card,.rt-stop.up .rt-card,.rt-stop.dn .rt-card{position:relative;top:auto;bottom:auto;--dy:0px}
-  .rt-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;align-items:center}
-  .rt-card .im{grid-row:span 3;aspect-ratio:1}
-  .rt-card .k{margin:4px 0 0}.rt-card h3{margin:0}.rt-card p{margin:2px 0 4px}
-}
-@media(prefers-reduced-motion:reduce){.rt-card{opacity:1}.rt-fill{transform:none}}
+.dp-months{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dp-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 12.5px/1 Archivo,sans-serif;color:var(--g);cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.dp-chip:hover{border-color:var(--g)}
+.dp-chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--cream)}
+.dp-days{display:flex;gap:clamp(10px,1.6vw,20px);overflow-x:auto;scrollbar-width:none;padding:6px 4px 16px;border-bottom:1px solid var(--line)}
+.dp-days::-webkit-scrollbar{display:none}
+.dp-day{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;color:var(--g);padding:0}
+.dp-day .c{width:60px;height:60px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.dp-day .c small{font:600 9.5px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.dp-day .c b{font:600 21px/1 Archivo,sans-serif;margin-top:4px}
+.dp-day>small{font-size:11.5px;color:var(--soft)}
+.dp-day:hover .c{border-color:var(--g)}
+.dp-day[aria-pressed=true] .c{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,220,146,.4);background:var(--paper)}
+.dp-day[aria-pressed=true]>small{color:var(--g);font-weight:600}
+.dp-sel{font:600 14px/1.3 Archivo,sans-serif;margin:22px 0 14px}
+.dp-card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:var(--g);transition:box-shadow .5s var(--ease),transform .6s var(--ease)}
+.dp-card:hover{box-shadow:0 18px 40px rgba(15,47,43,.12);transform:translateY(-3px)}
+.dp-ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g2)}
+.dp-ph img,.dp-ph .scene{width:100%;height:100%;object-fit:cover}
+.dp-date{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--g);font:700 12px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px}
+.dp-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dp-b small{font:600 10.5px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.dp-b b{font:500 19px/1.2 Archivo,sans-serif;letter-spacing:-.02em}
+.dp-m{font-size:13px;color:var(--soft)}
+.dp-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:600 14px/1.2 Archivo,sans-serif}
+.dp-v{display:inline-flex;align-items:center;gap:6px;color:var(--open);white-space:nowrap}
+.dp-v svg{width:13px;height:13px}
+.dp-none{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 28px;background:#fff;border-radius:26px;padding:clamp(22px,3vw,34px)}
+.dp-cal{width:64px;height:64px;border-radius:18px;background:var(--cream);display:grid;place-items:center;color:var(--g)}
+.dp-cal svg{width:28px;height:28px}
+.dp-none h3{font-size:clamp(20px,1.8vw,26px)}
+.dp-none p{margin:8px 0 0;color:var(--soft);font-size:15px;max-width:40em}
+.dp-trips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.dp-trips a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--bg);color:var(--g);text-decoration:none;font:600 13px/1 Archivo,sans-serif;transition:background .4s var(--ease),color .4s var(--ease)}
+.dp-trips a svg{width:12px;height:12px}
+.dp-trips a:hover{background:var(--g);color:var(--cream)}
+@media(max-width:760px){.dp-none{grid-template-columns:1fr}.dp-none .btn{justify-self:start}}
 </style>
-<section class="route on-dark" id="route">
-  <div class="marq" aria-hidden="true"><div class="mt"><span>Manali ✦ Kasol ✦ Sissu ✦ Chitkul ✦ Chopta ✦ McLeodganj ✦ Jibhi ✦</span><span>Manali ✦ Kasol ✦ Sissu ✦ Chitkul ✦ Chopta ✦ McLeodganj ✦ Jibhi ✦</span></div></div>
-  <div class="rt-pin">
-    <div class="wrap">
-      <div class="rt-head">
-        <div><span class="eyebrow">How an open trip works</span><h2 class="h2" data-words>From one message to the mountains.</h2></div>
-        <div class="rt-count"><a class="btn gold sm rt-more" href="trips.html">See upcoming trips <span class="ar"></span></a><b aria-hidden="true"><em id="rtNum">01</em> / 05</b><small>Scroll along the route. Each stop lights up as you reach it.</small></div>
-      </div>
-      <div class="rt-track" id="rtTrack">
-        <div class="rt-line"><div class="rt-fill"></div></div>
-        <div class="rt-stop up" style="left:10%"><span class="rt-node">01</span><div class="rt-card"><div class="im"><img src="img/p092.jpg" alt="" loading="lazy"></div><span class="k">Stop 01 · Pick</span><h3>Choose a trip</h3><p>Pick a trip and a date. Not sure which one? Ask us.</p></div></div>
-        <div class="rt-stop dn" style="left:30%"><span class="rt-node">02</span><div class="rt-card"><div class="im"><img src="img/p016.jpg" alt="" loading="lazy"></div><span class="k">Stop 02 · Message</span><h3>Message us on WhatsApp</h3><p>Your name, age group and how many are coming. No payment yet.</p></div></div>
-        <div class="rt-stop up" style="left:50%"><span class="rt-node">03</span><div class="rt-card"><div class="im"><img src="img/p009.jpg" alt="" loading="lazy"></div><span class="k">Stop 03 · Check</span><h3>ID check and advance</h3><p>Share a government ID and pay the advance to hold your seat.</p></div></div>
-        <div class="rt-stop dn" style="left:70%"><span class="rt-node">04</span><div class="rt-card"><div class="im"><img src="img/p013.jpg" alt="" loading="lazy"></div><span class="k">Stop 04 · Meet</span><h3>Meet in Delhi</h3><p>Meet the coordinator and your group at the meeting point.</p></div></div>
-        <div class="rt-stop up" style="left:90%"><span class="rt-node">05</span><div class="rt-card"><div class="im"><img src="img/p025.jpg" alt="" loading="lazy"></div><span class="k">Stop 05 · Go</span><h3>Come back with a crew</h3><p>Days in the mountains with people your age.</p></div></div>
-      </div>
+<section class="hm-sec" id="departures" style="padding-top:clamp(64px,7vw,100px)">
+  <div class="wrap">
+    <div class="hm-head">
+      <div><span class="eyebrow">Fixed departures from Delhi</span><h2 class="h2 hm-h" data-words>Pick a date.<br><em>Pack a bag.</em></h2></div>
+      <a class="hm-more" href="trips.html">View all upcoming trips <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div id="dpHas" hidden>
+      <div class="dp-months" id="dpMonths" role="group" aria-label="Show dates in"></div>
+      <div class="dp-days" id="dpDays" role="group" aria-label="Departure dates"></div>
+      <p class="dp-sel" id="dpSel" aria-live="polite"></p>
+      <div class="hm-rail" id="dpList"></div>
+    </div>
+    <div class="dp-none" id="dpNone" data-reveal>
+      <span class="dp-cal"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3M6.5 11h2M11.5 11h2M6.5 14h2"/></g></svg></span>
+      <div><h3>The next dates go out on WhatsApp.</h3><p>Tell us which trip you like and your age group. We'll send the open dates and the price per person from Delhi. Nothing to pay until you decide.</p></div>
+      <a class="btn dark" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20which%20group%20trips%20from%20Delhi%20have%20open%20dates%3F" target="_blank" rel="noopener">Get the next dates <span class="ar"></span></a>
+      <div class="dp-trips" id="dpTrips"></div>
     </div>
   </div>
 </section>
 
-<!-- ================= GALLERY (coverflow of real trip photos) ================= -->
+<!-- ================= WHERE WE GO (dark) ================= -->
 <style>
-.gal{padding:clamp(90px,11vw,150px) 0 clamp(60px,8vw,100px);overflow:hidden}
-.cf{position:relative;height:clamp(400px,46vw,540px);margin-top:clamp(40px,5vw,60px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.cf-s{position:absolute;left:50%;top:50%;width:clamp(240px,25vw,340px);aspect-ratio:3/4;margin:0;border-radius:26px;overflow:hidden;cursor:pointer;background:var(--g);box-shadow:0 26px 50px rgba(15,47,43,.16)}
+.mp{background:var(--g);color:var(--cream);padding:clamp(72px,8vw,116px) 0}
+.mp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:clamp(28px,3vw,42px)}
+.mp-head .lead{color:rgba(255,244,220,.74);max-width:33em}
+.mp-side{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mp-st{display:flex;border:1px solid rgba(255,244,220,.16);border-radius:18px;background:rgba(255,244,220,.05)}
+.mp-st div{padding:12px 18px;text-align:center}
+.mp-st div+div{border-left:1px solid rgba(255,244,220,.14)}
+.mp-st b{display:block;font:500 24px/1 Archivo,sans-serif;color:#fff}
+.mp-st small{display:block;margin-top:6px;font:600 10px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,244,220,.6)}
+.mp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mp-t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;min-height:220px;padding:18px;background:var(--g2)}
+.mp-t>img,.mp-t>.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.1s var(--ease)}
+.mp-t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,47,43,0) 30%,rgba(15,47,43,.9))}
+.mp-t:hover>img,.mp-t:hover>.scene{transform:scale(1.05)}
+.mp-big{grid-column:1/5;grid-row:1/3;min-height:clamp(380px,38vw,520px);padding:clamp(20px,2.6vw,34px)}
+.mp-md{grid-column:5/7}
+.mp-sm{min-height:clamp(150px,14vw,200px);padding:14px}
+.mp-pill{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px}
+.mp-pill>span{font:600 11px/1 Poppins,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(255,253,248,.93);color:var(--g)}
+.mp-pill>span.gd{background:var(--gold)}
+.mp-pill>span.c{background:var(--mint);color:var(--campus)}
+.mp-eb{font:600 10.5px/1.3 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.mp-t h3{font-size:clamp(20px,1.8vw,26px);margin-top:6px}
+.mp-big h3{font-size:clamp(32px,3.8vw,56px)}
+.mp-t p{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.82);line-height:1.5}
+.mp-go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:600 13px/1 Archivo,sans-serif;color:var(--gold)}
+.mp-go svg{width:13px;height:13px;transition:transform .5s var(--ease)}
+.mp-t:hover .mp-go svg{transform:translateX(3px)}
+.mp-sm h3{font-size:16px;letter-spacing:-.015em}
+.mp-sm .mp-eb{font-size:9.5px;letter-spacing:.12em}
+@media(max-width:980px){.mp-big{grid-column:1/-1;grid-row:auto;min-height:420px}.mp-md{grid-column:span 3}.mp-sm{grid-column:span 2}}
+@media(max-width:560px){.mp-big{min-height:380px}.mp-md{grid-column:1/-1}.mp-sm{grid-column:span 3}}
+</style>
+<section class="mp on-dark" id="where">
+  <div class="wrap">
+    <div class="mp-head">
+      <div><span class="eyebrow">Where we go</span><h2 class="h2 hm-h" data-words>Delhi to the hills,<br><em>and beyond for colleges.</em></h2><p class="lead" data-reveal>Open trips head into Himachal and Uttarakhand. College trips also go to beaches, deserts, backwaters, forests, old cities and abroad.</p></div>
+      <div class="mp-side" data-reveal>
+        <div class="mp-st"><div><b data-count="states">2</b><small>States</small></div><div><b data-count="open">5</b><small>Open trips</small></div><div><b data-count="campus">10</b><small>Tour ideas</small></div></div>
+        <a class="btn gold sm" href="trips.html">Explore trips <span class="ar"></span></a>
+      </div>
+    </div>
+    <div class="mp-grid" data-stagger>
+      <a class="mp-t mp-big" href="trips.html"><img src="img/new/kind-mountains.jpg" data-fb="img/p000.jpg" alt="Snow peaks above a mountain valley" loading="lazy"><span class="mp-pill"><span class="gd"><span data-count="hp">4</span> <span data-plural="hp">open trip|open trips</span></span><span>From Delhi</span></span><span class="mp-eb">Snow, rivers and café lanes</span><h3>Himachal Pradesh</h3><p>Manali, Kasol &amp; Sissu · Chitkul, Sangla &amp; Kalpa · McLeodganj, Triund &amp; Bir · Jibhi, Tirthan &amp; Kasol</p><span class="mp-go">View trips <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="mp-t mp-md" href="trip.html?id=chopta"><img src="img/p016.jpg" alt="A group on a summit with a flag" loading="lazy"><span class="mp-pill"><span class="gd"><span data-count="uk">1</span> <span data-plural="uk">open trip|open trips</span></span></span><span class="mp-eb">Meadows and the Ganga</span><h3>Uttarakhand</h3><p>Chopta, Chandrashila &amp; Rishikesh</p></a>
+      <a class="mp-t mp-md" href="colleges.html#tours"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour" loading="lazy"><span class="mp-pill"><span class="c">For colleges</span></span><span class="mp-eb">Study tours</span><h3>Across India and abroad</h3><p><span data-count="campus">10</span> study tour ideas, planned on request</p></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Beaches#tours"><img src="img/new/kind-beaches.jpg" data-fb="scene:beach" alt="A beach below green cliffs" loading="lazy"><span class="mp-eb">College tours</span><h3>Beaches</h3></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Deserts#tours"><img src="img/new/kind-deserts.jpg" data-fb="scene:desert" alt="Sand dunes in the Thar desert" loading="lazy"><span class="mp-eb">College tours</span><h3>Deserts</h3></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Backwaters#tours"><img src="img/new/kind-backwaters.jpg" data-fb="scene:backwater" alt="A houseboat on the backwaters" loading="lazy"><span class="mp-eb">College tours</span><h3>Backwaters</h3></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Forests#tours"><img src="img/new/kind-forests.jpg" data-fb="scene:forest" alt="A green forest trail" loading="lazy"><span class="mp-eb">College tours</span><h3>Forests</h3></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Cities#tours"><img src="img/new/kind-heritage.jpg" data-fb="scene:city" alt="An old city lane" loading="lazy"><span class="mp-eb">College tours</span><h3>Cities</h3></a>
+      <a class="mp-t mp-sm" href="colleges.html?kind=Abroad#tours"><img src="img/new/kind-abroad.jpg" data-fb="scene:city" alt="A city skyline abroad" loading="lazy"><span class="mp-eb">College tours</span><h3>Abroad</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOR COLLEGES (cream) ================= -->
+<style>
+.cg{background:var(--cream);padding:clamp(72px,8vw,116px) 0}
+.cg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cg .hm-h em{color:var(--campus)}
+.cg-h{font-size:clamp(36px,4.2vw,62px)}
+.cg .lead{max-width:31em;margin-top:18px}
+.cg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cg-art{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:var(--g)}
+.cg-art>img,.cg-art>.scene{width:100%;height:100%;object-fit:cover}
+.cg-start{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.96);border-radius:18px;padding:14px 16px;color:var(--g)}
+.cg-start small{display:block;font:600 10.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.cg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cg-chips span{font:600 12.5px/1 Archivo,sans-serif;padding:8px 12px;border-radius:999px;background:var(--mint);color:var(--campus)}
+.cg-steps{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cg-steps li{background:var(--paper);border-radius:22px;padding:22px 24px}
+.cg-steps b{font:600 13px/1 Archivo,sans-serif;color:var(--campus);letter-spacing:.06em}
+.cg-steps h3{font-size:20px;margin:12px 0 8px;letter-spacing:-.02em}
+.cg-steps p{margin:0;font-size:14.5px;color:var(--soft)}
+@media(max-width:900px){.cg-top{grid-template-columns:1fr}.cg-art{order:-1;aspect-ratio:16/11}.cg-steps{grid-template-columns:1fr}}
+</style>
+<section class="cg" id="colleges">
+  <div class="wrap">
+    <div class="cg-top">
+      <div>
+        <span class="eyebrow">For colleges</span>
+        <h2 class="h2 hm-h cg-h" data-words>Bringing your class?<br><em>We plan around your course.</em></h2>
+        <p class="lead" data-reveal>Study tours, industrial visits, treks and camps for college groups. Every trip is planned on request and priced per student, with the MOU and consent forms done for you.</p>
+        <div class="cg-btns" data-reveal><a class="btn dark" href="colleges.html#ask">Plan a college trip <span class="ar"></span></a><a class="btn" href="colleges.html">See college trips <span class="ar"></span></a></div>
+      </div>
+      <div class="cg-art" data-reveal>
+        <img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" data-fb-alt="Students in Kinnauri caps with snow peaks behind" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy">
+        <div class="cg-start"><small>Tell us any of these to start</small><div class="cg-chips"><span>Course</span><span>Students</span><span>Month</span><span>Budget</span><span>Kind of trip</span></div></div>
+      </div>
+    </div>
+    <ol class="cg-steps" data-stagger>
+      <li><b>01</b><h3>Tell us</h3><p>The course, the number of students, the month, and a place if you have one in mind.</p></li>
+      <li><b>02</b><h3>Get a plan</h3><p>A day-by-day plan and a price per student, sent on WhatsApp.</p></li>
+      <li><b>03</b><h3>Approve and go</h3><p>We sign the MOU, send consent forms for every student, and our coordinator travels with the group.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PHOTOS (dark coverflow of real trip photos; Instagram reels appear here once REELS has links) ================= -->
+<style>
+.gal{background:#0B211E;color:var(--cream);padding:clamp(72px,8vw,110px) 0 clamp(60px,7vw,96px);overflow:hidden}
+.cf{position:relative;height:clamp(380px,44vw,540px);margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:1300px}
+.cf-s{position:absolute;left:50%;top:50%;width:clamp(220px,23vw,320px);aspect-ratio:3/4.2;margin:0;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--g2);box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .cf-s img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cf-s figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,253,248,.95);color:var(--g);border-radius:14px;padding:12px;text-align:center;font:600 13px Archivo,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.cf-s figcaption::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:8px;vertical-align:middle}
+.cf-s::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(11,33,30,.42);transition:opacity .6s var(--ease)}
+.cf-s.on::before{opacity:0}
+.cf-s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,33,30,0) 55%,rgba(11,33,30,.85))}
+.cf-s figcaption{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;font:600 16px/1.2 Archivo,sans-serif;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cf-s figcaption small{display:block;font:600 10.5px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .cf-s.on figcaption{opacity:1;transform:none}
-.cf-dots{display:flex;justify-content:center;gap:2px;margin-top:26px}
-.cf-dots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.cf-dots button::before{content:"";width:7px;height:7px;border-radius:999px;background:#C4D0CC;transition:width .6s var(--ease),background .5s var(--ease)}
-.cf-dots button.on::before{width:24px;background:var(--g)}
-</style>
-<section class="gal" id="moments">
-  <div class="wrap center">
-    <span class="eyebrow">Gallery</span>
-    <h2 class="h2" data-words>Moments from the trail.</h2>
-    <p class="lead" data-reveal>Real photos from trips run by our team.</p>
-  </div>
-  <div class="cf" id="cf" aria-roledescription="carousel" aria-label="Trip photos">
-    <figure class="cf-s"><img src="img/p009.jpg" alt="A group at the Chitkul village sign" loading="lazy"><figcaption>Chitkul</figcaption></figure>
-    <figure class="cf-s"><img src="img/p000.jpg" alt="Travellers in snow suits" loading="lazy"><figcaption>Snow days</figcaption></figure>
-    <figure class="cf-s"><img src="img/p016.jpg" alt="A group on a summit with a flag" loading="lazy"><figcaption>Summit</figcaption></figure>
-    <figure class="cf-s"><img src="img/p013.jpg" alt="Friends river rafting" loading="lazy"><figcaption>River run</figcaption></figure>
-    <figure class="cf-s"><img src="img/p092.jpg" alt="Friends cheering on a hilltop" loading="lazy"><figcaption>New friends</figcaption></figure>
-    <figure class="cf-s"><img src="img/p018.jpg" alt="A tent and chai in a mountain meadow" loading="lazy"><figcaption>Camp mornings</figcaption></figure>
-    <figure class="cf-s"><img src="img/p025.jpg" alt="Paragliding over green hills" loading="lazy"><figcaption>Big skies</figcaption></figure>
-    <figure class="cf-s"><img src="img/p010.jpg" alt="Students in Kinnauri caps with snow peaks" loading="lazy"><figcaption>Kinnauri caps</figcaption></figure>
-  </div>
-  <div class="cf-dots" id="cfDots" role="tablist" aria-label="Choose a photo"></div>
-</section>
-
-<!-- ================= INSTAGRAM REELS (built from REELS in js/trips.js; removed while it is empty) ================= -->
-<style>
+.cf-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.cf-ctl .ibtn{background:rgba(255,244,220,.06);border-color:rgba(255,244,220,.2);color:var(--cream)}
+.cf-ctl .ibtn:hover{background:var(--gold);border-color:var(--gold);color:var(--g)}
+.cf-n{font:600 13px/1 Archivo,sans-serif;color:rgba(255,244,220,.75);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.gal-reels{margin-top:clamp(40px,5vw,64px)}
+.gal-reels h3{font-size:clamp(22px,2vw,28px);margin-bottom:18px;color:#fff}
 .op-rl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px) / 4);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none;overscroll-behavior-x:contain}
 .op-rl::-webkit-scrollbar{display:none}
 .op-rc{position:relative;display:block;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:var(--g2);scroll-snap-align:start;color:#fff;text-decoration:none}
@@ -456,125 +525,131 @@
 @media(max-width:900px){.op-rl{grid-auto-columns:calc((100% - 14px) / 2.3)}}
 @media(max-width:560px){.op-rl{grid-auto-columns:64%}}
 </style>
-<section class="tp-sec flush" id="reels">
+<section class="gal on-dark" id="moments">
   <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">On Instagram</span><h2 class="h2" data-words>See a trip before you plan one.</h2></div>
-      <div><p class="lead" data-reveal>Real trips, filmed by our team.</p><a class="btn dark" href="https://instagram.com/gritandtrail" target="_blank" rel="noopener" data-reveal style="margin-top:18px">Follow @gritandtrail <span class="ar"></span></a></div>
+    <div class="hm-head">
+      <div><span class="eyebrow">From the trail</span><h2 class="h2 hm-h" data-words>Real trips,<br><em>real photos.</em></h2></div>
+      <a class="btn sm hx-ghost" href="https://instagram.com/gritandtrail" target="_blank" rel="noopener">Follow @gritandtrail <span class="ar"></span></a>
     </div>
-    <div class="op-rl" id="rlList" data-stagger></div>
+  </div>
+  <div class="cf" id="cf" aria-roledescription="carousel" aria-label="Trip photos">
+    <figure class="cf-s"><img src="img/p009.jpg" alt="A group at the Chitkul village sign" loading="lazy"><figcaption><small>Kinnaur</small>Chitkul</figcaption></figure>
+    <figure class="cf-s"><img src="img/p000.jpg" alt="Travellers in snow suits" loading="lazy"><figcaption><small>Himachal</small>Snow days</figcaption></figure>
+    <figure class="cf-s"><img src="img/p016.jpg" alt="A group on a summit with a flag" loading="lazy"><figcaption><small>Uttarakhand</small>Summit</figcaption></figure>
+    <figure class="cf-s"><img src="img/p013.jpg" alt="Friends river rafting" loading="lazy"><figcaption><small>On the river</small>River run</figcaption></figure>
+    <figure class="cf-s"><img src="img/p092.jpg" alt="Friends cheering on a hilltop" loading="lazy"><figcaption><small>The crew</small>New friends</figcaption></figure>
+    <figure class="cf-s"><img src="img/p018.jpg" alt="A tent and chai in a mountain meadow" loading="lazy"><figcaption><small>Campsite</small>Camp mornings</figcaption></figure>
+    <figure class="cf-s"><img src="img/p025.jpg" alt="Paragliding over green hills" loading="lazy"><figcaption><small>Up high</small>Big skies</figcaption></figure>
+    <figure class="cf-s"><img src="img/p010.jpg" alt="Students in Kinnauri caps with snow peaks" loading="lazy"><figcaption><small>Kinnaur</small>Kinnauri caps</figcaption></figure>
+  </div>
+  <div class="cf-ctl"><button class="ibtn" type="button" id="cfPrev" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="cf-n" id="cfNum" aria-live="polite">1 / 8</span><button class="ibtn" type="button" id="cfNext" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="wrap gal-reels" id="reels">
+    <h3>On Instagram</h3>
+    <div class="op-rl" id="rlList"></div>
   </div>
 </section>
 
-<!-- ================= REVIEWS ================= -->
+<!-- ================= A LITTLE REMINDER ================= -->
 <style>
-.rev{padding:clamp(40px,6vw,80px) 0 clamp(90px,11vw,150px)}
-.rv-card{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) 96px;background:#fff;border-radius:30px;padding:12px;margin-top:clamp(40px,5vw,56px);min-height:360px}
-.rv-art{position:relative;border-radius:22px;overflow:hidden;background:var(--g)}
-.rv-art .ra{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease2);z-index:1}
-.rv-art .ra.was{clip-path:inset(0);z-index:1;transition:none}
-.rv-art .ra.on{clip-path:inset(0);z-index:2}
-.rv-art .ra .scene{height:100%}
-.rv-art .qm{position:absolute;z-index:3;left:22px;top:18px;font:600 90px/1 Fraunces,serif;color:var(--cream);opacity:.95}
-.rv-body{display:grid;padding:clamp(22px,3.4vw,44px)}
-.rq{margin:0;grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s .6s}
-.rq.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .2s,transform .9s var(--ease) .2s,visibility 0s}
-.rq .st{color:var(--open);letter-spacing:3px;font-size:15px}
-.rq blockquote{margin:16px 0 0;font:400 clamp(19px,1.9vw,26px)/1.45 Archivo,sans-serif;letter-spacing:-.015em}
-.rq .who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:26px;font-size:13px;color:var(--soft)}
-.rq .who b{background:var(--bg);color:var(--ink);padding:8px 13px;border-radius:999px;font:600 13px Archivo,sans-serif}
-.rv-nav{display:grid;grid-template-rows:1fr 1fr;border-left:1px solid var(--line)}
-.rv-nav button{background:none;border:0;cursor:pointer;color:var(--g);display:grid;place-items:center}
-.rv-nav button:first-child{border-bottom:1px solid var(--line)}
-.rv-nav svg{width:22px;height:22px;transition:transform .6s var(--ease)}
-.rv-nav button:hover svg{transform:translateX(4px)}
-.rv-nav button.prev:hover svg{transform:translateX(-4px)}
-.rv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:22px}
-.rv-foot .note{font-size:13px;color:var(--soft);margin:0;max-width:34em}
-.cols{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.cols .cap{font:600 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-right:6px}
-.cols span.c{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;font-weight:500}
-.cols span.c b{display:inline-grid;place-items:center;min-width:42px;height:30px;padding:0 8px;border-radius:999px;background:var(--g);color:var(--cream);font:700 12px Archivo,sans-serif;letter-spacing:.03em}
-@media(max-width:820px){
-  .rv-card{grid-template-columns:1fr;min-height:0}
-  .rv-art{aspect-ratio:16/8}
-  .rv-body{padding:22px 10px 18px;min-height:270px}
-  .rv-nav{grid-template-rows:none;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line)}
-  .rv-nav button{height:56px}
-  .rv-nav button:first-child{border-bottom:0;border-right:1px solid var(--line)}
-}
+.rm{position:relative;text-align:center;padding:clamp(84px,10vw,140px) var(--pad) clamp(60px,7vw,100px);overflow:hidden}
+.rm-eb{display:block;font:600 11.5px/1 Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:24px}
+.rm-q{position:relative;z-index:1;margin:0 auto;max-width:13em;font:500 clamp(42px,7.4vw,112px)/.95 Archivo,sans-serif;letter-spacing:-.055em;color:var(--g)}
+.rm-q em{font-style:normal;color:var(--open)}
+.rm-q .nw{white-space:nowrap}
+@media(max-width:560px){.rm-q{font-size:clamp(32px,9.4vw,52px)}}
+.rm-mark{position:absolute;left:50%;top:54%;width:min(560px,86vw);transform:translate(-50%,-50%);color:var(--g);opacity:.05;pointer-events:none}
 </style>
-<section class="rev" id="reviews">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Reviews</span>
-      <h2 class="h2" data-words>Kind words from our travellers.</h2>
-    </div>
-    <div class="rv-card" data-reveal>
-      <div class="rv-art" aria-hidden="true">
-        <div class="ra on" data-scene="mountain"></div><div class="ra" data-scene="forest"></div><div class="ra" data-scene="snow"></div>
-        <span class="qm">“</span>
-      </div>
-      <div class="rv-body" aria-live="polite">
-        <figure class="rq on"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>Safe for solo girls. Everything was well organised and perfect.</blockquote><figcaption class="who"><b>Puja Nagar</b>Google review · Unplanned Diaries</figcaption></figure>
-        <figure class="rq"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>The management was top notch and the trip leader Nishant was also very supportive and have great knowledge about the places.</blockquote><figcaption class="who"><b>Sayali Pingale</b>Google review · Unplanned Diaries</figcaption></figure>
-        <figure class="rq"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>They took care of everything from start to finish.</blockquote><figcaption class="who"><b>Aniket Dohre</b>Google review · Unplanned Diaries</figcaption></figure>
-      </div>
-      <div class="rv-nav">
-        <button class="next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-    <div class="rv-foot">
-      <p class="note">Five-star Google reviews from travellers on our team’s trips.</p>
-      <div class="cols"><span class="cap">15+ partner colleges, including</span><span class="c"><b>SVC</b>Sadhu Vaswani Autonomous College</span><span class="c"><b>BSSS</b>The Bhopal School of Social Sciences</span><span class="c"><b>ABES</b>ABES Engineering College</span></div>
-    </div>
-  </div>
+<section class="rm" aria-label="A little reminder">
+  <svg class="rm-mark" viewBox="0 0 200 140" aria-hidden="true"><path d="M10 130 L80 20 L115 72 L135 44 L190 130Z" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></svg>
+  <span class="rm-eb">Learn. Explore. Unwind.</span>
+  <p class="rm-q" data-words>Strangers on <span class="nw">day one.</span><br><em>A crew by <span class="nw">day two.</span></em></p>
 </section>
 
-<!-- ================= FAQ ================= -->
+<!-- ================= WHY TRAVEL WITH US (nine reasons) + REVIEWS ================= -->
 <style>
-.op-fl{max-width:820px;margin:0 auto;display:grid;gap:10px}
-.op-fq{background:#fff;border-radius:18px;border:1.5px solid transparent;transition:border-color .5s var(--ease)}
-.op-fq[open]{border-color:var(--g)}
-.op-fq summary{display:flex;align-items:center;gap:16px;padding:19px 22px;cursor:pointer;list-style:none;font:500 16px/1.4 Archivo,sans-serif;letter-spacing:-.01em}
-.op-fq summary::-webkit-details-marker{display:none}
-.op-fq summary span{flex:1}
-.op-pm{position:relative;width:30px;height:30px;border-radius:50%;background:var(--bg);flex:none;transition:transform .6s var(--ease),background .4s var(--ease),color .4s var(--ease)}
-.op-pm::before,.op-pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
-.op-pm::after{transform:translate(-50%,-50%) rotate(90deg)}
-.op-fq[open] .op-pm{transform:rotate(135deg);background:var(--g);color:var(--cream)}
-.op-fq p{margin:0;padding:0 22px 20px;color:var(--soft);font-size:15px}
-.op-fq p a{color:var(--g);font-weight:600}
-.op-fh{text-align:center;margin:0 auto clamp(32px,4vw,52px)}
-.op-fh .h2{max-width:none}
-.op-fmore{text-align:center;margin:clamp(26px,3vw,36px) 0 0}
+.wy-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.wy-t{position:relative;background:#fff;border-radius:22px;padding:22px 22px 24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:178px}
+.wy-ic{width:42px;height:42px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--g);flex:none}
+.wy-ic svg{width:19px;height:19px}
+.wy-n{position:absolute;top:22px;right:22px;font:600 22px/1 Archivo,sans-serif;color:var(--open);letter-spacing:-.02em}
+.wy-tx{margin-top:auto}
+.wy-t h3{font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.wy-t p{margin:7px 0 0;font-size:14px;color:var(--soft);line-height:1.55}
+.wy-1{grid-column:1/6}
+.wy-2{grid-column:6/10;grid-row:1/3;background:var(--g);border-color:var(--g);color:var(--cream)}
+.wy-2 p{color:rgba(255,244,220,.75)}.wy-2 .wy-ic{background:var(--gold)}.wy-2 .wy-n{color:var(--gold)}
+.wy-3{grid-column:10/13;grid-row:1/3;background:var(--cream);border-color:var(--cream)}
+.wy-3 .wy-ic{background:#fff}
+.wy-4{grid-column:1/6}
+.wy-5{grid-column:1/6;background:var(--gold);border-color:var(--gold)}
+.wy-5 p{color:rgba(15,47,43,.78)}.wy-5 .wy-ic{background:var(--g);color:var(--gold)}.wy-5 .wy-n{color:var(--g)}
+.wy-6{grid-column:6/10}
+.wy-7{grid-column:10/13}
+.wy-8{grid-column:1/6}
+.wy-9{grid-column:6/13;border:1.5px solid var(--g)}
+@media(max-width:980px){.wy-grid{grid-template-columns:1fr 1fr}.wy-t{grid-column:auto;grid-row:auto}.wy-9{grid-column:1/-1}}
+@media(max-width:560px){.wy-grid{grid-template-columns:1fr}.wy-t{min-height:0}.wy-tx{margin-top:0}}
+.wy-revs{margin-top:clamp(44px,5vw,68px)}
+.wy-rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 30px;margin-bottom:18px}
+.wy-rh h3{font-size:clamp(24px,2.2vw,32px)}
+.wy-rh p{margin:6px 0 0;font-size:13.5px;color:var(--soft)}
+.wy-rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wy-rq{margin:0;background:#fff;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.wy-rq .st{color:var(--open);letter-spacing:3px;font-size:14px}
+.wy-rq blockquote{margin:12px 0 20px;font:400 17px/1.5 Archivo,sans-serif;letter-spacing:-.01em}
+.wy-rq figcaption{margin-top:auto;font-size:12.5px;color:var(--soft)}
+.wy-rq figcaption b{display:block;color:var(--g);font:600 14px/1.3 Archivo,sans-serif}
+.wy-cols{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wy-cols .cap{font:600 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-right:4px}
+.wy-cols span.c{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 13px 5px 5px;font-size:12.5px;font-weight:500;border:1px solid var(--line)}
+.wy-cols span.c b{display:inline-grid;place-items:center;min-width:40px;height:28px;padding:0 8px;border-radius:999px;background:var(--g);color:var(--cream);font:700 11.5px Archivo,sans-serif;letter-spacing:.03em}
+@media(max-width:900px){.wy-rl{grid-template-columns:1fr}}
 </style>
-<section class="tp-sec flush" id="faq">
+<section class="hm-sec" id="why" style="padding-top:0">
   <div class="wrap">
-    <div class="op-fh"><span class="eyebrow">Before you book</span><h2 class="h2" data-words>The questions we hear most.</h2></div>
-    <div class="op-fl" data-stagger>
-      <details class="op-fq" open><summary><span>Can I join on my own?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Yes. Open trips are made for people travelling on their own. You travel with a group in your age group, 18–25 or 26–36, with our coordinator from Delhi and back.</p></details>
-      <details class="op-fq"><summary><span>How do you keep the group safe?</span><b class="op-pm" aria-hidden="true"></b></summary><p>We check a government ID for every traveller before the trip. If we can't verify someone, their advance is refunded in full. Rooms are always single-gender. <a href="safety.html">Read our safety rules</a>.</p></details>
-      <details class="op-fq"><summary><span>Where do the trips start?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Every open trip starts and ends in Delhi. Prices are per person from Delhi and back, and we share the exact meeting point when you book.</p></details>
-      <details class="op-fq"><summary><span>How do I book, and when do I pay?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Message us on WhatsApp with the trip, your age group and how many of you are coming. We send the open dates and the final price. You pay nothing until then; after that, an advance holds your seat.</p></details>
-      <details class="op-fq"><summary><span>What if I have to cancel?</span><b class="op-pm" aria-hidden="true"></b></summary><p>30 or more days before departure: your advance is refunded in full. 15–29 days: half the advance. Under 15 days: no refund. You can pass your seat to a friend until 7 days before. <a href="safety.html#refunds">See the refund rules</a>.</p></details>
-      <details class="op-fq"><summary><span>Do you plan trips for colleges?</span><b class="op-pm" aria-hidden="true"></b></summary><p>Yes: study tours, industrial visits, treks and camps for college groups, with an MOU, consent forms and a coordinator on the ground. Everything is planned on request. <a href="colleges.html">See what we run for colleges</a>.</p></details>
+    <div class="hm-head">
+      <div><span class="eyebrow">Why Grit &amp; Trail</span><h2 class="h2 hm-h" data-words>Why people travel<br><em>with us.</em></h2></div>
+      <p class="lead" data-reveal>Nine things you get on every open trip, whether it's your first trip alone or your fifth.</p>
     </div>
-    <p class="op-fmore"><a class="btn dark" href="faq.html">See all questions <span class="ar"></span></a></p>
+    <div class="wy-grid" data-stagger>
+      <article class="wy-t wy-1"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9.3" r="1.8"/><path d="M4.8 13.2c.6-1.1 1.5-1.6 2.7-1.6s2.1.5 2.7 1.6M12 8.5h3.5M12 11h2.5"/></g></svg></span><b class="wy-n">01</b><div class="wy-tx"><h3>An ID check for everyone</h3><p>We check a government ID for every traveller before the trip, so you know who you're travelling with.</p></div></article>
+      <article class="wy-t wy-2"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6 2.2v4.6c0 3.8-2.6 6.6-6 8.2-3.4-1.6-6-4.4-6-8.2V4.7z"/><path d="M7.2 10l2 2 3.8-4"/></g></svg></span><b class="wy-n">02</b><div class="wy-tx"><h3>Can't verify someone? Full refund.</h3><p>If we can't verify a traveller's ID, we refund their advance in full.</p></div></article>
+      <article class="wy-t wy-3"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5v-10M2.5 12.5h15v3M17.5 12.5V10a2 2 0 0 0-2-2H9v4.5"/><circle cx="5.8" cy="9.6" r="1.6"/></g></svg></span><b class="wy-n">03</b><div class="wy-tx"><h3>Single-gender rooms</h3><p>Always, on every open trip.</p></div></article>
+      <article class="wy-t wy-4"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7.5" r="2.6"/><circle cx="14" cy="8.5" r="2.2"/><path d="M2 16c.7-2.6 2.6-4 5-4s4.3 1.4 5 4M12.5 12.6c2.3-.3 4.1 1 4.9 3.4"/></g></svg></span><b class="wy-n">04</b><div class="wy-tx"><h3>Travel with your age group</h3><p>Separate groups for 18–25 and 26–36.</p></div></article>
+      <article class="wy-t wy-5"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.5V3M5 3.5h9.5l-2 3.2 2 3.3H5"/></g></svg></span><b class="wy-n">05</b><div class="wy-tx"><h3>A coordinator from Delhi and back</h3><p>Our trip coordinator travels with the group the whole way, from the meeting point in Delhi until you're back.</p></div></article>
+      <article class="wy-t wy-6"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 15.2l-1.4 2.6 3.2-1.1A7.5 7.5 0 1 0 4.2 15.2z"/><path d="M7 9.5h6M7 12h4"/></g></svg></span><b class="wy-n">06</b><div class="wy-tx"><h3>Nothing to pay to ask</h3><p>Ask on WhatsApp and we send the dates and the price. You pay nothing until you decide.</p></div></article>
+      <article class="wy-t wy-7"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a6.5 6.5 0 0 1 11.6-2.2M16 12a6.5 6.5 0 0 1-11.6 2.2"/><path d="M15.8 2.6v3.4h-3.4M4.2 17.4V14h3.4"/></g></svg></span><b class="wy-n">07</b><div class="wy-tx"><h3>Clear refunds</h3><p>30+ days before: your advance back in full. <a href="safety.html#refunds">See the rules</a>.</p></div></article>
+      <article class="wy-t wy-8"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8L3.1 7.8l4.8-.6z"/></g></svg></span><b class="wy-n">08</b><div class="wy-tx"><h3>A team that's done this before</h3><p>500+ travellers on our team's trips, and 15+ partner colleges.</p></div></article>
+      <article class="wy-t wy-9"><span class="wy-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3"/><path d="M4.5 17c.8-3.2 2.9-5 5.5-5s4.7 1.8 5.5 5"/></g></svg></span><b class="wy-n">09</b><div class="wy-tx"><h3>Made for people who come alone</h3><p>Open trips are made for people travelling on their own. Bring a friend if you like; you'll still meet everyone else.</p></div></article>
+    </div>
+    <div class="wy-revs">
+      <div class="wy-rh">
+        <div><h3>Kind words from travellers.</h3><p>Five-star Google reviews from travellers on our team's trips.</p></div>
+        <div class="wy-cols"><span class="cap">15+ partner colleges, including</span><span class="c"><b>SVC</b>Sadhu Vaswani Autonomous College</span><span class="c"><b>BSSS</b>The Bhopal School of Social Sciences</span><span class="c"><b>ABES</b>ABES Engineering College</span></div>
+      </div>
+      <div class="wy-rl" data-stagger>
+        <figure class="wy-rq"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>Safe for solo girls. Everything was well organised and perfect.</blockquote><figcaption><b>Puja Nagar</b>Google review · Unplanned Diaries</figcaption></figure>
+        <figure class="wy-rq"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>The management was top notch and the trip leader Nishant was also very supportive and have great knowledge about the places.</blockquote><figcaption><b>Sayali Pingale</b>Google review · Unplanned Diaries</figcaption></figure>
+        <figure class="wy-rq"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>They took care of everything from start to finish.</blockquote><figcaption><b>Aniket Dohre</b>Google review · Unplanned Diaries</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ================= WHERE TO START (two doors) ================= -->
-<section class="tp-sec flush" id="plan">
+<!-- ================= CALL TO ACTION ================= -->
+<style>
+.ct-sec{padding:0 0 clamp(70px,8vw,110px)}
+.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 40px;background:var(--gold);color:var(--g);border-radius:30px;padding:clamp(32px,5vw,64px) clamp(26px,5vw,72px)}
+.ct-eb{display:block;font:600 11px/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.ct-h{font-size:clamp(34px,4.4vw,62px);line-height:1;letter-spacing:-.045em}
+.ct-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:480px){.ct-btns .btn{flex:1 1 100%;justify-content:space-between}}
+</style>
+<section class="ct-sec" id="plan">
   <div class="wrap">
-    <div class="tp-head">
-      <div><span class="eyebrow">Where to start</span><h2 class="h2" data-words>Travelling solo, or with your college?</h2></div>
-      <p class="lead" data-reveal>Join an open trip from Delhi, or ask us to plan one for your whole class. Either way, it starts with a WhatsApp message.</p>
-    </div>
-    <div class="tp-oth" data-stagger>
-      <a class="tp-ocard" href="trips.html"><img src="img/p092.jpg" alt="A group cheering together on a hilltop" loading="lazy"><span class="in"><span><span class="wd">Open group trips · from Delhi</span><h3>Upcoming trips</h3><p>Come solo or bring a friend. ID check for everyone, single-gender rooms, separate age groups.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="tp-ocard" href="colleges.html"><img src="img/new/trail-campus.jpg" data-fb="img/p010.jpg" alt="College students on a guided study tour at Amber Fort, Jaipur" loading="lazy"><span class="in"><span><span class="wd">Tours · visits · treks</span><h3>For colleges</h3><p>Study tours, industrial visits, treks and camps, planned around your course.</p></span><span class="go2"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <div class="ct" data-reveal>
+      <div><span class="ct-eb">Still picking a trip?</span><h2 class="ct-h" data-words>Your crew is one<br>message away.</h2></div>
+      <div class="ct-btns"><a class="btn dark" href="trips.html">Find my trip <span class="ar"></span></a><a class="btn" href="https://wa.me/917023554889?text=Hi%20Grit%20%26%20Trail%2C%20can%20you%20help%20me%20pick%20a%20group%20trip%20from%20Delhi%3F" target="_blank" rel="noopener">Talk to us <span class="ar"></span></a></div>
     </div>
   </div>
 </section>
@@ -641,73 +716,179 @@
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/trips.js"></script>
-<script src="js/trail.js"></script>
 <script>
-/* Build the reels and fill the hero trip card before site.js wires up images and reveals */
+/* Home page: trip cards, departures, counts, the hero search and reels, all from js/trips.js.
+   Runs before site.js so new images get their fallbacks and new counters roll. */
 (() => {
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = window.TRIPS || [];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const day = d => new Date(d + 'T00:00:00');
+const next = t => (t.dates || []).filter(d => day(d) >= today).sort();
+const dd = (d, o) => day(d).toLocaleDateString('en-IN', o);
+const rupees = n => '₹' + Number(n).toLocaleString('en-IN');
+const open = T.filter(t => t.trails.includes('open'));
+const campus = T.filter(t => t.trails.includes('campus'));
+const region = t => /Uttarakhand/.test(t.where) ? 'uk' : /Himachal/.test(t.where) ? 'hp' : '';
+const short = t => t.name.split(/,| &/)[0];
+const url = (t, college) => `trip.html?id=${t.id}${college ? '&for=college' : ''}`;
+const pic = t => `<img src="${esc(t.img)}"${t.fb ? ` data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" loading="lazy">`;
+/* images added after site.js has run: fall back to the real photo or the drawing named in data-fb */
+const wire = box => box.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+  const fb = img.dataset.fb || '';
+  if (fb.startsWith('scene:') && window.GT && GT.scene) { const s = document.createElement('span'); s.className = 'scene'; s.innerHTML = GT.scene(fb.slice(6)); img.replaceWith(s); }
+  else if (fb && img.src.indexOf(fb) < 0) img.src = fb;
+  else { const s = document.createElement('span'); s.className = 'hx-ph'; img.replaceWith(s); }
+}));
 
-/* hero card: length, price and next date for each trip (price and dates only once they are in js/trips.js) */
-const now = new Date(); now.setHours(0, 0, 0, 0);
-document.querySelectorAll('#heroTrips [data-trip]').forEach(a => {
-  const t = (window.TRIPS || []).find(x => x.id === a.dataset.trip); if (!t) return;
-  const d = (t.dates || []).filter(x => new Date(x + 'T00:00:00') >= now).sort()[0];
-  const bits = [t.days, t.price ? 'From ₹' + Number(t.price).toLocaleString('en-IN') : 'From Delhi', d ? 'Next ' + new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''].filter(Boolean);
-  a.querySelector('small').textContent = bits.length ? bits.join(' · ') : 'From Delhi';
+/* ---------- counts (open trips, college tour ideas, states) ---------- */
+const counts = { open: open.length, campus: campus.length, states: new Set(open.map(region).filter(Boolean)).size, hp: open.filter(t => region(t) === 'hp').length, uk: open.filter(t => region(t) === 'uk').length };
+$$('[data-count]').forEach(el => { const v = counts[el.dataset.count]; if (v == null) return; el.textContent = v; if (el.hasAttribute('data-odo')) el.dataset.value = String(v); });
+$$('[data-plural]').forEach(el => { const [one, many] = el.textContent.split('|'); el.textContent = counts[el.dataset.plural] === 1 ? one : many; });
+
+/* ---------- trips by kind: one rail, tabs show and hide cards ---------- */
+const card = (t, college) => {
+  const ds = college ? [] : next(t);
+  const tags = college ? `<span class="c">College tour</span><span>${esc(t.kind)}</span>` : `<span>${esc(t.kind)}</span><span class="o">From ${esc(t.start || 'Delhi')}</span>`;
+  const meta = [t.where, !college && t.days].filter(Boolean).map(esc).join(' · ');
+  const price = college ? 'Planned on request' : t.price ? 'From ' + rupees(t.price) : 'Price on WhatsApp';
+  return `<a class="kd-card" href="${url(t, college)}" data-tabs="${college ? 'col' : 'all ' + region(t)}">${pic(t)}<span class="kd-tags">${tags}</span><span class="kd-b"><span class="kd-t">${esc(t.name)}</span><span class="kd-w">${meta}</span>${ds.length ? `<span class="kd-d">Next: ${ds.slice(0, 2).map(d => dd(d, { day: 'numeric', month: 'short' })).join(', ')}</span>` : ''}<span class="kd-f"><b>${price}</b><span class="kd-v">${college ? 'See the tour' : 'View trip'} ${AR}</span></span></span></a>`;
+};
+const rail = $('#kdRail');
+rail.innerHTML = open.map(t => card(t)).join('') + campus.map(t => card(t, true)).join('');
+$$('.kd-tab').forEach(b => { if (!rail.querySelector(`[data-tabs~="${b.dataset.tab}"]`)) b.remove(); });
+const pickTab = b => {
+  $$('.kd-tab').forEach(x => x.setAttribute('aria-pressed', x === b));
+  rail.querySelectorAll('.kd-card').forEach(c => { c.hidden = !c.dataset.tabs.split(' ').includes(b.dataset.tab); });
+  rail.scrollLeft = 0;
+};
+$$('.kd-tab').forEach(b => b.addEventListener('click', () => pickTab(b)));
+if ($('.kd-tab')) pickTab($('.kd-tab'));
+
+/* rail arrows: one card at a time */
+$$('[data-rail]').forEach(b => b.addEventListener('click', () => {
+  const r = document.getElementById(b.dataset.rail);
+  const c = [...r.children].find(x => !x.hidden);
+  r.scrollBy({ left: (c ? c.getBoundingClientRect().width + 16 : r.clientWidth * .8) * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+/* ---------- departures by date ---------- */
+const deps = open.flatMap(t => next(t).map(d => ({ t, d }))).sort((a, b) => a.d.localeCompare(b.d) || a.t.name.localeCompare(b.t.name));
+if (!deps.length) {
+  $('#dpHas').remove();
+  $('#dpTrips').innerHTML = open.map(t => `<a href="${url(t)}">${esc(t.name)} ${AR}</a>`).join('');
+} else {
+  $('#dpNone').remove();
+  $('#dpHas').hidden = false;
+  const mBox = $('#dpMonths'), dBox = $('#dpDays'), sel = $('#dpSel'), list = $('#dpList');
+  const months = [...new Set(deps.map(x => x.d.slice(0, 7)))];
+  const years = new Set(months.map(m => m.slice(0, 4))).size;
+  let month = '', date = deps[0].d;
+  const drawList = () => {
+    const here = deps.filter(x => x.d === date);
+    sel.textContent = `${dd(date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${here.length} departure${here.length > 1 ? 's' : ''}`;
+    list.innerHTML = here.map(({ t, d }) => `<a class="dp-card" href="trip.html?id=${t.id}&amp;date=${d}#book"><span class="dp-ph">${pic(t)}<span class="dp-date">${dd(d, { day: 'numeric', month: 'short' })}</span></span><span class="dp-b"><small>${esc(t.where)}</small><b>${esc(t.name)}</b><span class="dp-m">${t.days ? esc(t.days) + ' · ' : ''}Meet in ${esc(t.start || 'Delhi')}</span><span class="dp-f"><span>${t.price ? 'From ' + rupees(t.price) : 'Price on WhatsApp'}</span><span class="dp-v">Book a seat ${AR}</span></span></span></a>`).join('');
+    wire(list);
+  };
+  const drawDays = () => {
+    const ds = [...new Set(deps.filter(x => !month || x.d.startsWith(month)).map(x => x.d))];
+    if (!ds.includes(date)) date = ds[0];
+    dBox.innerHTML = ds.map(d => { const n = deps.filter(x => x.d === d).length; return `<button type="button" class="dp-day" data-d="${d}" aria-pressed="${d === date}" aria-label="${dd(d, { weekday: 'long', day: 'numeric', month: 'long' })}, ${n} trip${n > 1 ? 's' : ''}"><span class="c"><small>${dd(d, { month: 'short' })}</small><b>${dd(d, { day: 'numeric' })}</b></span><small>${n} trip${n > 1 ? 's' : ''}</small></button>`; }).join('');
+    drawList();
+  };
+  if (months.length > 1) {
+    mBox.innerHTML = `<button type="button" class="dp-chip" data-m="" aria-pressed="true">All dates</button>` + months.map(m => `<button type="button" class="dp-chip" data-m="${m}" aria-pressed="false">${new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', years > 1 ? { month: 'short', year: 'numeric' } : { month: 'long' })}</button>`).join('');
+    mBox.addEventListener('click', e => { const b = e.target.closest('.dp-chip'); if (!b) return; month = b.dataset.m; $$('.dp-chip').forEach(x => x.setAttribute('aria-pressed', x === b)); drawDays(); });
+  } else mBox.remove();
+  dBox.addEventListener('click', e => { const b = e.target.closest('.dp-day'); if (!b) return; date = b.dataset.d; $$('.dp-day').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); });
+  drawDays();
+}
+
+/* ---------- hero search: open trips first, college tours too; no match asks on WhatsApp ---------- */
+const form = $('#hxSearch'), q = $('#hxQ'), box = $('#hxList');
+const pool = [...open.map(t => ({ t })), ...T.filter(t => t.trails.includes('campus') && !t.trails.includes('open')).map(t => ({ t, college: true }))];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const find = s => { s = norm(s.trim()); return s ? pool.filter(p => norm(`${p.t.name} ${p.t.where} ${p.t.kind}`).includes(s)) : pool.filter(p => !p.college); };
+const askUrl = s => 'https://wa.me/917023554889?text=' + encodeURIComponent(`Hi Grit & Trail, do you run a trip to ${s}?`);
+let hits = [], act = -1;
+const show = on => { box.hidden = !on; q.setAttribute('aria-expanded', on); if (!on) { act = -1; q.removeAttribute('aria-activedescendant'); } };
+const draw = () => {
+  const s = q.value.trim();
+  hits = find(s).slice(0, 6); act = -1;
+  box.innerHTML = hits.length
+    ? hits.map((p, i) => `<li role="option" id="hxo${i}" aria-selected="false"><a href="${url(p.t, p.college)}" tabindex="-1">${pic(p.t)}<span><b>${esc(p.t.name)}</b><small>${esc(p.t.where)}</small></span><span class="tag ${p.college ? 'campus' : 'open'}">${p.college ? 'College tour' : 'From Delhi'}</span></a></li>`).join('')
+    : `<li class="none" role="option" id="hxo0" aria-selected="false"><a href="${askUrl(s)}" target="_blank" rel="noopener" tabindex="-1"><span>No trip to “${esc(s)}” yet. Ask us on WhatsApp</span>${AR}</a></li>`;
+  wire(box);
+  show(true);
+};
+const mark = i => {
+  const li = [...box.children]; if (!li.length) return;
+  act = (i + li.length) % li.length;
+  li.forEach((x, k) => { x.classList.toggle('on', k === act); x.setAttribute('aria-selected', k === act); });
+  q.setAttribute('aria-activedescendant', li[act].id);
+  li[act].scrollIntoView({ block: 'nearest' });
+};
+q.addEventListener('input', draw);
+q.addEventListener('focus', draw);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (box.hidden) draw(); mark(act + (e.key === 'ArrowDown' ? 1 : -1)); }
+  else if (e.key === 'Escape') show(false);
 });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.hx-find')) show(false); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const s = q.value.trim();
+  if (act >= 0 && box.children[act]) { const a = box.children[act].querySelector('a'); if (a.target) window.open(a.href, '_blank', 'noopener'); else location.href = a.href; return; }
+  if (!s) { location.href = 'trips.html'; return; }
+  const p = find(s)[0];
+  if (p) location.href = url(p.t, p.college); else window.open(askUrl(s), '_blank', 'noopener');
+});
+/* placeholder walks through the trips (not with reduced motion) */
+const names = open.map(short);
+if (names.length) {
+  q.placeholder = `Try ${names[0]}…`;
+  if (!reduce) { let k = 0; setInterval(() => { if (document.activeElement === q || q.value) return; k = (k + 1) % names.length; q.placeholder = `Try ${names[k]}…`; }, 2600); }
+}
+$('#hxPop').insertAdjacentHTML('beforeend', open.map(t => `<a href="${url(t)}">${esc(short(t))}</a>`).join(''));
 
-/* Instagram reels (REELS in js/trips.js): each cover links to the reel; no reels, no section */
+/* ---------- Instagram reels (REELS in js/trips.js): none, no block ---------- */
 const rl = (window.REELS || []).filter(r => r.url && r.img).slice(0, 8);
 const PLAY = '<svg viewBox="0 0 12 14"><path d="M1 1.2v11.6L11 7z" fill="currentColor"/></svg>';
-if (!rl.length) document.getElementById('reels').remove();
-else document.getElementById('rlList').innerHTML = rl.map(r => `<a class="op-rc" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Watch on Instagram${r.caption ? ': ' + esc(r.caption) : ''}"><img src="${esc(r.img)}" alt="${esc(r.alt || r.caption || 'A reel from one of our trips')}" loading="lazy"><span class="pl" aria-hidden="true">${PLAY}</span>${r.caption ? `<span class="cp" aria-hidden="true">${esc(r.caption)}</span>` : ''}</a>`).join('');
-
+if (!rl.length) $('#reels').remove();
+else $('#rlList').innerHTML = rl.map(r => `<a class="op-rc" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Watch on Instagram${r.caption ? ': ' + esc(r.caption) : ''}"><img src="${esc(r.img)}" alt="${esc(r.alt || r.caption || 'A reel from one of our trips')}" loading="lazy"><span class="pl">${PLAY}</span>${r.caption ? `<span class="cp">${esc(r.caption)}</span>` : ''}</a>`).join('');
 })();
 </script>
 <script src="js/site.js"></script>
 <script>
 (() => {
-const { $, $$, motion, reduce, scene } = GT;
+const { $, $$, motion, reduce } = GT;
 
-/* review art drawings */
-$$('.rv-art .ra').forEach(el => el.innerHTML = '<span class="scene">' + scene(el.dataset.scene) + '</span>');
-
-/* ---------- accordions (one open at a time) ---------- */
-$$('[data-acc]').forEach(list => {
-  const items = [...list.children];
-  items.forEach(it => {
-    const b = it.querySelector('button');
-    b.addEventListener('click', () => {
-      const was = it.classList.contains('on');
-      items.forEach(x => { x.classList.remove('on'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
-      if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true'); }
-      if (GT.lenis) setTimeout(() => ScrollTrigger.refresh(), 850);
-    });
-  });
-});
-
-/* ---------- gallery coverflow ---------- */
-const cf = $('#cf'), slides = $$('.cf-s', cf), dotsBox = $('#cfDots');
+/* ---------- photo coverflow: the middle photo faces you, the rest turn away ---------- */
+const cf = $('#cf'), slides = $$('.cf-s', cf), num = $('#cfNum');
 let cur = 0, timer;
-dotsBox.innerHTML = slides.map((s, i) => `<button type="button" role="tab" aria-label="Photo ${i + 1}: ${s.querySelector('figcaption').textContent}"></button>`).join('');
-const dots = $$('button', dotsBox);
 function layout(instant) {
-  const n = slides.length, w = slides[0].offsetWidth, step = w * .93 + 18;
+  const n = slides.length, w = slides[0].offsetWidth, step = w * .72;
   slides.forEach((s, i) => {
     let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
-    const vis = Math.abs(d) <= 3;
-    const props = { xPercent: -50, yPercent: -50, x: d * step, scale: d ? .84 : 1, opacity: vis ? (Math.abs(d) === 3 ? .5 : 1) : 0, zIndex: 10 - Math.abs(d) };
-    if (instant || !motion) { if (window.gsap) gsap.set(s, props); else { s.style.transform = `translate(-50%,-50%) translateX(${d * step}px) scale(${d ? .84 : 1})`; s.style.opacity = props.opacity; s.style.zIndex = props.zIndex; } }
-    else gsap.to(s, { ...props, duration: 1, ease: 'power3.out', overwrite: 'auto' });
+    const a = Math.abs(d);
+    const props = { xPercent: -50, yPercent: -50, x: d * step, z: -a * 80, rotationY: d ? (d < 0 ? 26 : -26) : 0, scale: d ? .88 : 1, opacity: a > 3 ? 0 : a === 3 ? .45 : 1, zIndex: 10 - a, transformPerspective: 1300 };
+    if (!window.gsap) { s.style.transform = `translate(-50%,-50%) translateX(${d * step}px) rotateY(${props.rotationY}deg) scale(${props.scale})`; s.style.opacity = props.opacity; s.style.zIndex = props.zIndex; }
+    else if (instant || !motion) gsap.set(s, props);
+    else gsap.to(s, { ...props, duration: .95, ease: 'power3.out', overwrite: 'auto' });
     s.classList.toggle('on', !d);
     s.setAttribute('aria-hidden', d ? 'true' : 'false');
   });
-  dots.forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur); });
+  num.textContent = `${cur + 1} / ${slides.length}`;
 }
 const go = i => { cur = (i + slides.length) % slides.length; layout(); };
-const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 3800); };
+const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4200); };
 slides.forEach((s, i) => s.addEventListener('click', () => { if (i !== cur) { go(i); auto(); } }));
-dots.forEach((b, i) => b.addEventListener('click', () => { go(i); auto(); }));
+$('#cfPrev').addEventListener('click', () => { go(cur - 1); auto(); });
+$('#cfNext').addEventListener('click', () => { go(cur + 1); auto(); });
 let sx = null;
 cf.addEventListener('pointerdown', e => { sx = e.clientX; });
 addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); auto(); } });
@@ -716,67 +897,20 @@ cf.addEventListener('mouseleave', auto);
 addEventListener('resize', () => layout(true));
 layout(true); auto();
 
-/* ---------- reviews ---------- */
-const rqs = $$('.rq'), ras = $$('.rv-art .ra');
-let rv = 0;
-const showRev = i => {
-  const n = rqs.length; i = (i + n) % n; if (i === rv) return;
-  ras.forEach(r => r.classList.remove('was'));
-  ras[rv].classList.remove('on'); ras[rv].classList.add('was');
-  rqs[rv].classList.remove('on');
-  rv = i; ras[rv].classList.add('on'); rqs[rv].classList.add('on');
-};
-$('.rv-nav .next').addEventListener('click', () => showRev(rv + 1));
-$('.rv-nav .prev').addEventListener('click', () => showRev(rv - 1));
-
-/* ---------- route: static fallback states ---------- */
-const stops = $$('.rt-stop'), rtNum = $('#rtNum');
-const setStop = i => { stops.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i); }); rtNum.textContent = String(i + 1).padStart(2, '0'); };
-if (!motion) { stops.forEach(s => s.classList.add('past')); rtNum.textContent = '05'; $('.rt-fill').style.transform = 'none'; return; }
-
+if (!motion) return;
 /* ================= motion from here on ================= */
 
-/* hero intro: photo settles, the big name rises out of a blur, then the words and the card */
-const hw = $('.hw');
-hw.innerHTML = hw.textContent.trim().split(/\s+/).map(wd => `<span class="hwd">${[...wd].map(ch => `<span class="l">${ch === '&' ? '&amp;' : ch}</span>`).join('')}</span>`).join(' ');
-const titleWords = GT.splitWords($('#heroTitle'));
-const intro = gsap.timeline({ delay: .1 });
-intro.fromTo('.hero-img', { scale: 1.18 }, { scale: 1, duration: 2.8, ease: 'power2.out', clearProps: 'transform' }, 0)
-  .fromTo('.hw .l', { yPercent: 60, opacity: 0, filter: 'blur(16px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out', stagger: .055, clearProps: 'filter,transform' }, .2)
-  .fromTo(titleWords, { yPercent: 45, opacity: 0, filter: 'blur(10px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out', stagger: .045, clearProps: 'filter,transform' }, .65)
-  .fromTo(['.hero-copy p', '.hero-copy .btn'], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .12, clearProps: 'transform' }, 1)
-  .fromTo('.hcard', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.4, ease: 'power3.out', clearProps: 'transform' }, .85)
-  .fromTo('.hd > *', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .08, clearProps: 'opacity,transform' }, .45);
+/* hero intro: the photo settles, then the words, the buttons and the search */
+gsap.timeline({ delay: .1 })
+  .fromTo('.hx-img', { scale: 1.14 }, { scale: 1, duration: 2.6, ease: 'power2.out', clearProps: 'transform' }, 0)
+  .fromTo('.hx-copy > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .09, clearProps: 'transform' }, .25)
+  .fromTo(['.hx-search', '.hx-pop'], { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.15, ease: 'power3.out', stagger: .1, clearProps: 'transform' }, .75);
 
-/* hero on scroll: the photo sinks slower than the page, the big name lifts and fades (wrappers only) */
-gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-  .fromTo('.hero-media', { yPercent: 0 }, { yPercent: 24, ease: 'none' }, 0)
-  .fromTo('.hero-word', { yPercent: 0, opacity: 1 }, { yPercent: -40, opacity: .15, ease: 'none' }, 0)
-  .fromTo('.hero-bottom', { y: 0 }, { y: -70, ease: 'none' }, 0);
+/* hero on scroll: the photo sinks slower than the page (its wrapper, not the photo itself) */
+gsap.fromTo('.hx-media', { yPercent: 0 }, { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hx', start: 'top top', end: 'bottom top', scrub: true } });
 
-/* marquee drifts on its own and speeds up with your scroll */
-const mt = $('.marq .mt');
-const loop = gsap.to(mt, { xPercent: -50, repeat: -1, ease: 'none', duration: 46 });
-ScrollTrigger.create({ trigger: '.route', start: 'top bottom', end: 'bottom top', onUpdate: s => {
-  const v = Math.min(Math.abs(s.getVelocity()) / 320, 6);
-  gsap.to(loop, { timeScale: 1 + v, duration: .35, overwrite: true, onComplete: () => gsap.to(loop, { timeScale: 1, duration: 1.4, ease: 'power2.out' }) });
-} });
-
-const mm = gsap.matchMedia();
-
-/* route: pinned on big screens, the line fills and each stop lights up */
-mm.add('(min-width:981px)', () => {
-  setStop(0);
-  const len = () => '+=' + Math.round(innerHeight * 2.2);
-  gsap.fromTo('.rt-fill', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.rt-pin', start: 'top top', end: len, scrub: .7 } });
-  ScrollTrigger.create({ trigger: '.rt-pin', start: 'top top', end: len, pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => setStop(Math.min(4, Math.round(s.progress * 4))) });
-});
-/* route on phones: a vertical line fills and stops light up as they pass the middle */
-mm.add('(max-width:980px)', () => {
-  setStop(0);
-  gsap.fromTo('.rt-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#rtTrack', start: 'top 60%', end: 'bottom 60%', scrub: .6 } });
-  stops.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 62%', end: 'bottom 62%', onEnter: () => setStop(i), onEnterBack: () => setStop(i) }));
-});
+/* banner: the photos and the sticker swing in */
+gsap.fromTo('.bn-art > *', { opacity: 0, y: 50, rotate: 0 }, { opacity: 1, y: 0, rotate: (i, el) => el.classList.contains('a') ? -6 : el.classList.contains('b') ? 5 : -9, duration: 1.2, ease: 'back.out(1.4)', stagger: .15, scrollTrigger: { trigger: '.bn', start: 'top 75%', once: true } });
 })();
 </script>
 </body>

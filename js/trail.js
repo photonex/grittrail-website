@@ -167,7 +167,7 @@ ${plan(t, `Every day of the trip, from ${esc(t.start || 'Delhi')} and back.`)}
         <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
         <label class="fld"><span>Travellers</span><input name="size" inputmode="numeric" placeholder="e.g. 1"></label>
         <label class="fld"><span>Age group</span><select name="age"><option>18–25</option><option>26–36</option></select></label>
-        ${ds.length ? `<label class="fld"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option value=", leaving ${dd(d, { weekday: 'short', day: 'numeric', month: 'short' })}">${dd(d, { weekday: 'short', day: 'numeric', month: 'short' })}</option>`).join('')}</select></label>` : `<label class="fld"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
+        ${ds.length ? `<label class="fld"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option value=", leaving ${dd(d, { weekday: 'short', day: 'numeric', month: 'short' })}"${d === params.get('date') ? ' selected' : ''}>${dd(d, { weekday: 'short', day: 'numeric', month: 'short' })}</option>`).join('')}</select></label>` : `<label class="fld"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
         <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
         <p class="out" aria-live="polite"></p>
       </form>
