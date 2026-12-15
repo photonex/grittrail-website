@@ -16,7 +16,7 @@ const PIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-
 const CAL = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h12M5.5 2v3M10.5 2v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const KINDS = ['Mountains','Beaches','Deserts','Backwaters','Forests','Cities','Abroad'];
 const ASK = {
-  open: "Hi Grit & Trail, I'd like to join the {trip} trip from Delhi. Which dates are open, and what's the price?",
+  open: "Hi Grit & Trail, I'd like to join the {trip} trip. Which dates are open, and what's the price?",
   campus: "Hi Grit & Trail, we'd like a proposal for a study tour to {trip} for our students."
 };
 const byId = id => TRIPS.find(t => t.id === id);
@@ -41,7 +41,7 @@ const card = (t, k) => {
   <article class="tp-card" data-kind="${esc(t.kind)}" data-trails="${t.trails.join(' ')}">
     <a class="tp-im" href="${link(t, k)}" tabindex="-1" aria-hidden="true">${imgTag(t)}${open && t.days ? `<span class="tp-len">${esc(t.days)}</span>` : ''}</a>
     <div class="tp-bd">
-      <div class="tp-tg"><span class="tag ${k}">${open ? 'From ' + esc(t.start || 'Delhi') : esc(t.kind)}</span><span class="tp-pr ${open && t.price ? '' : 'req'}">${open ? priceText(t) : 'Planned on request'}</span></div>
+      <div class="tp-tg"><span class="tag ${k}">${open ? 'Open trip' : esc(t.kind)}</span><span class="tp-pr ${open && t.price ? '' : 'req'}">${open ? priceText(t) : 'Planned on request'}</span></div>
       <h3><a href="${link(t, k)}">${esc(t.name)}</a></h3>
       <div class="tp-meta">${PIN}<span>${esc(t.where)}${!open && t.days ? ' · ' + esc(t.days) : ''}</span></div>
       ${open ? `<div class="tp-dts">${CAL}<span>${ds.length ? ds.slice(0, 3).map(short).join(' · ') + (ds.length > 3 ? ' +' + (ds.length - 3) : '') : 'Next dates on WhatsApp'}</span></div>` : ''}
@@ -115,14 +115,14 @@ if (page) {
     /* ---- an open group trip ---- */
     const ds = next(t);
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes('open')).slice(0, 3);
-    document.title = `${t.name} trip from Delhi · Grit & Trail`;
-    desc(`${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}: an open group trip from Delhi by Grit & Trail. Join solo or with friends. ID check for every traveller, single-gender rooms and separate age groups (18–25 and 26–36).`);
+    document.title = `${t.name} group trip · Grit & Trail`;
+    desc(`${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}: an open group trip by Grit & Trail. Join solo or with friends. ID check for every traveller, single-gender rooms and separate age groups (18–25 and 26–36).`);
     page.innerHTML = `
 <section class="tp-hero on-dark">
   <div class="wrap">
     ${crumbs('Upcoming trips', 'trips.html', t.name)}
     <div class="tp-top">
-      <div><span class="eyebrow">Open group trip · from ${esc(t.start || 'Delhi')}</span><h1 class="tp-title ti-title">${esc(t.name)}</h1></div>
+      <div><span class="eyebrow">Open group trip</span><h1 class="tp-title ti-title">${esc(t.name)}</h1></div>
       <div class="tp-side">
         <p>${t.about ? esc(t.about) : `${esc(t.where)}, with a group of travellers your age. We share the day-by-day plan on WhatsApp.`} Come solo or bring friends.</p>
         <div class="tp-btns"><a class="btn" href="#book">Book a seat <span class="ar"></span></a><a class="btn line" href="${wa(ask('open', t))}" target="_blank" rel="noopener">Ask on WhatsApp <span class="ar"></span></a></div>
