@@ -175,7 +175,7 @@ ${plan(t, `Every day of the trip, from ${esc(t.start || 'Delhi')} and back.`)}
     <div class="ti-in dark ti-pay2">
       <h3>Paying and refunds</h3>
       <p class="ti-pay">You pay an advance to hold your seat and the balance before the trip. We send the amounts with the open dates.</p>
-      <ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> to a friend, until 7 days before</li><li><b>ID not verified:</b> full advance back</li></ul>
+      <ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>10–29 days:</b> half the advance</li><li><b>Under 10 days:</b> no refund</li><li><b>Seat transfer:</b> to a friend, until 7 days before</li><li><b>ID not verified:</b> full advance back</li></ul>
       <a class="btn sm" href="safety.html#refunds">Refund rules <span class="ar"></span></a>
     </div>
   </div>
@@ -253,7 +253,7 @@ ${plan(t, 'Every day of the tour, from the meeting point and back. We can change
     <div class="ti-box" data-stagger>
       <div class="ti-in"><h3>Included</h3>${t.incl ? `<ul class="ti-list yes">${t.incl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="ti-sm">We'll send the full list with the plan and the price.</p>`}</div>
       <div class="ti-in"><h3>Not included</h3><ul class="ti-list no">${(t.excl || ['Travel insurance']).map(x => `<li>${esc(x)}${x === 'Travel insurance' ? ': we advise taking it' : ''}</li>`).join('')}</ul><p class="ti-sm">Unsure about anything else? Ask us before you book.</p></div>
-      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">The price per student, the advance and the balance date come with your proposal.</p><ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>15–29 days:</b> half the advance</li><li><b>Under 15 days:</b> no refund</li><li><b>Seat transfer:</b> to another student, until 7 days before</li></ul><a class="btn sm" href="safety.html#refunds">Refund rules <span class="ar"></span></a></div>
+      <div class="ti-in dark"><h3>Paying and refunds</h3><p class="ti-pay">The price per student, the advance and the balance date come with your proposal.</p><ul class="ti-list ref"><li><b>30+ days before:</b> full advance back</li><li><b>10–29 days:</b> half the advance</li><li><b>Under 10 days:</b> no refund</li><li><b>Seat transfer:</b> to another student, until 7 days before</li></ul><a class="btn sm" href="safety.html#refunds">Refund rules <span class="ar"></span></a></div>
     </div>
   </div>
 </section>
