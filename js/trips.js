@@ -69,6 +69,33 @@ window.TRIPS = [
   { id:'chopta', name:'Chopta, Chandrashila & Rishikesh', where:'Garhwal, Uttarakhand', kind:'Mountains', start:'Delhi', trails:['open','campus'], price:null, dates:[], img:'img/p016.jpg', alt:'A group on a summit with a flag' },
   { id:'mcleodganj', name:'McLeodganj, Triund & Bir', where:'Kangra, Himachal Pradesh', kind:'Mountains', start:'Delhi', trails:['open'], price:null, dates:[], img:'img/p025.jpg', alt:'Paragliding over green hills' },
   { id:'jibhi', name:'Jibhi, Tirthan & Kasol', where:'Kullu, Himachal Pradesh', kind:'Mountains', start:'Delhi', trails:['open'], price:null, dates:[], img:'img/p018.jpg', alt:'A tent and chai in a mountain meadow' },
+  { id:'udaipur', name:'Udaipur & Mount Abu', where:'Mewar and the Aravallis, Rajasthan', kind:'Cities', days:'5 days', start:'Delhi', trails:['open'], price:null, dates:[], img:'img/trips/udaipur-01.jpg', fb:'scene:city', alt:'The City Palace above Lake Pichola in Udaipur',
+    /* added 15 Dec 2026 at the founder's request, route modelled on bykojourneys.com/trips/udaipur-mt-abu (our words; no price,
+       dates or photos copied). Delhi to Delhi: two overnight drives and 2 hotel nights in Udaipur, Mount Abu as a day trip.
+       Inclusions follow that listing: the founder to confirm them with the price.
+       Photos img/trips/udaipur-01..08: free under the Unsplash License, chosen by the founder 15 Dec 2026. By Aditya Parikh,
+       Sagar Agrawal, Romi Kalathiya, Vikram Chouhan, Shail Sharma, Gurth Bramall, Jay Soni and Mufaddal Photowala (in file order). */
+    about:'Palaces and ghats on Lake Pichola, a day up in the Aravalli hills for Nakki Lake and the marble Dilwara temples, then Udaipur’s viewpoints, gardens and lakeside food.',
+    plan:['Meet in Delhi, overnight drive to Udaipur','Udaipur: City Palace, Lake Pichola, Jagdish Temple and Gangaur Ghat','Day trip to Mount Abu: Nakki Lake, the Dilwara temples and Mall Road','Bahubali Hills, Saheliyon Ki Bari and Fateh Sagar Lake, overnight drive to Delhi','Reach Delhi in the morning, where the trip ends'],
+    incl:['AC vehicle from Delhi and back, with all sightseeing','2 hotel nights in Udaipur','4 meals: 2 breakfasts and 2 dinners','A trip coordinator throughout'],
+    excl:['Lunches, snacks, drinks and the dinner halts on the road','Entry tickets at palaces, temples and gardens','The evening show at Bagore Ki Haveli','Personal expenses and tips','Travel insurance'],
+    nights:'4 nights', tags:['Lake Pichola','City Palace','Dilwara temples','Nakki Lake'],
+    gallery:[['img/trips/udaipur-01.jpg','The City Palace across Lake Pichola'],['img/trips/udaipur-02.jpg','The City Palace lit up at night'],['img/trips/udaipur-03.jpg','Nakki Lake in Mount Abu'],['img/trips/udaipur-04.jpg','A boat on Lake Pichola, seen from Gangaur Ghat'],['img/trips/udaipur-05.jpg','Fateh Sagar Lake with the Aravalli hills behind']],
+    facts:[['peak','Highest point','~1,220 m','at Mount Abu, in the Aravalli hills'],['bed','Stays','2 hotel nights','both in Udaipur'],['meal','Meals','4 meals','2 breakfasts and 2 dinners']],
+    itin:[
+      { t:'Delhi, then the night drive', go:['Delhi','overnight to Udaipur'], meals:'Not included', stay:'On the road',
+        do:['Meet the group at the pickup point in Delhi, shared before the trip.','A short briefing with your trip coordinator on the plan and the group.','Start the overnight drive to Udaipur in an AC vehicle, with a dinner halt on the way (own cost).'] },
+      { t:'Udaipur and Lake Pichola', go:['City Palace','Lake Pichola','Jagdish Temple','Gangaur Ghat'], meals:'Dinner', stay:'Hotel in Udaipur', img:'img/trips/udaipur-06.jpg', cap:'Jagdish Temple',
+        do:['Reach Udaipur, check in and freshen up.','The City Palace and its views over Lake Pichola.','Jagdish Temple, then time on the steps of Gangaur Ghat by the water.','In the evening, the folk dance show at Bagore Ki Haveli (optional, own cost) or a walk through the local market.','Dinner and the night in Udaipur.'] },
+      { t:'A day in Mount Abu', go:['Nakki Lake','Dilwara temples','Mall Road'], meals:'Breakfast & dinner', stay:'Hotel in Udaipur', img:'img/trips/udaipur-07.jpg', cap:'The Aravalli hills at Mount Abu',
+        do:['An early breakfast, then the drive into the Aravalli hills to Mount Abu.','Nakki Lake, ringed by hills.','The Dilwara Jain temples and their carved white marble.','Time on Mount Abu’s Mall Road for shops and snacks.','Back to Udaipur for dinner and the night.'] },
+      { t:'Udaipur’s viewpoints, then the road back', go:['Bahubali Hills','Saheliyon Ki Bari','Fateh Sagar Lake','overnight to Delhi'], meals:'Breakfast', stay:'On the road', img:'img/trips/udaipur-08.jpg', cap:'Fateh Sagar Lake',
+        do:['Breakfast and check out.','Bahubali Hills, for the wide view over Badi Lake.','Saheliyon Ki Bari, the old garden of fountains and marble pavilions.','Fateh Sagar Lake and its lakeside stalls for local food.','Leave for Delhi in the evening, with a dinner halt on the way (own cost).'] },
+      { t:'Back in Delhi', go:['Delhi'], meals:'Not included', stay:'The trip ends',
+        do:['Reach Delhi in the morning, depending on traffic. The trip ends here.'] }
+    ],
+    pack:['Light cotton clothes for the day','A light jacket or sweater for Mount Abu','Clothes that cover shoulders and knees for the temples','Comfortable walking shoes','Cap or sun hat','Sunglasses and sunscreen','Small day bag','Water bottle','Power bank and charger','Your medicines','Original government photo ID'],
+    good:['Both hotel nights are in Udaipur. Mount Abu is a day trip from there, so Day 3 is a long day on the road: carry snacks and water.','The Dilwara temples have rules for visitors, and photography inside is restricted.','Palaces, temples and gardens charge entry tickets, paid on the spot.','Triple and quad rooms may get an extra mattress. Early check-in depends on availability.','No alcohol or smoking during the journey.'] },
   { id:'auli', name:'Auli', where:'Chamoli, Uttarakhand', kind:'Mountains', trails:['campus'], img:'img/new/dest-auli.jpg', fb:'scene:snow', alt:'Snow slopes below a Himalayan peak' },
   { id:'goa', name:'Goa & Gokarna', where:'Konkan coast', kind:'Beaches', trails:['campus'], img:'img/new/dest-goa-gokarna.jpg', fb:'scene:beach', alt:'A beach below green cliffs' },
   { id:'jaisalmer', name:'Jaisalmer & Jodhpur', where:'Thar desert, Rajasthan', kind:'Deserts', trails:['campus'], img:'img/new/dest-jaisalmer-jodhpur.jpg', fb:'scene:desert', alt:'Sand dunes and a desert fort' },

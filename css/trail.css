@@ -329,6 +329,7 @@ a.tp-more{display:inline-flex;align-items:center;text-decoration:none}
 .tx-day[open] .tx-chev{transform:rotate(180deg);background:var(--cream)}
 .tx-day summary:hover .tx-chev{background:var(--cream)}
 .tx-dbody{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;padding:18px 18px 18px 22px;border-top:1px solid var(--line)}
+.tx-dbody.solo{grid-template-columns:minmax(0,1fr)}
 .tx-dtx{min-width:0}
 .tx-dmeta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;font-size:13px;color:var(--soft)}
 .tx-dmeta span{display:inline-flex;align-items:center;gap:7px}

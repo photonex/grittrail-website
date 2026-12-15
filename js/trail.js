@@ -150,7 +150,7 @@ const dayByDay = (t, lead, k) => {
   <div class="tx-days">${t.itin.map((d, i) => `
     <details class="tx-day"${i ? '' : ' open'}>
       <summary><span class="tx-dn"><small>Day</small>${i + 1}</span><span class="tx-dt"><b>${esc(d.t)}</b><small>${d.go.map(esc).join(' → ')}</small></span><span class="tx-chev">${IC.down}</span></summary>
-      <div class="tx-dbody">
+      <div class="tx-dbody${d.img ? '' : ' solo'}">
         <div class="tx-dtx"><ul class="tx-dots">${lis(d.do)}</ul><p class="tx-dmeta"><span>${IC.meal}${/^not/i.test(d.meals) ? 'Meals not included' : esc(d.meals)}</span><span>${IC.bed}${esc(d.stay)}</span></p></div>
         ${d.img ? `<figure class="tx-dimg"><img src="${esc(d.img)}" alt="Day ${i + 1}: ${esc(d.cap || d.t)}" loading="lazy">${d.cap ? `<figcaption>${esc(d.cap)}</figcaption>` : ''}</figure>` : ''}
       </div>
