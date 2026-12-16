@@ -45,7 +45,7 @@ const card = (t, k) => {
       <h3><a href="${link(t, k)}">${esc(t.name)}</a></h3>
       <div class="tp-meta">${PIN}<span>${esc(t.where)}${!open && t.days ? ' · ' + esc(t.days) : ''}</span></div>
       ${open ? `<div class="tp-dts">${CAL}<span>${ds.length ? ds.slice(0, 3).map(short).join(' · ') + (ds.length > 3 ? ' +' + (ds.length - 3) : '') : 'Next dates on WhatsApp'}</span></div>` : ''}
-      <div class="tp-act"><a class="tp-more" href="${link(t, k)}">${open ? 'See the trip' : t.plan ? 'Day by day' : 'See the idea'}</a><a class="ibtn" href="${wa(ask(k, t))}" target="_blank" rel="noopener" aria-label="Ask about ${esc(t.name)} on WhatsApp">${ARR}</a></div>
+      <div class="tp-act"><a class="tp-more" href="${link(t, k)}">${open ? 'See the trip' : t.plan ? 'Day by day' : 'See the idea'}</a><a class="ibtn" href="${link(t, k)}" tabindex="-1" aria-hidden="true">${ARR}</a></div>
     </div>
   </article>`;
 };
