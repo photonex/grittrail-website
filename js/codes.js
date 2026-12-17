@@ -1,10 +1,12 @@
-/* Grit & Trail · creator codes (17 Dec 2026)
-   A creator's link (trip.html?id=manali&batch=bareilly-jan&ref=naman) or a code typed into a trip's booking form is
-   remembered on this device for 30 days (localStorage, not a cookie). Opening a creator's link adds one visit to
-   that code's count (each device once per 30 days; only the code and the day are sent). When someone books or asks
-   with a code, the enquiry also goes to Grit & Trail's Google Sheet (TRACK, a Google Apps Script web app set up from
-   influencer-codes/SETUP.md, outside the site) just before WhatsApp opens, and the creator gets an email.
-   Without a code nothing is sent anywhere. partner.html uses login() for the creators' own page.
+/* Grit & Trail · website leads and creator codes (17 Dec 2026; leads 18 Dec 2026)
+   Website leads: the "Book a seat" form on open trips, the college proposal forms and the "Talk to us" form save
+   each request to Grit & Trail's Google Sheet (TRACK, a Google Apps Script web app set up from
+   influencer-codes/SETUP.md, outside the site) with lead(); site.js shows the thank-you, or WhatsApp if saving fails.
+   Creator codes: a creator's link (trip.html?id=manali&batch=bareilly-jan&ref=naman) or a code typed into a trip's
+   booking form is remembered on this device for 30 days (localStorage, not a cookie). Opening a creator's link adds
+   one visit to that code's count (each device once per 30 days; only the code and the day are sent). A booking with
+   a code also counts for that creator (first name only), and the creator gets an email. partner.html uses login()
+   for the creators' own page.
    Load before trail.js and site.js. */
 (() => {
 /* the Apps Script web app address (https://script.google.com/macros/s/…/exec), once it is deployed */
@@ -66,6 +68,25 @@ const C = window.GTC = {
   send(d) {
     if (!url || !st.code) return;
     post(JSON.stringify(Object.assign({}, d, { code: st.code, ref: C.ref(), page: location.pathname + location.search })));
+  },
+  /* this page visit's reference: the row in the sheet (the same one again updates it) */
+  leadRef: () => st.code ? `${st.code}-${tag}` : `GT-${tag}`,
+  /* save a website form to the Leads tab. Resolves to { ok: true, ref } once the sheet has it. A failed request
+     (Google's odd error page, a dropped connection, no answer within 30 s) is tried once more; the same ref means
+     a second try updates the row rather than adding one. Anything else rejects, and the form offers WhatsApp */
+  lead(d) {
+    if (!url) return Promise.reject(new Error('no sheet'));
+    const body = JSON.stringify(Object.assign({}, d, { a: 'lead', ref: C.leadRef(), page: location.pathname + location.search }));
+    const once = () => {
+      const ctl = window.AbortController ? new AbortController() : null;
+      const timer = ctl && setTimeout(() => ctl.abort(), 30000);
+      return fetch(url, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ctl ? ctl.signal : undefined })
+        .then(r => r.json())
+        .finally(() => { if (timer) clearTimeout(timer); })
+        .then(r => { if (r && r.ok && r.lead) return r; const e = new Error((r && r.error) || 'not saved'); e.code = (r && r.error) || 'old'; throw e; });
+    };
+    /* the sheet answered with a reason (phone, wait, an older script): no second try */
+    return once().catch(e => e.code ? Promise.reject(e) : new Promise(r => setTimeout(r, 1500)).then(once));
   },
   /* a creator logs in on partner.html: their codes, numbers and enquiries. Sent in the body, never in the address */
   login: (user, pin) => fetch(url, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'login', user, pin }) }).then(r => r.json())

@@ -188,12 +188,15 @@
     <div class="tp-fcard" data-reveal>
       <span class="eyebrow">Talk to us</span>
       <h2 class="h2" data-words>Ask us anything.</h2>
-      <p class="lead">Your message opens in WhatsApp, ready to send. We reply between 9 AM and 9 PM.</p>
-      <form class="tp-form" data-wa="Hi Grit & Trail, I'm {name}. My question is about {topic}. {msg}">
+      <p class="lead">Send us your question and we’ll call or WhatsApp you, between 9&nbsp;AM and 9&nbsp;PM.</p>
+      <form class="tp-form" data-lead="talk" data-done="We’ll call or WhatsApp you on {phone}, between 9&nbsp;AM and 9&nbsp;PM." data-wa="Hi Grit & Trail, I'm {name}. My question is about {topic}. {msg}">
         <label class="fld"><span>Your name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label class="fld"><span>Phone (WhatsApp)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+        <label class="fld"><span>Email <em>optional</em></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
         <label class="fld"><span>It's about</span><select name="topic"><option value="joining an open trip">Joining an open trip</option><option value="a trip for my college">A trip for my college</option><option value="something else">Something else</option></select></label>
         <label class="fld full"><span>Your question</span><textarea name="msg" rows="4" placeholder="Type your question"></textarea></label>
-        <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
+        <label class="tp-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn dark full" type="submit">Send message <span class="ar"></span></button>
         <p class="out" aria-live="polite"></p>
       </form>
     </div>
@@ -266,6 +269,7 @@
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/trips.js"></script>
+<script src="js/codes.js"></script>
 <script src="js/trail.js"></script>
 <script src="js/site.js"></script>
 </body>

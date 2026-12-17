@@ -150,18 +150,76 @@ if (veil) {
   });
 }
 
-/* ---------- call-me-back and other WhatsApp forms ---------- */
-/* data-wa holds the message; {field} is replaced by that field's value, {field|text} uses text when it's blank */
+/* ---------- forms: leads to the sheet, the rest to WhatsApp ---------- */
+/* data-wa holds the WhatsApp message; {field} is replaced by that field's value, {field|text} uses text when it's blank.
+   Forms with data-lead (Book a seat, the college proposal forms, Talk to us; 18 Dec 2026) save the request to
+   Grit & Trail's Google Sheet through js/codes.js and then show a thank-you (data-done, {phone} = their number)
+   with WhatsApp as a shortcut. If saving fails, the form offers the same message on WhatsApp so no request is lost.
+   Other forms (Call me back) open WhatsApp as before. */
+const WAI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+/* a phone number as the sheet keeps it (the same rules as Code.gs): Indian mobiles as 98765 43210, others as +<number>; '' if it isn't one */
+const phoneFmt = v => {
+  const s = String(v || '').trim(), plus = /^(\+|00)/.test(s);
+  let d = s.replace(/\D/g, '');
+  if (/^00/.test(s.replace(/[^\d+]/g, ''))) d = d.slice(2);
+  if (!plus && d.length === 11 && d[0] === '0') d = d.slice(1);
+  if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2);
+  if (d.length === 10 && /^[6-9]/.test(d)) return d.slice(0, 5) + ' ' + d.slice(5);
+  if (plus && d.length >= 8 && d.length <= 15 && d.slice(0, 2) !== '91') return '+' + d;
+  return '';
+};
+const waLink = (url, label, cls) => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (cls) a.className = cls; a.textContent = label; return a; };
+
+function sendLead(f, text, out) {
+  if (f.dataset.busy) return;
+  const el = f.elements, phone = el.phone ? phoneFmt(el.phone.value) : '';
+  if (el.phone && !phone) { out.textContent = 'Please enter a 10-digit mobile number.'; el.phone.focus(); return; }
+  let d = { form: f.dataset.lead };
+  [...el].forEach(x => { if (x.name && x.type !== 'submit' && x.type !== 'button') d[x.name] = x.value.trim(); });
+  if (f.leadHook) d = f.leadHook(d);
+  const msg = f.waHook ? f.waHook(text) : text;
+  const btn = $('[type="submit"]', f), label = btn.innerHTML;
+  f.dataset.busy = '1'; f.setAttribute('aria-busy', 'true'); btn.disabled = true;
+  btn.innerHTML = 'Sending… <span class="ar"></span>'; $('.ar', btn).innerHTML = ARROW + ARROW;
+  out.textContent = '';
+  const slow = setTimeout(() => { out.textContent = 'Still sending. This can take a few seconds.'; }, 6000);
+  const stop = () => { clearTimeout(slow); delete f.dataset.busy; f.removeAttribute('aria-busy'); btn.disabled = false; btn.innerHTML = label; };
+
+  window.GTC.lead(d).then(r => {
+    stop();
+    /* "Priya Sharma" → Priya; "Dr Anil Mehta" → Dr Mehta */
+    const w = String(d.name || '').split(/\s+/).filter(Boolean);
+    const first = w.length > 1 && /^(dr|prof|mr|mrs|ms|miss|shri|smt)\.?$/i.test(w[0]) ? `${w[0]} ${w[w.length - 1]}` : (w[0] || '');
+    const done = document.createElement('div');
+    done.className = 'tp-done'; done.tabIndex = -1; done.setAttribute('role', 'status');
+    done.innerHTML = '<span class="tp-dic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3></h3><p></p>';
+    $('h3', done).textContent = `Thanks${first ? ', ' + first : ''}. We’ve got it.`;
+    $('p', done).textContent = (f.dataset.done || "We'll call or WhatsApp you on {phone} soon.").replace('{phone}', phone || 'the number you gave');
+    const hurry = waLink(wa(msg.includes(r.ref) ? msg : `${msg} Ref ${r.ref}.`), 'In a hurry? Chat on WhatsApp now', 'tp-dwa');
+    hurry.insertAdjacentHTML('afterbegin', WAI);
+    done.append(hurry);
+    f.hidden = true; f.after(done);
+    done.focus({ preventScroll: true });
+  }, err => {
+    stop();
+    const code = err && err.code;
+    if (code === 'phone') { out.textContent = 'Please check your phone number.'; if (el.phone) el.phone.focus(); return; }
+    out.textContent = code === 'wait' ? "You've already sent us a few requests. We'll be in touch soon, or " : "We couldn't send this just now. ";
+    out.append(waLink(wa(msg), code === 'wait' ? 'message us on WhatsApp.' : 'Send it on WhatsApp instead.'));
+  });
+}
+
 $$('form[data-wa]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
-  const fields = $$('input,textarea', f).filter(x => x.value.trim());
+  const fields = $$('input,textarea', f).filter(x => x.value.trim() && x.name !== 'website');
   const text = f.dataset.wa.replace(/\{(\w+)(?:\|([^}]*))?\}/g, (_, k, d) => { const x = f.elements[k]; const v = x ? x.value.trim() : ''; return v || d || ''; }).replace(/ {2,}/g, ' ').trim();
   const out = $('.out', f);
   if (!fields.length && $$('input,textarea', f).length) { if (out) out.textContent = 'Please fill this in first.'; return; }
-  /* a page can add to the message (trail.js adds a creator's code and saves that enquiry) */
+  if (f.dataset.lead && window.GTC && GTC.on && out) return sendLead(f, text, out);
+  /* a page can add to the message (trail.js adds a creator's code) */
   const url = wa(f.waHook ? f.waHook(text) : text);
   window.open(url, '_blank', 'noopener');
-  if (out) { out.textContent = 'Opening WhatsApp… '; const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tap here if it didn’t open.'; out.append(a); }
+  if (out) { out.textContent = 'Opening WhatsApp… '; out.append(waLink(url, 'Tap here if it didn’t open.')); }
 }));
 
 /* ---------- rolling digits (odometer) ---------- */

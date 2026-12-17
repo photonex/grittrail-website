@@ -317,15 +317,18 @@
       <span class="eyebrow">Request a proposal</span>
       <h2 class="h2" data-words>Tell us about your department.</h2>
       <p class="lead">Everything is planned on request. We send a plan, the day-by-day schedule and a price per student. The MOU, bilingual consent forms, certificates and a trip report come with every trip.</p>
-      <form class="tp-form" data-wa="Hi Grit & Trail, this is {name|a faculty member} from {college}. We'd like a proposal for {prog} for {size|our} {dept} students in {month|the coming term}. Place: {where|open to suggestions}.">
-        <label class="fld"><span>Your name</span><input name="name" autocomplete="name" placeholder="Your name"></label>
-        <label class="fld"><span>College or school</span><input name="college" required placeholder="College name"></label>
+      <form class="tp-form" data-lead="college" data-done="We’ll call or WhatsApp you on {phone} with a plan and the price per student." data-wa="Hi Grit & Trail, this is {name|a faculty member} from {college}. We'd like a proposal for {prog} for {size|our} {dept} students in {month|the coming term}. Place: {where|open to suggestions}.">
+        <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+        <label class="fld"><span>Phone (WhatsApp)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+        <label class="fld"><span>Email <em>optional</em></span><input name="email" type="email" autocomplete="email" placeholder="you@college.edu"></label>
+        <label class="fld"><span>College or school</span><input name="college" required autocomplete="organization" placeholder="College name"></label>
         <label class="fld"><span>Department</span><input name="dept" placeholder="e.g. BBA"></label>
         <label class="fld"><span>Students</span><input name="size" inputmode="numeric" placeholder="e.g. 40"></label>
         <label class="fld"><span>Programme</span><select name="prog"><option value="a study tour">Study tour</option><option value="an industrial visit day">Industrial visit day</option><option value="a trek or camp">Trek or camp</option><option value="a campus team day">Campus team day</option><option value="a fun learning trip">Fun learning trip</option><option value="an induction programme">Induction programme</option></select></label>
         <label class="fld"><span>Preferred month</span><input name="month" placeholder="e.g. March"></label>
-        <label class="fld full"><span>Where (optional)</span><input name="where" placeholder="A place you have in mind, or leave it to us"></label>
-        <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
+        <label class="fld full"><span>Where <em>optional</em></span><input name="where" placeholder="A place you have in mind, or leave it to us"></label>
+        <label class="tp-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn dark full" type="submit">Request a proposal <span class="ar"></span></button>
         <p class="out" aria-live="polite"></p>
       </form>
     </div>
@@ -399,6 +402,7 @@
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/trips.js"></script>
+<script src="js/codes.js"></script>
 <script src="js/trail.js"></script>
 <script src="js/site.js"></script>
 <script>

@@ -242,17 +242,21 @@ if (page) {
     <section class="tx-sec" id="book">
       <div class="tx-card tx-fc">
         <h2 class="tx-h3">Almost there! Book a seat.</h2>
-        <p class="tx-sm">${ds.length ? `Next dates: ${ds.map(d => dd(d, { day: 'numeric', month: 'short', year: 'numeric' })).join(' · ')}.` : 'Next dates on WhatsApp.'} Send this and we reply with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance. Your seat is held once the advance is paid and your ID is checked.</p>
-        <form class="tp-form" data-wa="Hi Grit & Trail, I'm {name}. I'd like to join the ${esc(t.name)} trip from ${st}${ds.length ? '{date|}.' : ". I'm free {when|in the coming weeks}."} We are {size|1} traveller(s), age group {age}. ${ds.length ? 'Please confirm the price and how to book.' : 'Please share the open dates and the price.'}">
+        <p class="tx-sm">${ds.length ? `Next dates: ${ds.map(d => dd(d, { day: 'numeric', month: 'short', year: 'numeric' })).join(' · ')}.` : 'Tell us when you’re free.'} Send this and we’ll call or WhatsApp you with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance. Your seat is held once the advance is paid and your ID is checked.</p>
+        <form class="tp-form" data-lead="trip" data-done="We’ll call or WhatsApp you on {phone} with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance." data-wa="Hi Grit & Trail, I'm {name}. I'd like to join the ${esc(t.name)} trip from ${st}${ds.length ? '{date|}.' : ". I'm free {when|in the coming weeks}."} We are {size|1} traveller(s), age group {age}. ${ds.length ? 'Please confirm the price and how to book.' : 'Please share the open dates and the price.'}">
           <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="fld"><span>Phone (WhatsApp)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+          <label class="fld"><span>Email <em>optional</em></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label class="fld"><span>Gender</span><select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label>
           <label class="fld"><span>Travellers</span><input name="size" inputmode="numeric" placeholder="e.g. 1"></label>
           <label class="fld"><span>Age group</span><select name="age"><option>18–25</option><option>26–36</option></select></label>
-          ${ds.length ? `<label class="fld"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option data-d="${d}" value=", leaving ${long(d)}"${d === pre ? ' selected' : ''}>${long(d)}</option>`).join('')}</select></label>` : `<label class="fld"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
+          ${ds.length ? `<label class="fld full"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option data-d="${d}" value=", leaving ${long(d)}"${d === pre ? ' selected' : ''}>${long(d)}</option>`).join('')}</select></label>` : `<label class="fld full"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
           ${GC ? `<label class="fld full tx-codef"><span>Creator code <em>optional</em></span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="If a creator gave you one" value="${esc(GC.code)}"><small class="tx-cs" aria-live="polite"></small></label>` : ''}
-          <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
+          <label class="tp-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn dark full" type="submit">Send booking request <span class="ar"></span></button>
           <p class="out" aria-live="polite"></p>
         </form>
-        <p class="tx-fine">No payment now. We only use your details to reply to you.</p>
+        <p class="tx-fine">No payment now. We only use your details to reply to you (<a href="policies.html#privacy">privacy</a>).</p>
       </div>
     </section>
     ${t.trails.includes('campus') ? `<p class="tx-alt">Planning this for a college group? <a href="${link(t, 'campus')}">See it as a study tour</a>.</p>` : ''}
@@ -266,9 +270,9 @@ if (page) {
       <div class="tx-bkr"><span class="tx-lab">Travellers</span><div class="tx-step"><button type="button" data-step="-1" aria-label="One traveller fewer">−</button><output aria-live="polite">1</output><button type="button" data-step="1" aria-label="One more traveller">+</button></div></div>
       <div class="tx-bkr"><span class="tx-lab">Age group</span><div class="tx-seg" role="group" aria-label="Age group"><button type="button" aria-pressed="true">18–25</button><button type="button" aria-pressed="false">26–36</button></div></div>
       ${t.price ? `<div class="tx-tot"><span>Estimated total</span><b data-total>${rupees(t.price)}</b></div>` : ''}
-      <a class="btn gold tx-go" data-go href="#" target="_blank" rel="noopener">Book on WhatsApp <span class="ar"></span></a>
+      <a class="btn gold tx-go" data-go href="#book">Book a seat <span class="ar"></span></a>
       ${GC ? `<p class="tx-cd" data-cd${GC.code ? '' : ' hidden'}>Creator code <b>${esc(GC.code)}</b></p>` : ''}
-      <p class="tx-fine">No payment now. We reply with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance.</p>
+      <p class="tx-fine">No payment now. We call or WhatsApp you with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance.</p>
       <a class="tx-ask" href="${wa(ask('open', t))}" target="_blank" rel="noopener">${WAI}Ask a question</a>
     </div>
   </aside>
@@ -283,7 +287,7 @@ ${others.length ? `
 </section>` : ''}
 ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#book', 'Book a seat')}`;
 
-    /* the booking card: pick a date, travellers and age group; the WhatsApp link and the form below follow along */
+    /* the booking card: pick a date, travellers and age group; the form below follows along, and "Book a seat" takes you to it */
     const bk = page.querySelector('[data-bk]'), form = page.querySelector('#book form');
     const s = { n: 1, age: '18–25', d: ds.includes(pre) ? pre : '' };
     let touched = false;
@@ -294,7 +298,6 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
       bk.querySelector('[data-step="-1"]').disabled = s.n <= 1;
       const tot = bk.querySelector('[data-total]'); if (tot) tot.textContent = rupees(t.price * s.n);
       bk.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === s.d));
-      bk.querySelector('[data-go]').href = wa(`Hi Grit & Trail, I'd like to book ${s.n === 1 ? 'a seat' : s.n + ' seats'} on the ${t.name} trip from ${t.start || 'Delhi'}${s.d ? ', leaving ' + long(s.d) : ''}. Age group ${s.age}. ${s.d ? 'Please confirm the price and how to pay the advance.' : 'Please share the open dates and the price.'}${codeNote()}`);
       bk.querySelector('.tx-ask').href = wa(ask('open', t) + codeNote());
       if (form && touched) {
         form.elements.size.value = s.n;
@@ -313,9 +316,16 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
     });
     if (s.d && months.length > 1) bk.querySelector(`.tx-mon [data-m="${s.d.slice(0, 7)}"]`).click();
     sync();
+    /* "Book a seat" carries the card's choices into the form, then the page scrolls there (site.js) */
+    bk.querySelector('[data-go]').addEventListener('click', () => { touched = true; sync(); });
+    /* what the sheet gets: the trip, the date as a day (not the message text) and the travellers as a number */
+    if (form) form.leadHook = d => {
+      const o = form.elements.date && form.elements.date.selectedOptions[0];
+      return Object.assign(d, { trip: t.name, tripId: t.id, from: t.start || 'Delhi', date: (o && o.dataset.d) || '', travellers: parseInt(d.size, 10) || 1, code: GC ? GC.set(d.code || '') : '' });
+    };
 
-    /* creator codes: check the code as it's typed, and save every enquiry made with one to the sheet
-       (fire and forget, before WhatsApp opens). Without a code nothing is sent. */
+    /* creator codes: check the code as it's typed. A booking request with a code counts for that creator through the
+       Leads tab (Code.gs); a question asked on WhatsApp with a code is saved here (fire and forget). */
     if (GC && form) {
       const inp = form.elements.code, out = form.querySelector('.tx-cs'), cd = bk.querySelector('[data-cd]');
       const info = type => ({ type, trip: t.name, from: t.start || 'Delhi' });
@@ -335,14 +345,11 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
       };
       inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(test, 450); });
       if (GC.code) test();
+      /* the WhatsApp version of the message (the thank-you's shortcut, or if saving fails) names the code */
       form.waHook = text => {
         clearTimeout(timer);
-        if (!GC.set(inp.value)) return text;
-        const o = form.elements.date && form.elements.date.selectedOptions[0];
-        GC.send(Object.assign(info('Booking form'), { first: firstName(form.elements.name.value), date: (o && o.dataset.d) || '', travellers: parseInt(form.elements.size.value, 10) || 1, age: form.elements.age.value }));
-        return text + codeNote();
+        return GC.set(inp.value) ? text + codeNote() : text;
       };
-      bk.querySelector('[data-go]').addEventListener('click', () => GC.send(Object.assign(info('Booking card'), { first: firstName(form.elements.name.value), date: s.d, travellers: s.n, age: s.age })));
       bk.querySelector('.tx-ask').addEventListener('click', () => GC.send(Object.assign(info('Question'), { first: firstName(form.elements.name.value), date: s.d, travellers: s.n, age: s.age })));
     }
 
@@ -385,13 +392,16 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
     <section class="tx-sec" id="ask">
       <div class="tx-card tx-fc">
         <h2 class="tx-h3">Request a proposal.</h2>
-        <p class="tx-sm">Send this on WhatsApp and we reply with a day-by-day plan and the price per student for ${esc(t.name)}.</p>
-        <form class="tp-form" data-wa="Hi Grit & Trail, I'm {name} from {college|our college}. We'd like a proposal for a study tour to ${esc(t.name)}. Students: {size|not sure yet}. Preferred time: {when|flexible}.">
+        <p class="tx-sm">Send this and we’ll call or WhatsApp you with a day-by-day plan and the price per student for ${esc(t.name)}.</p>
+        <form class="tp-form" data-lead="college" data-done="We’ll call or WhatsApp you on {phone} with a day-by-day plan and the price per student." data-wa="Hi Grit & Trail, I'm {name} from {college|our college}. We'd like a proposal for a study tour to ${esc(t.name)}. Students: {size|not sure yet}. Preferred time: {when|flexible}.">
           <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="fld"><span>Phone (WhatsApp)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+          <label class="fld"><span>Email <em>optional</em></span><input name="email" type="email" autocomplete="email" placeholder="you@college.edu"></label>
           <label class="fld"><span>College</span><input name="college" autocomplete="organization" placeholder="College name"></label>
           <label class="fld"><span>Students</span><input name="size" inputmode="numeric" placeholder="e.g. 40"></label>
           <label class="fld"><span>When</span><input name="when" placeholder="e.g. February"></label>
-          <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
+          <label class="tp-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn dark full" type="submit">Request a proposal <span class="ar"></span></button>
           <p class="out" aria-live="polite"></p>
         </form>
       </div>
@@ -403,8 +413,8 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
     <div class="tx-bk">
       ${priceBox('Planned on request', 'Price per student on request', t.days ? esc(t.days) + (t.nights ? ' · ' + esc(t.nights) : '') : 'Study tour')}
       <ul class="tx-bkl">${[['doc', 'MOU and consent forms'], ['compass', 'A coordinator on the ground'], ['college', 'A certificate for every student']].map(([ic, x]) => `<li>${IC[ic]}<span>${x}</span></li>`).join('')}</ul>
-      <a class="btn gold tx-go" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Request a proposal <span class="ar"></span></a>
-      <p class="tx-fine">We reply on WhatsApp with a plan and the price per student.</p>
+      <a class="btn gold tx-go" href="#ask">Request a proposal <span class="ar"></span></a>
+      <p class="tx-fine">We call or WhatsApp you with a plan and the price per student.</p>
       <a class="tx-ask" href="colleges.html#ask">${IC.college}All college trips and treks</a>
     </div>
   </aside>
@@ -418,6 +428,9 @@ ${others.length ? `
   </div>
 </section>` : ''}
 ${bar('On request', 'Price per student', '#ask', 'Request a proposal')}`;
+    /* the sheet gets the place this proposal is for */
+    const cf = page.querySelector('#ask form');
+    if (cf) cf.leadHook = d => Object.assign(d, { trip: t.name, tripId: t.id });
   }
 
   /* share: the phone's share sheet where there is one, otherwise copy the link */

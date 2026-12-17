@@ -144,6 +144,19 @@
 .tp-form .btn{justify-content:space-between;width:100%}
 .tp-form .out{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft);min-height:1.2em}
 .tp-form .out a{color:var(--g);font-weight:600}
+.fld span em{font:400 12px Poppins,sans-serif;color:var(--soft);font-style:normal;margin-left:4px}
+/* a box only spam robots fill in (the sheet ignores anything sent with it) */
+.tp-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tp-form[hidden]{display:none}
+.tp-form button[disabled]{opacity:.7;cursor:progress}
+/* the thank-you that replaces a form once the sheet has the request (site.js) */
+.tp-done{display:grid;justify-items:start;gap:10px;margin-top:22px;padding:24px;border-radius:22px;background:var(--mint);color:var(--g);outline:none}
+.tp-done h3{margin:0;font:500 22px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
+.tp-done p{margin:0;font-size:15px;line-height:1.55;color:var(--g)}
+.tp-dic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--campus);color:#fff}
+.tp-dic svg{width:22px;height:22px}
+.tp-dwa{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:600 14px Archivo,sans-serif;color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.tp-dwa svg{width:18px;height:18px;flex:none;color:#1C8377}
 .tp-emedia{position:relative;border-radius:30px;overflow:hidden;min-height:420px;background:var(--g)}
 .tp-emedia img,.tp-emedia .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tp-enote{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(255,253,248,.94);border-radius:18px;padding:14px 16px;font-size:14px}
