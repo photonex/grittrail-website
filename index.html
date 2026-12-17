@@ -862,6 +862,7 @@ if (!rl.length) $('#reels').remove();
 else $('#rlList').innerHTML = rl.map(r => `<a class="op-rc" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Watch on Instagram${r.caption ? ': ' + esc(r.caption) : ''}"><img src="${esc(r.img)}" alt="${esc(r.alt || r.caption || 'A reel from one of our trips')}" loading="lazy"><span class="pl">${PLAY}</span>${r.caption ? `<span class="cp">${esc(r.caption)}</span>` : ''}</a>`).join('');
 })();
 </script>
+<script src="js/codes.js"></script>
 <script src="js/site.js"></script>
 <script>
 (() => {

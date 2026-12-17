@@ -158,7 +158,8 @@ $$('form[data-wa]').forEach(f => f.addEventListener('submit', e => {
   const text = f.dataset.wa.replace(/\{(\w+)(?:\|([^}]*))?\}/g, (_, k, d) => { const x = f.elements[k]; const v = x ? x.value.trim() : ''; return v || d || ''; }).replace(/ {2,}/g, ' ').trim();
   const out = $('.out', f);
   if (!fields.length && $$('input,textarea', f).length) { if (out) out.textContent = 'Please fill this in first.'; return; }
-  const url = wa(text);
+  /* a page can add to the message (trail.js adds a creator's code and saves that enquiry) */
+  const url = wa(f.waHook ? f.waHook(text) : text);
   window.open(url, '_blank', 'noopener');
   if (out) { out.textContent = 'Opening WhatsApp… '; const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tap here if it didn’t open.'; out.append(a); }
 }));

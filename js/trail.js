@@ -24,6 +24,8 @@ const ask = (k, t) => (ASK[k] || ASK.open).replace('{trip}', t.name);
 const link = (t, k) => `trip.html?id=${t.id}${k === 'campus' ? '&for=college' : ''}`;
 const imgTag = (t, extra = 'loading="lazy"') => `<img src="${esc(t.img)}" ${t.fb ? `data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" ${extra}>`;
 const params = new URLSearchParams(location.search);
+const GC = window.GTC || null;   /* creator codes (js/codes.js) */
+const firstName = s => String(s || '').trim().split(/\s+/)[0] || '';
 
 /* prices and dates (only what the founder has sent; see the note at the top of trips.js) */
 const rupees = n => '₹' + Number(n).toLocaleString('en-IN');
@@ -186,8 +188,12 @@ if (page) {
   const found = byId(params.get('id'));
   const asCollege = params.get('for') === 'college';
   const mode = !found ? null : found.trails.includes('open') && !(asCollege && found.trails.includes('campus')) ? 'open' : found.trails.includes('campus') ? 'campus' : null;
-  const t = mode ? found : null;
+  /* a creator's batch (trips.js `batches`): only for visitors who came through that creator's link (&batch=…).
+     It swaps in its own start, price and date; the public pages never list it. */
+  const bt = mode === 'open' && GC && GC.batch ? (found.batches || []).find(b => b.id === GC.batch && day(b.date) >= today) || null : null;
+  const t = mode ? (bt ? Object.assign({}, found, { start: bt.from, price: bt.price, dates: [bt.date] }) : found) : null;
   const st = t ? esc(t.start || 'Delhi') : '';
+  const home = found ? esc(found.start || 'Delhi') : '';
 
   if (!t) {
     page.innerHTML = `<section class="tp-hero on-dark ti-miss"><div class="wrap">${crumbs('Upcoming trips', 'trips.html')}<h1 class="tp-title">We couldn't find that trip.</h1><div class="tp-btns" style="margin-top:28px"><a class="btn" href="trips.html">See upcoming trips <span class="ar"></span></a><a class="btn line" href="colleges.html#tours">Study tours for colleges <span class="ar"></span></a></div></div></section>`;
@@ -198,7 +204,8 @@ if (page) {
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes('open')).slice(0, 3);
     const months = [...new Set(ds.map(d => d.slice(0, 7)))];
     const long = d => dd(d, { weekday: 'short', day: 'numeric', month: 'short' });
-    const priceB = t.price ? `From ${rupees(t.price)}` : 'Price on WhatsApp';
+    const priceB = bt ? rupees(bt.price) : t.price ? `From ${rupees(t.price)}` : 'Price on WhatsApp';
+    const pre = bt ? bt.date : params.get('date');
     document.title = `${t.name} group trip · Grit & Trail`;
     desc(`${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}: an open group trip by Grit & Trail. Join solo or with friends. ID check for every traveller, single-gender rooms and separate age groups (18–25 and 26–36).`);
     page.innerHTML = `
@@ -220,6 +227,7 @@ if (page) {
 
 <div class="wrap tx-body">
   <div class="tx-main">
+    ${bt ? `<div class="tx-batch">${IC.days}<div><span class="tx-lab">Your batch</span><b>${long(bt.date)} · from ${st}</b><span>${rupees(bt.price)} per person, ${st} to ${st}${GC.code ? ` · Code ${esc(GC.code)}` : ''}</span></div><a class="btn gold sm" href="#book">Book a seat <span class="ar"></span></a></div>` : ''}
     ${facts(t, 'open')}
     ${overview(t, `${esc(t.where)}, with a group of travellers your age. We share the day-by-day plan on WhatsApp. Come solo or bring friends.`)}
     ${cards4("Who you'll travel with", "Open trips are made for people who come on their own. Here's how we keep every group safe and easy to be part of.", [
@@ -228,8 +236,8 @@ if (page) {
       ['bed', 'Single-gender rooms', 'Rooms are always shared with travellers of the same gender.'],
       ['compass', 'A trip coordinator', `Our coordinator travels with the group from ${st} and back, and sorts out anything on the way.`]
     ])}
-    ${dayByDay(t, `Every day of the trip, from ${st} and back.`, 'open')}
-    ${inclExcl(t, `Starts and ends in ${st}.`, "We'll send the full list with the dates and the price.")}
+    ${dayByDay(t, bt ? `The day-by-day plan starts in ${home}. Your batch starts and ends in ${st}, and we share the travel plan from ${st} when you book.` : `Every day of the trip, from ${st} and back.`, 'open')}
+    ${inclExcl(t, bt ? `This list is for the trip from ${home}. We confirm what's included for your ${st} batch when you book.` : `Starts and ends in ${st}.`, "We'll send the full list with the dates and the price.")}
     ${packGood(t, ['You pay an advance to hold your seat and the balance before the trip. We send the amounts with the open dates.', ...(t.good || ["Every traveller's government photo ID is checked before the trip. No ID, no boarding.", 'Weather and roads can change the plan. Safety comes first and the coordinator’s call is final.'])], 'You can pass your seat to a friend until 7 days before.')}
     <section class="tx-sec" id="book">
       <div class="tx-card tx-fc">
@@ -239,7 +247,8 @@ if (page) {
           <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
           <label class="fld"><span>Travellers</span><input name="size" inputmode="numeric" placeholder="e.g. 1"></label>
           <label class="fld"><span>Age group</span><select name="age"><option>18–25</option><option>26–36</option></select></label>
-          ${ds.length ? `<label class="fld"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option data-d="${d}" value=", leaving ${long(d)}"${d === params.get('date') ? ' selected' : ''}>${long(d)}</option>`).join('')}</select></label>` : `<label class="fld"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
+          ${ds.length ? `<label class="fld"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option data-d="${d}" value=", leaving ${long(d)}"${d === pre ? ' selected' : ''}>${long(d)}</option>`).join('')}</select></label>` : `<label class="fld"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
+          ${GC ? `<label class="fld full tx-codef"><span>Creator code <em>optional</em></span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="If a creator gave you one" value="${esc(GC.code)}"><small class="tx-cs" aria-live="polite"></small></label>` : ''}
           <button class="btn dark full" type="submit">Continue on WhatsApp <span class="ar"></span></button>
           <p class="out" aria-live="polite"></p>
         </form>
@@ -258,6 +267,7 @@ if (page) {
       <div class="tx-bkr"><span class="tx-lab">Age group</span><div class="tx-seg" role="group" aria-label="Age group"><button type="button" aria-pressed="true">18–25</button><button type="button" aria-pressed="false">26–36</button></div></div>
       ${t.price ? `<div class="tx-tot"><span>Estimated total</span><b data-total>${rupees(t.price)}</b></div>` : ''}
       <a class="btn gold tx-go" data-go href="#" target="_blank" rel="noopener">Book on WhatsApp <span class="ar"></span></a>
+      ${GC ? `<p class="tx-cd" data-cd${GC.code ? '' : ' hidden'}>Creator code <b>${esc(GC.code)}</b></p>` : ''}
       <p class="tx-fine">No payment now. We reply with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance.</p>
       <a class="tx-ask" href="${wa(ask('open', t))}" target="_blank" rel="noopener">${WAI}Ask a question</a>
     </div>
@@ -275,14 +285,17 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
 
     /* the booking card: pick a date, travellers and age group; the WhatsApp link and the form below follow along */
     const bk = page.querySelector('[data-bk]'), form = page.querySelector('#book form');
-    const s = { n: 1, age: '18–25', d: ds.includes(params.get('date')) ? params.get('date') : '' };
+    const s = { n: 1, age: '18–25', d: ds.includes(pre) ? pre : '' };
     let touched = false;
+    /* a creator's code rides at the end of every WhatsApp message, with this visit's ref (the row in the sheet) */
+    const codeNote = () => GC && GC.code ? ` Creator code: ${GC.code} (ref ${GC.ref()}).` : '';
     const sync = () => {
       bk.querySelector('output').textContent = s.n;
       bk.querySelector('[data-step="-1"]').disabled = s.n <= 1;
       const tot = bk.querySelector('[data-total]'); if (tot) tot.textContent = rupees(t.price * s.n);
       bk.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === s.d));
-      bk.querySelector('[data-go]').href = wa(`Hi Grit & Trail, I'd like to book ${s.n === 1 ? 'a seat' : s.n + ' seats'} on the ${t.name} trip from ${t.start || 'Delhi'}${s.d ? ', leaving ' + long(s.d) : ''}. Age group ${s.age}. ${s.d ? 'Please confirm the price and how to pay the advance.' : 'Please share the open dates and the price.'}`);
+      bk.querySelector('[data-go]').href = wa(`Hi Grit & Trail, I'd like to book ${s.n === 1 ? 'a seat' : s.n + ' seats'} on the ${t.name} trip from ${t.start || 'Delhi'}${s.d ? ', leaving ' + long(s.d) : ''}. Age group ${s.age}. ${s.d ? 'Please confirm the price and how to pay the advance.' : 'Please share the open dates and the price.'}${codeNote()}`);
+      bk.querySelector('.tx-ask').href = wa(ask('open', t) + codeNote());
       if (form && touched) {
         form.elements.size.value = s.n;
         form.elements.age.value = s.age;
@@ -300,6 +313,38 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
     });
     if (s.d && months.length > 1) bk.querySelector(`.tx-mon [data-m="${s.d.slice(0, 7)}"]`).click();
     sync();
+
+    /* creator codes: check the code as it's typed, and save every enquiry made with one to the sheet
+       (fire and forget, before WhatsApp opens). Without a code nothing is sent. */
+    if (GC && form) {
+      const inp = form.elements.code, out = form.querySelector('.tx-cs'), cd = bk.querySelector('[data-cd]');
+      const info = type => ({ type, trip: t.name, from: t.start || 'Delhi' });
+      const show = (msg, cls) => { out.textContent = msg; out.className = 'tx-cs' + (cls ? ' ' + cls : ''); };
+      let timer;
+      const test = () => {
+        const c = GC.set(inp.value);
+        if (cd) { cd.hidden = !c; cd.querySelector('b').textContent = c; }
+        sync();
+        if (!c) return show('');
+        show('Checking the code…');
+        GC.check(c).then(r => {
+          if (GC.code !== c || !r) return;
+          if (r.ok) show(`${r.name ? r.name + '’s' : 'Creator'} code ${c} is on.`, 'ok');
+          else show("We couldn't find this code. Check the spelling, or leave it empty.", 'no');
+        });
+      };
+      inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(test, 450); });
+      if (GC.code) test();
+      form.waHook = text => {
+        clearTimeout(timer);
+        if (!GC.set(inp.value)) return text;
+        const o = form.elements.date && form.elements.date.selectedOptions[0];
+        GC.send(Object.assign(info('Booking form'), { first: firstName(form.elements.name.value), date: (o && o.dataset.d) || '', travellers: parseInt(form.elements.size.value, 10) || 1, age: form.elements.age.value }));
+        return text + codeNote();
+      };
+      bk.querySelector('[data-go]').addEventListener('click', () => GC.send(Object.assign(info('Booking card'), { first: firstName(form.elements.name.value), date: s.d, travellers: s.n, age: s.age })));
+      bk.querySelector('.tx-ask').addEventListener('click', () => GC.send(Object.assign(info('Question'), { first: firstName(form.elements.name.value), date: s.d, travellers: s.n, age: s.age })));
+    }
 
   } else {
     /* ---- a study tour idea for colleges ---- */

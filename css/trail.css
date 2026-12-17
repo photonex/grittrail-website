@@ -408,6 +408,24 @@ a.tp-more{display:inline-flex;align-items:center;text-decoration:none}
 .tx-bkl svg{width:18px;height:18px;flex:none;color:var(--campus)}
 .tx-more{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
 
+/* creator codes (17 Dec 2026): a creator's batch above the facts, the code field in the form, the code under the card's button */
+.tx-batch{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 18px;border-radius:18px;background:var(--cream);border:1px solid #F3DDB0}
+.tx-batch>svg{width:22px;height:22px;flex:none;color:var(--g)}
+.tx-batch>div{display:grid;gap:3px;flex:1;min-width:0}
+.tx-batch b{font:600 17px/1.3 Archivo,sans-serif;color:var(--ink)}
+.tx-batch div span:last-child{font-size:14px;color:var(--soft)}
+.tx-batch .btn{flex:none}
+@media(max-width:560px){.tx-batch{flex-wrap:wrap}.tx-batch .btn{width:100%;justify-content:space-between}}
+.tx-codef em{font:400 12px Poppins,sans-serif;color:var(--soft);font-style:normal;margin-left:4px}
+.tx-codef input{text-transform:uppercase;letter-spacing:.04em}
+.tx-codef input::placeholder{text-transform:none;letter-spacing:0}
+.tx-cs{min-height:1.2em;font:400 13px/1.4 Poppins,sans-serif;color:var(--soft)}
+.tx-cs:empty{display:none}
+.tx-cs.ok{color:var(--campus)}
+.tx-cs.no{color:var(--open)}
+.tx-cd{margin:-6px 0 0;text-align:center;font-size:13px;color:var(--soft)}
+.tx-cd b{color:var(--ink);font:600 13px Archivo,sans-serif;letter-spacing:.04em}
+
 /* phone bar */
 .tx-bar{display:none}
 @media(max-width:980px){
