@@ -144,7 +144,7 @@ button{cursor:pointer}
   <div id="adBody"></div>
 
   <footer class="ad-foot" id="adFoot" hidden><span id="adUpd" role="status"></span>
-    <button type="button" data-refresh>Refresh</button><a id="adSheet" target="_blank" rel="noopener">Open the sheet</a><button type="button" data-out>Log out</button></footer>
+    <button type="button" data-refresh>Refresh</button><a id="adSheet" target="_blank" rel="noopener" hidden>Open enquiries</a><button type="button" data-out>Log out</button></footer>
 </main>
 
 <script src="js/trips.js"></script>
@@ -201,7 +201,7 @@ button{cursor:pointer}
         <span class="ad-av" aria-hidden="true">${esc(initials(nameOf(c)))}</span>
         <span class="ad-who"><b>${esc(nameOf(c))}${c.codes.some(x => x.active) ? '' : '<em class="ad-off">Paused</em>'}</b><span>${c.user && c.name ? '@' + esc(c.user) + ' · ' : ''}${esc(c.codes.map(x => x.code).join(', '))}</span></span>
         <span class="ad-nums"><span><b>${num(t.visits)}</b>${t.visits === 1 ? 'visit' : 'visits'}</span><span><b>${num(t.enquiries)}</b>${t.enquiries === 1 ? 'lead' : 'leads'}</span><span><b>${num(t.bookings)}</b>booked</span><span><b>${rupees(t.commission)}</b>commission</span></span>
-        ${NEXT}</button></li>`).join('')}</ul>` : '<p class="ad-empty">No creators yet. Add one on the Creators tab of the sheet, then press Refresh.</p>'}
+        ${NEXT}</button></li>`).join('')}</ul>` : '<p class="ad-empty">No creators yet. Once the owner adds one, press Refresh.</p>'}
       <p class="ad-note">A visit is a person who opened a creator's link; each phone counts once. A lead is a person who sent the booking form, or asked a question from a trip page, with that creator's code.</p>`;
   };
 
@@ -216,9 +216,9 @@ button{cursor:pointer}
       ${leads.length ? `<ul class="ad-list ad-rows">${leads.map(l => `<li class="ad-row${l.status === 'Duplicate' ? ' dup' : ''}">
         <div class="ad-rh"><b>${esc(l.first || 'Someone')}</b><span class="ad-chip ${esc(l.status)}">${esc({ New: 'New lead', Confirmed: 'Booked' }[l.status] || l.status)}</span></div>
         <p>${esc(l.trip || 'No trip given')}${l.date ? ' · ' + esc(l.date) : ''}${l.from ? ' · from ' + esc(l.from) : ''} · ${plural(Number(l.travellers) || 1, 'traveller')}</p>
-        ${l.status === 'Confirmed' ? `<p class="ad-earn">${l.amount ? `Booking ${rupees(l.amount)} · commission ${rupees(l.commission)}` : 'Type the booking amount in the sheet'}</p>` : ''}
+        ${l.status === 'Confirmed' ? `<p class="ad-earn">${l.amount ? `Booking ${rupees(l.amount)} · commission ${rupees(l.commission)}` : 'Booking amount not added yet'}</p>` : ''}
         <small>${on.length > 1 ? esc(l.code) + ' · ' : ''}${esc(l.time)} · Ref ${esc(l.ref)}</small></li>`).join('')}</ul>
-        <p class="ad-note">Phone numbers stay in the sheet. For anyone who sent the booking form, look up the Ref on the Leads tab.</p>`
+        <p class="ad-note">Phone numbers aren't shown here. Ask the Grit &amp; Trail owner for a person's number, and give them the Ref.</p>`
       : `<p class="ad-empty">${t.visits ? `${plural(t.visits, 'person has', 'people have')} opened the link, but nobody has sent a booking form or question with it yet.` : 'Nobody has opened this link yet.'}</p>`}
       <div class="ad-h"><h2>${on.length > 1 ? 'Codes and links' : 'Code and link'}</h2></div>
       ${on.map(x => {
@@ -241,7 +241,8 @@ button{cursor:pointer}
     if (shown !== null && shown !== now) { window.scrollTo(0, 0); $('adTitle').focus({ preventScroll: true }); }
     shown = now;
     $('adUpd').textContent = `Updated ${data.updated}`;
-    if (/^https:\/\/docs\.google\.com\//.test(data.sheet || '')) $('adSheet').href = data.sheet; else $('adSheet').hidden = true;
+    const sheet = /^https:\/\/docs\.google\.com\//.test(data.sheet || '') ? data.sheet : '';   // the enquiries-only sheet, once it's made
+    $('adSheet').hidden = !sheet; if (sheet) $('adSheet').href = sheet;
     $('adFoot').hidden = false;
   };
 
