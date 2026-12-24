@@ -6,7 +6,7 @@
    booking form is remembered on this device for 30 days (localStorage, not a cookie). Opening a creator's link adds
    one visit to that code's count (each device once per 30 days; only the code and the day are sent). A booking with
    a code also counts for that creator (first name only), and the creator gets an email. partner.html uses login()
-   for the creators' own page.
+   for the creators' own page, and admin.html uses admin() for every creator's numbers.
    Load before trail.js and site.js. */
 (() => {
 /* the Apps Script web app address (https://script.google.com/macros/s/…/exec), once it is deployed */
@@ -89,6 +89,8 @@ const C = window.GTC = {
     return once().catch(e => e.code ? Promise.reject(e) : new Promise(r => setTimeout(r, 1500)).then(once));
   },
   /* a creator logs in on partner.html: their codes, numbers and enquiries. Sent in the body, never in the address */
-  login: (user, pin) => fetch(url, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'login', user, pin }) }).then(r => r.json())
+  login: (user, pin) => fetch(url, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'login', user, pin }) }).then(r => r.json()),
+  /* the admin page (admin.html): { password, keep } the first time, then { token }. Every creator's numbers, read only */
+  admin: d => fetch(url, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ a: 'admin' }, d)) }).then(r => r.json())
 };
 })();

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · Grit &amp; Trail</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0F2F2B">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The admin page (24 Dec 2026): grittrail.in/admin. One admin password (set in the "Grit & Trail · Creator codes"
+     sheet: Creator codes → Set admin password) shows every creator with their visits, leads, bookings and commission;
+     tapping a creator opens their codes and leads. Read only: no PINs, phone numbers or emails ever reach this page,
+     and it can't log in as a creator. Data comes through js/codes.js admin().
+     Standalone on purpose (no site header, menu or footer); noindex, not in the sitemap, not linked from anywhere. -->
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--g:#0F2F2B;--paper:#FFFDF8;--cream:#FFF4DC;--gold:#FFDC92;--rust:#B85A26;--openT:#FDEBDC;--campus:#1C8377;--mint:#E6F3EE;--soft:#55665F;--line:#D7E1DD;--bg:#EDF2F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;background:var(--bg);color:var(--g);font:15px/1.55 Poppins,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--campus);outline-offset:2px}
+[hidden]{display:none!important}
+.ad-top{background:var(--g);color:var(--cream)}
+.ad-in,.ad{max-width:940px;margin:0 auto;padding:0 16px}
+.ad-in{display:flex;align-items:center;gap:14px;padding-top:24px;padding-bottom:26px}
+.ad-in img{width:52px;height:52px;border-radius:50%;flex:none;border:2px solid rgba(255,244,220,.18)}
+.ad-in small{display:block;font:600 13px/1 Archivo,sans-serif;color:var(--gold);margin-bottom:6px}
+.ad-in h1{font:600 24px/1.15 Archivo,sans-serif;overflow-wrap:anywhere}
+.ad{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+
+/* log in */
+.ad-card{max-width:460px;margin:24px auto 0;padding:22px 20px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.ad-card h2{font:600 20px/1.25 Archivo,sans-serif}
+.ad-card>p{font-size:14px;color:var(--soft);margin-top:6px}
+.ad-form{display:grid;gap:14px;margin-top:18px}
+.ad-fld{display:grid;gap:6px}
+.ad-fld span{font:600 13px Archivo,sans-serif}
+.ad-fld input{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:16px}
+.ad-keep{display:flex;align-items:center;gap:10px;font-size:14px;min-height:32px;cursor:pointer}
+.ad-keep input{width:20px;height:20px;accent-color:var(--campus);flex:none}
+.ad-go{min-height:52px;border:0;border-radius:999px;background:var(--gold);font:600 16px Archivo,sans-serif}
+.ad-go:disabled{opacity:.6;cursor:default}
+.ad-err{font-size:14px;color:var(--rust)}
+.ad-err:empty{display:none}
+.ad-msg{max-width:460px;margin:24px auto 0;padding:22px 20px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--soft)}
+.ad-msg b{display:block;color:var(--g);font:600 18px/1.3 Archivo,sans-serif;margin-bottom:6px}
+
+/* the totals */
+.ad-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.ad-sum div{padding:15px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.ad-sum span,.ad-sum small{display:block;font-size:13px;color:var(--soft)}
+.ad-sum small{font-size:12px;margin-top:3px}
+.ad-sum b{display:block;font:600 27px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums;margin-top:5px}
+
+/* the creators */
+.ad-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 10px}
+.ad-h h2{font:600 19px/1.2 Archivo,sans-serif}
+.ad-h p{font-size:13px;color:var(--soft)}
+.ad-list{list-style:none;display:grid;gap:10px}
+.ad-cr{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;column-gap:12px;row-gap:12px;align-items:center;transition:border-color .15s}
+.ad-cr:hover{border-color:var(--campus)}
+.ad-av{width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--campus);display:grid;place-items:center;font:600 16px/1 Archivo,sans-serif}
+.ad-who b{display:block;font:600 17px/1.25 Archivo,sans-serif;overflow-wrap:anywhere}
+.ad-who span{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.ad-cr>svg{grid-column:3;grid-row:1;width:18px;height:18px;color:var(--soft)}
+.ad-nums{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.ad-nums span{display:block;font-size:12px;line-height:1.35;color:var(--soft)}
+.ad-nums b{display:block;font:600 19px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--g)}
+.ad-off{display:inline-block;font-style:normal;margin-left:8px;font:normal 600 12px/1 Archivo,sans-serif;padding:4px 8px;border-radius:99px;background:var(--openT);color:var(--rust);vertical-align:2px}
+
+/* one creator */
+.ad-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Archivo,sans-serif}
+.ad-back svg{width:16px;height:16px}
+.ad-codes{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:2px 16px;scrollbar-width:none}
+.ad-codes::-webkit-scrollbar{display:none}
+.ad-codes button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Archivo,sans-serif}
+.ad-codes button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:var(--cream)}
+.ad-code{padding:15px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);display:grid;gap:12px}
+.ad-code+.ad-code{margin-top:10px}
+.ad-code b{font:600 16px/1.3 Archivo,sans-serif}
+.ad-code p{font-size:14px;color:var(--soft)}
+.ad-link{display:flex;gap:8px;padding:6px;border-radius:14px;background:var(--bg)}
+.ad-link input{flex:1;min-width:0;border:0;background:transparent;font-size:13px;padding:0 8px}
+.ad-link button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--gold);font:600 14px Archivo,sans-serif}
+.ad-row{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.ad-row.dup{opacity:.6}
+.ad-rh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ad-rh b{font:600 16px/1.3 Archivo,sans-serif}
+.ad-chip{flex:none;font:600 12px/1 Archivo,sans-serif;padding:6px 10px;border-radius:999px;background:var(--cream)}
+.ad-chip.Confirmed{background:var(--mint);color:#14665C}
+.ad-chip.Cancelled{background:var(--openT);color:#9A4619}
+.ad-chip.Duplicate{background:var(--bg);color:var(--soft)}
+.ad-row p{font-size:14px;color:var(--soft);margin-top:4px}
+.ad-row .ad-earn{color:#14665C;font-weight:500}
+.ad-row small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+.ad-empty{padding:18px;border-radius:16px;background:#fff;border:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.ad-note{font-size:13px;color:var(--soft);margin-top:20px;max-width:64ch}
+
+/* foot */
+.ad-foot{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.ad-foot span{margin-right:auto}
+.ad-foot button,.ad-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--g);font:600 13px Archivo,sans-serif;text-decoration:none}
+
+@media(min-width:760px){
+  .ad-sum{grid-template-columns:repeat(4,1fr)}
+  .ad-cr{grid-template-columns:44px minmax(0,1fr) 430px 18px;padding:16px 18px}
+  .ad-nums{grid-column:3;grid-row:1;grid-template-columns:70px 90px 80px 1fr;padding:0;border:0}
+  .ad-cr>svg{grid-column:4;grid-row:1}
+  .ad-rows{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.ad-cr{transition:none}}
+</style>
+</head>
+<body>
+<header class="ad-top"><div class="ad-in">
+  <img src="img/avatar.png" alt="Grit and Trail logo" width="52" height="52">
+  <div><small id="adKick">Admin</small><h1 id="adTitle" tabindex="-1">Creators</h1></div>
+</div></header>
+
+<main class="ad">
+  <section class="ad-card" id="adLogin" hidden aria-labelledby="adLoginH">
+    <h2 id="adLoginH">Log in as admin</h2>
+    <p>See every creator, and the people their links bring in.</p>
+    <form class="ad-form" novalidate>
+      <input type="text" name="username" value="Grit & Trail admin" autocomplete="username" hidden>
+      <label class="ad-fld"><span>Admin password</span>
+        <input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+      <label class="ad-keep"><input type="checkbox" name="keep"> Keep me logged in on this device for 30 days</label>
+      <p class="ad-err" role="alert"></p>
+      <button class="ad-go" type="submit">Log in</button>
+    </form>
+  </section>
+
+  <div id="adBody"></div>
+
+  <footer class="ad-foot" id="adFoot" hidden><span id="adUpd" role="status"></span>
+    <button type="button" data-refresh>Refresh</button><a id="adSheet" target="_blank" rel="noopener">Open the sheet</a><button type="button" data-out>Log out</button></footer>
+</main>
+
+<script src="js/trips.js"></script>
+<script src="js/codes.js"></script>
+<script>
+(() => {
+  const C = window.GTC, TRIPS = window.TRIPS || [];
+  const $ = id => document.getElementById(id);
+  const body = $('adBody'), box = $('adLogin'), form = box.querySelector('form'), err = box.querySelector('.ad-err'), btn = box.querySelector('.ad-go');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = n => Number(n || 0).toLocaleString('en-IN');
+  const rupees = n => '₹' + num(n);
+  const plural = (n, a, b) => `${num(n)}\u00a0${n === 1 ? a : (b || a + 's')}`;
+  const NEXT = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg>';
+  const BACK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>';
+
+  /* the login pass (never the password): kept for 30 days when they tick the box, else only while this tab is open */
+  const KEY = 'gt-admin';
+  const saved = () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+  const forget = () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} };
+  const save = (t, keep) => { forget(); try { (keep ? localStorage : sessionStorage).setItem(KEY, t); } catch (e) {} };
+
+  let data = null, pick = '', shown = null;
+
+  /* add up a creator's codes */
+  const sum = codes => codes.reduce((a, c) => {
+    const t = c.totals || {}, w = c.week || {};
+    ['visits', 'enquiries', 'bookings', 'travellers', 'commission', 'amount', 'waiting'].forEach(k => { a[k] += Number(t[k]) || 0; });
+    a.newVisits += Number(w.visits) || 0; a.newLeads += Number(w.enquiries) || 0;
+    return a;
+  }, { visits: 0, enquiries: 0, bookings: 0, travellers: 0, commission: 0, amount: 0, waiting: 0, newVisits: 0, newLeads: 0 });
+
+  const idOf = c => c.user || (c.codes[0] || {}).code || '';
+  const nameOf = c => c.name || (c.user ? '@' + c.user : (c.codes[0] || {}).code) || 'Creator';
+  const initials = s => s.replace(/^@/, '').split(/[\s._]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+  const week = n => n ? `${num(n)} in the last 7 days` : 'None in the last 7 days';
+
+  const tiles = t => `<div class="ad-sum">
+      <div><span>Visits</span><b>${num(t.visits)}</b><small>${week(t.newVisits)}</small></div>
+      <div><span>Leads</span><b>${num(t.enquiries)}</b><small>${week(t.newLeads)}</small></div>
+      <div><span>Booked</span><b>${num(t.bookings)}</b><small>${plural(t.travellers, 'traveller')}</small></div>
+      <div><span>Commission</span><b>${rupees(t.commission)}</b><small>${t.waiting ? `${plural(t.waiting, 'booking')} without an amount` : `on ${rupees(t.amount)} booked`}</small></div>
+    </div>`;
+
+  const head = (kick, title) => { $('adKick').textContent = kick; $('adTitle').textContent = title; document.title = `${title} · Admin · Grit & Trail`; };
+
+  const drawList = () => {
+    const all = data.creators.map(c => ({ c, t: sum(c.codes) })).sort((a, b) => b.t.enquiries - a.t.enquiries || b.t.visits - a.t.visits || nameOf(a.c).localeCompare(nameOf(b.c)));
+    head('Admin', 'Creators');
+    body.innerHTML = tiles(sum(data.creators.flatMap(c => c.codes))) + `
+      <div class="ad-h"><h2>${plural(all.length, 'creator')}</h2>${all.length > 1 ? '<p>Most leads first</p>' : ''}</div>
+      ${all.length ? `<ul class="ad-list">${all.map(({ c, t }) => `<li><button type="button" class="ad-cr" data-open="${esc(idOf(c))}">
+        <span class="ad-av" aria-hidden="true">${esc(initials(nameOf(c)))}</span>
+        <span class="ad-who"><b>${esc(nameOf(c))}${c.codes.some(x => x.active) ? '' : '<em class="ad-off">Paused</em>'}</b><span>${c.user && c.name ? '@' + esc(c.user) + ' · ' : ''}${esc(c.codes.map(x => x.code).join(', '))}</span></span>
+        <span class="ad-nums"><span><b>${num(t.visits)}</b>${t.visits === 1 ? 'visit' : 'visits'}</span><span><b>${num(t.enquiries)}</b>${t.enquiries === 1 ? 'lead' : 'leads'}</span><span><b>${num(t.bookings)}</b>booked</span><span><b>${rupees(t.commission)}</b>commission</span></span>
+        ${NEXT}</button></li>`).join('')}</ul>` : '<p class="ad-empty">No creators yet. Add one on the Creators tab of the sheet, then press Refresh.</p>'}
+      <p class="ad-note">A visit is a person who opened a creator's link; each phone counts once. A lead is a person who sent the booking form, or asked a question from a trip page, with that creator's code.</p>`;
+  };
+
+  const drawOne = c => {
+    const codes = c.codes, one = codes.find(x => x.code === pick), on = one ? [one] : codes, t = sum(on);
+    const leads = on.flatMap(x => (x.leads || []).map(l => Object.assign({ code: x.code }, l))).sort((a, b) => (b.at || 0) - (a.at || 0));
+    head(c.user && c.name ? 'Creator · @' + c.user : 'Creator', nameOf(c));
+    body.innerHTML = `<button type="button" class="ad-back" data-back>${BACK}All creators</button>
+      ${codes.length > 1 ? `<div class="ad-codes" role="group" aria-label="Codes"><button type="button" data-code="" aria-pressed="${!one}">All codes</button>${codes.map(x => `<button type="button" data-code="${esc(x.code)}" aria-pressed="${x === one}">${esc(x.code)}</button>`).join('')}</div>` : ''}
+      ${tiles(t)}
+      <div class="ad-h"><h2>Leads</h2></div>
+      ${leads.length ? `<ul class="ad-list ad-rows">${leads.map(l => `<li class="ad-row${l.status === 'Duplicate' ? ' dup' : ''}">
+        <div class="ad-rh"><b>${esc(l.first || 'Someone')}</b><span class="ad-chip ${esc(l.status)}">${esc({ New: 'New lead', Confirmed: 'Booked' }[l.status] || l.status)}</span></div>
+        <p>${esc(l.trip || 'No trip given')}${l.date ? ' · ' + esc(l.date) : ''}${l.from ? ' · from ' + esc(l.from) : ''} · ${plural(Number(l.travellers) || 1, 'traveller')}</p>
+        ${l.status === 'Confirmed' ? `<p class="ad-earn">${l.amount ? `Booking ${rupees(l.amount)} · commission ${rupees(l.commission)}` : 'Type the booking amount in the sheet'}</p>` : ''}
+        <small>${on.length > 1 ? esc(l.code) + ' · ' : ''}${esc(l.time)} · Ref ${esc(l.ref)}</small></li>`).join('')}</ul>
+        <p class="ad-note">Phone numbers stay in the sheet. For anyone who sent the booking form, look up the Ref on the Leads tab.</p>`
+      : `<p class="ad-empty">${t.visits ? `${plural(t.visits, 'person has', 'people have')} opened the link, but nobody has sent a booking form or question with it yet.` : 'Nobody has opened this link yet.'}</p>`}
+      <div class="ad-h"><h2>${on.length > 1 ? 'Codes and links' : 'Code and link'}</h2></div>
+      ${on.map(x => {
+        const tr = TRIPS.find(y => y.id === x.trip), b = tr && x.batch ? (tr.batches || []).find(y => y.id === x.batch) : null, tt = x.totals || {};
+        return `<div class="ad-code"><div><b>${esc(x.code)}</b>${x.active ? '' : '<span class="ad-off">Paused</span>'}
+          <p>${esc(tr ? tr.name : x.tripName || 'All open trips')}${b ? ` · from ${esc(b.from)}, ${rupees(b.price)} per person` : ''}</p>
+          <p>${tt.rate ? esc(tt.rate) + '% commission' : 'No commission set'}${tt.freeAt ? ` · free seat at ${num(tt.freeAt)} confirmed travellers (${num(tt.travellers)} so far)` : ''}</p></div>
+          <div class="ad-link"><input value="${esc(x.link)}" readonly aria-label="Link for ${esc(x.code)}"><button type="button" data-copy>Copy</button></div></div>`;
+      }).join('')}`;
+  };
+
+  /* the address after # is the creator that is open, so the phone's Back button returns to the list */
+  const draw = () => {
+    if (!data) return;
+    let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    const c = data.creators.find(x => idOf(x) === id) || null;
+    if (!c || !c.codes.some(x => x.code === pick)) pick = '';
+    c ? drawOne(c) : drawList();
+    const now = c ? idOf(c) : '';
+    if (shown !== null && shown !== now) { window.scrollTo(0, 0); $('adTitle').focus({ preventScroll: true }); }
+    shown = now;
+    $('adUpd').textContent = `Updated ${data.updated}`;
+    if (/^https:\/\/docs\.google\.com\//.test(data.sheet || '')) $('adSheet').href = data.sheet; else $('adSheet').hidden = true;
+    $('adFoot').hidden = false;
+  };
+
+  const msg = (b, p) => { body.innerHTML = `<div class="ad-msg" role="status"><b>${b}</b>${p}</div>`; };
+  const showLogin = note => { data = null; shown = null; body.innerHTML = ''; $('adFoot').hidden = true; box.hidden = false; head('Admin', 'Creators'); err.textContent = note || ''; };
+  const busy = on => { btn.disabled = on; btn.textContent = on ? 'Logging in…' : 'Log in'; document.querySelectorAll('[data-refresh]').forEach(b => { b.disabled = on; b.textContent = on ? 'Refreshing…' : 'Refresh'; }); };
+
+  const go = (d, keep) => {
+    if (!C || !C.on) { box.hidden = true; return msg('Not connected yet.', "This page opens once the creator sheet is connected."); }
+    busy(true); err.textContent = '';
+    if (d.token && !data) { box.hidden = true; msg('Loading your creators…', 'This can take a few seconds.'); }
+    const slow = setTimeout(() => { if (!box.hidden) err.textContent = 'Still checking. This can take up to 30 seconds.'; }, 3000);
+    return C.admin(d).then(r => {
+      if (r && r.ok && Array.isArray(r.creators)) {
+        if (!d.token) { save(r.token, keep); form.reset(); }
+        data = r; box.hidden = true; err.textContent = '';
+        return draw();
+      }
+      const why = r && r.error;
+      if (why === 'wrong' || why === 'login') forget();
+      showLogin(why === 'wrong' ? "That password isn't right. Please try again."
+        : why === 'login' ? 'Please log in again.'
+        : why === 'wait' ? 'Too many wrong tries. Please wait 15 minutes and try again.'
+        : "The admin page isn't switched on in the sheet yet.");
+    }).catch(() => {
+      if (data) { $('adUpd').textContent = "Couldn't refresh. Check your connection and try again."; return; }
+      showLogin("We couldn't reach the sheet. Check your connection and try again.");
+    }).finally(() => { clearTimeout(slow); busy(false); });
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const password = form.elements.password.value.trim();
+    if (!password) { err.textContent = 'Please type the admin password.'; return form.elements.password.focus(); }
+    go({ password, keep: form.elements.keep.checked }, form.elements.keep.checked);
+  });
+  window.addEventListener('hashchange', draw);
+  document.addEventListener('click', async e => {
+    const open = e.target.closest('[data-open]');
+    if (open) { location.hash = encodeURIComponent(open.dataset.open); return; }
+    if (e.target.closest('[data-back]')) { location.hash = ''; return; }
+    const code = e.target.closest('[data-code]');
+    if (code) { pick = code.dataset.code; draw(); const b = body.querySelector('.ad-codes [aria-pressed="true"]'); return b && b.focus({ preventScroll: true }); }
+    if (e.target.closest('[data-refresh]')) { const t = saved() || (data && data.token); return t ? go({ token: t }) : showLogin(); }
+    if (e.target.closest('[data-out]')) { forget(); form.reset(); history.replaceState(null, '', location.pathname); return showLogin(); }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) {
+      const inp = cp.previousElementSibling;
+      try { await navigator.clipboard.writeText(inp.value); cp.textContent = 'Copied'; } catch (e2) { inp.select(); cp.textContent = 'Press copy'; }
+      setTimeout(() => { cp.textContent = 'Copy'; }, 2200);
+    }
+  });
+
+  const t = saved();
+  if (t || !C || !C.on) go({ token: t }); else showLogin();
+})();
+</script>
+</body>
+</html>
