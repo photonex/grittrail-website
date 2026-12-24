@@ -148,7 +148,8 @@ button{cursor:pointer}
 </main>
 
 <script src="js/trips.js"></script>
-<script src="js/codes.js"></script>
+<!-- the ?v= makes browsers that saved an older codes.js fetch the current one: raise it whenever admin() changes -->
+<script src="js/codes.js?v=2"></script>
 <script>
 (() => {
   const C = window.GTC, TRIPS = window.TRIPS || [];
