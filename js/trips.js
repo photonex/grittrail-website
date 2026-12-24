@@ -43,7 +43,7 @@ window.TRIPS = [
   { id:'manali', name:'Manali, Kasol & Sissu', where:'Kullu and Lahaul, Himachal Pradesh', kind:'Mountains', days:'6 days', start:'Delhi', trails:['open','campus'], price:null, dates:[], img:'img/p000.jpg', alt:'Travellers in snow suits',
     /* creator batches (17 Dec 2026, founder): shown only to visitors who arrive through a creator's link with &batch=<id>
        (js/codes.js remembers it for 30 days). Never listed on public pages, so no home city appears there. */
-    batches:[{ id:'bareilly-jan', date:'2027-01-07', from:'Bareilly', price:7000 }],
+    batches:[{ id:'bareilly-jan', date:'2027-01-07', from:'Bareilly', price:8000 }],
     /* from the Manali, Kasol & Sissu itinerary (grit-and-trail-itineraries/source/trip-manali-kasol-sissu.js) */
     about:'Café lanes in Old Manali, snow beyond the Atal Tunnel at Sissu, then riverside Kasol and the hot springs of Manikaran.',
     plan:['Meet in Delhi, overnight drive to Manali','Manali: Hadimba Devi Temple, Van Vihar, Old Manali cafés and Mall Road','Atal Tunnel, Sissu village and lake, Solang Valley on the way back, bonfire','Kullu on the way to Kasol, Chalal bridge and the Parvati riverside','Manikaran Sahib and its hot springs, Kasol market, overnight drive to Delhi','Reach Delhi in the morning, where the trip ends'],
