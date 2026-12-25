@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grit &amp; Trail (Grit and Trail) · Group trips and college trips</title>
-<meta name="description" content="Grit & Trail (Grit and Trail, @gritandtrail) runs open group trips to Manali, Kasol & Sissu, Chitkul, Chopta, McLeodganj, Jibhi and Udaipur & Mount Abu. Come solo or with friends: ID check for every traveller, single-gender rooms and age groups 18–25 and 26–36. We also plan study tours, industrial visits and treks for colleges.">
+<meta name="description" content="Grit & Trail (Grit and Trail, @gritandtrail) runs open group trips to Manali, Kasol & Sissu, Chitkul, Chopta, McLeodganj, Jibhi, Udaipur & Mount Abu and Kashmir. Come solo or with friends: ID check for every traveller, single-gender rooms and age groups 18–25 and 26–36. We also plan study tours, industrial visits and treks for colleges.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -52,7 +52,7 @@
   "url": "https://grittrail.in/",
   "logo": "https://grittrail.in/icons/favicon-512.png",
   "image": "https://grittrail.in/img/share.jpg",
-  "description": "Grit & Trail runs open group trips for solo travellers and friends (Manali, Kasol and Sissu; Chitkul, Sangla and Kalpa; Chopta and Rishikesh; McLeodganj; Jibhi; Udaipur and Mount Abu), with an ID check for every traveller, single-gender rooms and age groups 18–25 and 26–36. It also plans study tours, industrial visits, treks and camps for colleges, on request.",
+  "description": "Grit & Trail runs open group trips for solo travellers and friends (Manali, Kasol and Sissu; Chitkul, Sangla and Kalpa; Chopta and Rishikesh; McLeodganj; Jibhi; Udaipur and Mount Abu; Kashmir), with an ID check for every traveller, single-gender rooms and age groups 18–25 and 26–36. It also plans study tours, industrial visits, treks and camps for colleges, on request.",
   "telephone": "+91-70235-54889",
   "areaServed": "IN",
   "contactPoint": {
@@ -432,9 +432,9 @@
 <section class="mp on-dark" id="where">
   <div class="wrap">
     <div class="mp-head">
-      <div><span class="eyebrow">Where we go</span><h2 class="h2 hm-h" data-words>Into the hills,<br><em>and beyond.</em></h2><p class="lead" data-reveal>Open trips head into Himachal, Uttarakhand and Rajasthan. College trips also go to beaches, deserts, backwaters, forests, old cities and abroad.</p></div>
+      <div><span class="eyebrow">Where we go</span><h2 class="h2 hm-h" data-words>Into the hills,<br><em>and beyond.</em></h2><p class="lead" data-reveal>Open trips head into Himachal, Uttarakhand, Rajasthan and Kashmir. College trips also go to beaches, deserts, backwaters, forests, old cities and abroad.</p></div>
       <div class="mp-side" data-reveal>
-        <div class="mp-st"><div><b data-count="states">3</b><small>States</small></div><div><b data-count="open">6</b><small>Open trips</small></div><div><b data-count="campus">10</b><small>Tour ideas</small></div></div>
+        <div class="mp-st"><div><b data-count="states">4</b><small>Regions</small></div><div><b data-count="open">7</b><small>Open trips</small></div><div><b data-count="campus">10</b><small>Tour ideas</small></div></div>
         <a class="btn gold sm" href="trips.html">Explore trips <span class="ar"></span></a>
       </div>
     </div>
@@ -733,7 +733,7 @@ const dd = (d, o) => day(d).toLocaleDateString('en-IN', o);
 const rupees = n => '₹' + Number(n).toLocaleString('en-IN');
 const open = T.filter(t => t.trails.includes('open'));
 const campus = T.filter(t => t.trails.includes('campus'));
-const region = t => /Uttarakhand/.test(t.where) ? 'uk' : /Himachal/.test(t.where) ? 'hp' : /Rajasthan/.test(t.where) ? 'rj' : '';
+const region = t => /Uttarakhand/.test(t.where) ? 'uk' : /Himachal/.test(t.where) ? 'hp' : /Rajasthan/.test(t.where) ? 'rj' : /Srinagar|Kashmir/.test(t.where) ? 'jk' : '';
 const short = t => t.name.split(/,| &/)[0];
 const url = (t, college) => `trip.html?id=${t.id}${college ? '&for=college' : ''}`;
 const pic = t => `<img src="${esc(t.img)}"${t.fb ? ` data-fb="${esc(t.fb)}"` : ''} alt="${esc(t.alt || t.name)}" loading="lazy">`;
@@ -755,7 +755,7 @@ const card = (t, college) => {
   const ds = college ? [] : next(t);
   const tags = college ? `<span class="c">College tour</span><span>${esc(t.kind)}</span>` : `<span>${esc(t.kind)}</span><span class="o">Open trip</span>`;
   const meta = [t.where, !college && t.days].filter(Boolean).map(esc).join(' · ');
-  const price = college ? 'Planned on request' : t.price ? 'From ' + rupees(t.price) : 'Price on WhatsApp';
+  const price = college ? 'Planned on request' : t.price ? 'From ' + rupees(t.price) + (t.gst ? ' + GST' : '') : 'Price on WhatsApp';
   return `<a class="kd-card" href="${url(t, college)}" data-tabs="${college ? 'col' : 'all ' + region(t)}">${pic(t)}<span class="kd-tags">${tags}</span><span class="kd-b"><span class="kd-t">${esc(t.name)}</span><span class="kd-w">${meta}</span>${ds.length ? `<span class="kd-d">Next: ${ds.slice(0, 2).map(d => dd(d, { day: 'numeric', month: 'short' })).join(', ')}</span>` : ''}<span class="kd-f"><b>${price}</b><span class="kd-v">${college ? 'See the tour' : 'View trip'} ${AR}</span></span></span></a>`;
 };
 const rail = $('#kdRail');
@@ -791,7 +791,7 @@ if (!deps.length) {
   const drawList = () => {
     const here = deps.filter(x => x.d === date);
     sel.textContent = `${dd(date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${here.length} departure${here.length > 1 ? 's' : ''}`;
-    list.innerHTML = here.map(({ t, d }) => `<a class="dp-card" href="trip.html?id=${t.id}&amp;date=${d}#book"><span class="dp-ph">${pic(t)}<span class="dp-date">${dd(d, { day: 'numeric', month: 'short' })}</span></span><span class="dp-b"><small>${esc(t.where)}</small><b>${esc(t.name)}</b><span class="dp-m">${t.days ? esc(t.days) + ' · ' : ''}Open group trip</span><span class="dp-f"><span>${t.price ? 'From ' + rupees(t.price) : 'Price on WhatsApp'}</span><span class="dp-v">Book a seat ${AR}</span></span></span></a>`).join('');
+    list.innerHTML = here.map(({ t, d }) => `<a class="dp-card" href="trip.html?id=${t.id}&amp;date=${d}#book"><span class="dp-ph">${pic(t)}<span class="dp-date">${dd(d, { day: 'numeric', month: 'short' })}</span></span><span class="dp-b"><small>${esc(t.where)}</small><b>${esc(t.name)}</b><span class="dp-m">${t.days ? esc(t.days) + ' · ' : ''}Open group trip</span><span class="dp-f"><span>${t.price ? 'From ' + rupees(t.price) + (t.gst ? ' + GST' : '') : 'Price on WhatsApp'}</span><span class="dp-v">Book a seat ${AR}</span></span></span></a>`).join('');
     wire(list);
   };
   const drawDays = () => {
@@ -812,13 +812,13 @@ if (!deps.length) {
 const form = $('#hxSearch'), q = $('#hxQ'), box = $('#hxList');
 const pool = [...open.map(t => ({ t })), ...T.filter(t => t.trails.includes('campus') && !t.trails.includes('open')).map(t => ({ t, college: true }))];
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const find = s => { s = norm(s.trim()); return s ? pool.filter(p => norm(`${p.t.name} ${p.t.where} ${p.t.kind}`).includes(s)) : pool.filter(p => !p.college); };
+const find = s => { s = norm(s.trim()); return s ? pool.filter(p => norm(`${p.t.name} ${p.t.where} ${p.t.kind} ${p.t.also || ''}`).includes(s)) : pool.filter(p => !p.college); };
 const askUrl = s => 'https://wa.me/917023554889?text=' + encodeURIComponent(`Hi Grit & Trail, do you run a trip to ${s}?`);
 let hits = [], act = -1;
 const show = on => { box.hidden = !on; q.setAttribute('aria-expanded', on); if (!on) { act = -1; q.removeAttribute('aria-activedescendant'); } };
 const draw = () => {
   const s = q.value.trim();
-  hits = find(s).slice(0, 6); act = -1;
+  hits = find(s).slice(0, 8); act = -1;
   box.innerHTML = hits.length
     ? hits.map((p, i) => `<li role="option" id="hxo${i}" aria-selected="false"><a href="${url(p.t, p.college)}" tabindex="-1">${pic(p.t)}<span><b>${esc(p.t.name)}</b><small>${esc(p.t.where)}</small></span><span class="tag ${p.college ? 'campus' : 'open'}">${p.college ? 'College tour' : 'Open trip'}</span></a></li>`).join('')
     : `<li class="none" role="option" id="hxo0" aria-selected="false"><a href="${askUrl(s)}" target="_blank" rel="noopener" tabindex="-1"><span>No trip to “${esc(s)}” yet. Ask us on WhatsApp</span>${AR}</a></li>`;

@@ -75,6 +75,7 @@
 .tp-bd{display:flex;flex-direction:column;gap:8px;padding:14px 8px 6px;flex:1}
 .tp-tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tp-pr{margin-left:auto;font:600 15px Archivo,sans-serif;white-space:nowrap}
+@media (max-width:480px){.tp-pr:not(.req){margin-left:0;flex-basis:100%}}
 .tp-pr.req{font-weight:500;color:var(--soft);font-size:13px}
 .tp-card h3{font-size:clamp(20px,1.7vw,23px);letter-spacing:-.025em;line-height:1.15;margin-top:4px}
 .tp-meta{display:flex;align-items:flex-start;gap:6px;font-size:13px;color:var(--soft);line-height:1.45}
@@ -410,6 +411,14 @@ a.tp-more{display:inline-flex;align-items:center;text-decoration:none}
 .tx-step output{min-width:28px;text-align:center;font:600 16px/1 Archivo,sans-serif}
 .tx-seg{display:flex;gap:6px}
 .tx-tot{display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.tx-tot small{display:block;font-size:12px;margin-top:2px}
+#price .tx-two{margin-top:22px}
+.tx-rt{list-style:none;margin:16px 0 0;padding:0}
+.tx-rt li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.tx-rt li>span:last-child{text-align:right;white-space:nowrap}
+.tx-rt b{display:block;font:600 16px/1.25 Archivo,sans-serif;color:var(--ink)}
+.tx-rt li>span:last-child b{font-size:19px}
+.tx-rt small{display:block;margin-top:3px;font-size:13px;color:var(--soft)}
 .tx-tot b{font:600 22px/1 Archivo,sans-serif;color:var(--ink)}
 .tx-go{width:100%;justify-content:space-between}
 .tx-bk .tx-fine{margin:-6px 0 0}

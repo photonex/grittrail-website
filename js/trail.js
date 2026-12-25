@@ -34,7 +34,9 @@ const day = d => new Date(d + 'T00:00:00');
 const next = t => (t.dates || []).filter(d => day(d) >= today).sort();
 const dd = (d, o) => day(d).toLocaleDateString('en-IN', o);
 const short = d => dd(d, { day: 'numeric', month: 'short' });
-const priceText = t => t.price ? `From ${rupees(t.price)}` : 'Price on WhatsApp';
+const priceText = t => t.price ? `From ${rupees(t.price)}${t.gst ? ' + GST' : ''}` : 'Price on WhatsApp';
+/* the first day is Day 0 on trips that start with a night bus before Day 1 */
+const dayNo = (t, i) => i + (t.day0 ? 0 : 1);
 
 /* one trip card; k is the trail the card is shown under */
 const card = (t, k) => {
@@ -125,7 +127,7 @@ const gallery = t => {
 };
 /* fact cards: duration, then the trip's own facts; filled up to three with what every trip has */
 const facts = (t, k) => {
-  const f = [['days', 'Duration', t.days ? esc(t.days) : k === 'open' ? 'On WhatsApp' : 'On request', t.nights ? esc(t.nights) : t.days ? '' : k === 'open' ? 'Sent with the dates' : 'Fits your dates']];
+  const f = [['days', 'Duration', t.days ? esc(t.days) : k === 'open' ? 'On WhatsApp' : 'On request', t.nights ? esc(t.nights + (t.extra ? ', ' + t.extra : '')) : t.days ? '' : k === 'open' ? 'Sent with the dates' : 'Fits your dates']];
   (t.facts || []).forEach(([ic, l, v, s]) => f.push([ic, esc(l), esc(v), esc(s)]));
   if (f.length < 3) f.push(['pin', 'Region', esc(t.where), esc(t.kind)]);
   if (f.length < 3) f.push(k === 'open' ? ['group', 'Age groups', '18–25 · 26–36', 'ID checked for everyone'] : ['college', 'Made for', 'College groups', 'MOU, consent forms, certificates']);
@@ -136,7 +138,7 @@ const overview = (t, fallback) => `
 <section class="tx-sec" id="overview">
   <h2 class="tx-h" data-words>Trip at a glance</h2>
   <p class="tx-p">${t.about ? esc(t.about) : fallback}</p>
-  ${t.plan ? `<ul class="tx-ticks">${t.plan.map((d, i) => `<li>${IC.check}<span><b>Day ${i + 1}</b> ${esc(d)}</span></li>`).join('')}</ul>` : ''}
+  ${t.plan ? `<ul class="tx-ticks">${t.plan.map((d, i) => `<li>${IC.check}<span><b>Day ${dayNo(t, i)}</b> ${esc(d)}</span></li>`).join('')}</ul>` : ''}
 </section>`;
 /* four cards: who you travel with (open trips) or what a college gets */
 const cards4 = (head, lead, list) => `
@@ -151,23 +153,32 @@ const dayByDay = (t, lead, k) => {
 <section class="tx-sec" id="days">${head}
   <div class="tx-days">${t.itin.map((d, i) => `
     <details class="tx-day"${i ? '' : ' open'}>
-      <summary><span class="tx-dn"><small>Day</small>${i + 1}</span><span class="tx-dt"><b>${esc(d.t)}</b><small>${d.go.map(esc).join(' → ')}</small></span><span class="tx-chev">${IC.down}</span></summary>
+      <summary><span class="tx-dn"><small>Day</small>${dayNo(t, i)}</span><span class="tx-dt"><b>${esc(d.t)}</b><small>${d.go.map(esc).join(' → ')}</small></span><span class="tx-chev">${IC.down}</span></summary>
       <div class="tx-dbody${d.img ? '' : ' solo'}">
         <div class="tx-dtx"><ul class="tx-dots">${lis(d.do)}</ul><p class="tx-dmeta"><span>${IC.meal}${/^not/i.test(d.meals) ? 'Meals not included' : esc(d.meals)}</span><span>${IC.bed}${esc(d.stay)}</span></p></div>
-        ${d.img ? `<figure class="tx-dimg"><img src="${esc(d.img)}" alt="Day ${i + 1}: ${esc(d.cap || d.t)}" loading="lazy">${d.cap ? `<figcaption>${esc(d.cap)}</figcaption>` : ''}</figure>` : ''}
+        ${d.img ? `<figure class="tx-dimg"><img src="${esc(d.img)}" alt="Day ${dayNo(t, i)}: ${esc(d.cap || d.t)}" loading="lazy">${d.cap ? `<figcaption>${esc(d.cap)}</figcaption>` : ''}</figure>` : ''}
       </div>
     </details>`).join('')}
   </div>
 </section>`;
   if (t.plan) return `
 <section class="tx-sec" id="days">${head}
-  <ol class="tx-days">${t.plan.map((d, i) => `<li class="tx-day flat"><span class="tx-dn"><small>Day</small>${i + 1}</span><span class="tx-dt"><b>${esc(d)}</b></span></li>`).join('')}</ol>
+  <ol class="tx-days">${t.plan.map((d, i) => `<li class="tx-day flat"><span class="tx-dn"><small>Day</small>${dayNo(t, i)}</span><span class="tx-dt"><b>${esc(d)}</b></span></li>`).join('')}</ol>
 </section>`;
   return `
 <section class="tx-sec" id="days">
   <div class="tx-card tx-none"><h2 class="tx-h" data-words>The full plan comes on WhatsApp.</h2><p class="tx-p">Ask us and we'll send the day-by-day plan for ${esc(t.name)}${k === 'campus' ? ', built around your course and your dates' : ', with the dates and the price'}.</p><a class="btn dark sm" href="${wa(ask(k, t))}" target="_blank" rel="noopener">Get the plan on WhatsApp <span class="ar"></span></a></div>
 </section>`;
 };
+/* prices by starting place and room (trips.js `rates`) */
+const withGst = (t, n) => Math.round(n * (1 + (t.gst || 0) / 100));
+const rateTable = t => `
+<section class="tx-sec" id="price">
+  <h2 class="tx-h" data-words>Prices</h2>
+  <p class="tx-lead">Per person, for the whole trip. Pick where you start and how many of you share a room.${t.gst ? ` ${t.gst}% GST is added.` : ''}</p>
+  <div class="tx-two">${t.rates.map(r => `<div class="tx-card"><h3 class="tx-h3">${esc(r.from)} to ${esc(r.from)}</h3><p class="tx-sm">${esc(r.note)}</p>
+    <ul class="tx-rt">${r.rooms.map(([n, p, c]) => `<li><span><b>${esc(n)} sharing</b><small>${p} to a room</small></span><span><b>${rupees(c)}</b><small>${t.gst ? `${rupees(withGst(t, c))} with GST` : 'per person'}</small></span></li>`).join('')}</ul></div>`).join('')}</div>
+</section>`;
 const inclExcl = (t, note, none) => `
 <section class="tx-sec tx-two" id="incl">
   <div class="tx-card"><h2 class="tx-h3">What's included</h2>${note ? `<p class="tx-sm">${note}</p>` : ''}${t.incl ? `<ul class="tx-inc">${t.incl.map(x => `<li><span class="tx-ii">${IC[inIcon(x)]}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : `<p class="tx-sm">${none}</p>`}</div>
@@ -204,7 +215,10 @@ if (page) {
     const others = TRIPS.filter(x => x.id !== t.id && x.trails.includes('open')).slice(0, 3);
     const months = [...new Set(ds.map(d => d.slice(0, 7)))];
     const long = d => dd(d, { weekday: 'short', day: 'numeric', month: 'short' });
-    const priceB = bt ? rupees(bt.price) : t.price ? `From ${rupees(t.price)}` : 'Price on WhatsApp';
+    const priceB = bt ? rupees(bt.price) : priceText(t);
+    /* prices by start and room: not for a creator's batch, which has its own price */
+    const rates = !bt && t.rates && t.rates.length ? t.rates : null;
+    const rateSay = (r, [n, , c]) => `${n} sharing, ${r.from} to ${r.from}, ${rupees(c)}${t.gst ? ` + ${t.gst}% GST` : ''} each`;
     const pre = bt ? bt.date : params.get('date');
     document.title = `${t.name} group trip · Grit & Trail`;
     desc(`${t.name}, ${t.where}${t.days ? ', ' + t.days : ''}: an open group trip by Grit & Trail. Join solo or with friends. ID check for every traveller, single-gender rooms and separate age groups (18–25 and 26–36).`);
@@ -234,22 +248,24 @@ if (page) {
       ['id', 'ID check for everyone', "We check a government ID for every traveller before the trip. If we can't verify someone, their advance is refunded in full."],
       ['group', 'Separate age groups', 'Two age groups, 18–25 and 26–36, so you travel with people at the same stage of life.'],
       ['bed', 'Single-gender rooms', 'Rooms are always shared with travellers of the same gender.'],
-      ['compass', 'A trip coordinator', `Our coordinator travels with the group from ${st} and back, and sorts out anything on the way.`]
+      ['compass', 'A trip coordinator', t.coord && !bt ? esc(t.coord) : `Our coordinator travels with the group from ${st} and back, and sorts out anything on the way.`]
     ])}
     ${dayByDay(t, bt ? `The day-by-day plan starts in ${home}. Your batch starts and ends in ${st}, and we share the travel plan from ${st} when you book.` : `Every day of the trip, from ${st} and back.`, 'open')}
-    ${inclExcl(t, bt ? `This list is for the trip from ${home}. We confirm what's included for your ${st} batch when you book.` : `Starts and ends in ${st}.`, "We'll send the full list with the dates and the price.")}
+    ${rates ? rateTable(t) : ''}
+    ${inclExcl(t, bt ? `This list is for the trip from ${home}. We confirm what's included for your ${st} batch when you book.` : `Starts and ends in ${st}.${t.inclNote ? ' ' + esc(t.inclNote) : ''}`, "We'll send the full list with the dates and the price.")}
     ${packGood(t, ['You pay an advance to hold your seat and the balance before the trip. We send the amounts with the open dates.', ...(t.good || ["Every traveller's government photo ID is checked before the trip. No ID, no boarding.", 'Weather and roads can change the plan. Safety comes first and the coordinator’s call is final.'])], 'You can pass your seat to a friend until 7 days before.')}
     <section class="tx-sec" id="book">
       <div class="tx-card tx-fc">
         <h2 class="tx-h3">Almost there! Book a seat.</h2>
         <p class="tx-sm">${ds.length ? `Next dates: ${ds.map(d => dd(d, { day: 'numeric', month: 'short', year: 'numeric' })).join(' · ')}.` : 'Tell us when you’re free.'} Send this and we’ll call or WhatsApp you with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance. Your seat is held once the advance is paid and your ID is checked.</p>
-        <form class="tp-form" data-lead="trip" data-done="We’ll call or WhatsApp you on {phone} with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance." data-wa="Hi Grit & Trail, I'm {name}. I'd like to join the ${esc(t.name)} trip from ${st}${ds.length ? '{date|}.' : ". I'm free {when|in the coming weeks}."} We are {size|1} traveller(s), age group {age}. ${ds.length ? 'Please confirm the price and how to book.' : 'Please share the open dates and the price.'}">
+        <form class="tp-form" data-lead="trip" data-done="We’ll call or WhatsApp you on {phone} with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance." data-wa="Hi Grit & Trail, I'm {name}. I'd like to join the ${esc(t.name)} trip${rates ? ' ({room})' : ` from ${st}`}${ds.length ? '{date|}.' : ". I'm free {when|in the coming weeks}."} We are {size|1} traveller(s), age group {age}. ${ds.length ? 'Please confirm the price and how to book.' : 'Please share the open dates and the price.'}">
           <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
           <label class="fld"><span>Phone (WhatsApp)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
           <label class="fld"><span>Email <em>optional</em></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
           <label class="fld"><span>Gender</span><select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label>
           <label class="fld"><span>Travellers</span><input name="size" inputmode="numeric" placeholder="e.g. 1"></label>
           <label class="fld"><span>Age group</span><select name="age"><option>18–25</option><option>26–36</option></select></label>
+          ${rates ? `<label class="fld full"><span>Start and room</span><select name="room">${rates.map((r, i) => `<optgroup label="${esc(r.from)} to ${esc(r.from)}">${r.rooms.map((x, j) => `<option data-r="${i}-${j}" value="${esc(rateSay(r, x))}">${esc(r.from)}, ${esc(x[0].toLowerCase())} sharing: ${rupees(x[2])}${t.gst ? ' + GST' : ''}</option>`).join('')}</optgroup>`).join('')}</select></label>` : ''}
           ${ds.length ? `<label class="fld full"><span>Date</span><select name="date"><option value="">Not sure yet</option>${ds.map(d => `<option data-d="${d}" value=", leaving ${long(d)}"${d === pre ? ' selected' : ''}>${long(d)}</option>`).join('')}</select></label>` : `<label class="fld full"><span>When are you free?</span><input name="when" placeholder="e.g. late January"></label>`}
           ${GC ? `<label class="fld full tx-codef"><span>Creator code <em>optional</em></span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="If a creator gave you one" value="${esc(GC.code)}"><small class="tx-cs" aria-live="polite"></small></label>` : ''}
           <label class="tp-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -264,12 +280,14 @@ if (page) {
 
   <aside class="tx-side" aria-label="Book this trip">
     <div class="tx-bk" data-bk>
-      ${priceBox(priceB, `per person, ${st} to ${st}`, t.days ? esc(t.days) + (t.nights ? ' · ' + esc(t.nights) : '') : 'Open group trip')}
+      ${priceBox(rates ? rupees(t.price) : priceB, `per person${t.gst && !bt ? ` + ${t.gst}% GST` : ''}, ${st} to ${st}`, t.days ? esc(t.days) + (t.nights ? ' · ' + esc(t.nights) : '') : 'Open group trip')}
       ${ds.length ? `<div class="tx-bkd"><span class="tx-lab">Pick a date</span>${months.length > 1 ? `<div class="tx-mon" role="group" aria-label="Month">${months.map((m, i) => `<button type="button" aria-pressed="${i === 0}" data-m="${m}">${dd(m + '-01', { month: 'short', year: 'numeric' })}</button>`).join('')}</div>` : ''}<ul class="tx-dates">${ds.map(d => `<li data-m="${d.slice(0, 7)}"${d.slice(0, 7) === months[0] ? '' : ' hidden'}><button type="button" aria-pressed="false" data-d="${d}"><b>${long(d)}</b>${t.price ? `<em>${rupees(t.price)}</em>` : ''}</button></li>`).join('')}</ul></div>`
         : `<p class="tx-bkn">${IC.days}<span><b>Next dates on WhatsApp.</b> Tell us when you're free and we'll share the open dates.</span></p>`}
+      ${rates ? `<div class="tx-bkr"><span class="tx-lab">Start from</span><div class="tx-seg" role="group" aria-label="Start from">${rates.map((r, i) => `<button type="button" data-from="${i}">${esc(r.from)}</button>`).join('')}</div></div>
+      <div class="tx-bkr"><span class="tx-lab">Room</span><div class="tx-seg" role="group" aria-label="Room sharing">${rates[0].rooms.map((x, j) => `<button type="button" data-room="${j}" aria-label="${esc(x[0])} sharing, ${x[1]} to a room">${esc(x[0])}</button>`).join('')}</div></div>` : ''}
       <div class="tx-bkr"><span class="tx-lab">Travellers</span><div class="tx-step"><button type="button" data-step="-1" aria-label="One traveller fewer">−</button><output aria-live="polite">1</output><button type="button" data-step="1" aria-label="One more traveller">+</button></div></div>
       <div class="tx-bkr"><span class="tx-lab">Age group</span><div class="tx-seg" role="group" aria-label="Age group"><button type="button" aria-pressed="true">18–25</button><button type="button" aria-pressed="false">26–36</button></div></div>
-      ${t.price ? `<div class="tx-tot"><span>Estimated total</span><b data-total>${rupees(t.price)}</b></div>` : ''}
+      ${t.price ? `<div class="tx-tot"><span>Estimated total${t.gst && !bt ? `<small>with ${t.gst}% GST</small>` : ''}</span><b data-total>${rupees(t.price)}</b></div>` : ''}
       <a class="btn gold tx-go" data-go href="#book">Book a seat <span class="ar"></span></a>
       ${GC ? `<p class="tx-cd" data-cd${GC.code ? '' : ' hidden'}>Creator code <b>${esc(GC.code)}</b></p>` : ''}
       <p class="tx-fine">No payment now. We call or WhatsApp you with ${ds.length ? 'the final price' : 'the open dates, the final price'} and how to pay the advance.</p>
@@ -289,19 +307,28 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
 
     /* the booking card: pick a date, travellers and age group; the form below follows along, and "Book a seat" takes you to it */
     const bk = page.querySelector('[data-bk]'), form = page.querySelector('#book form');
-    const s = { n: 1, age: '18–25', d: ds.includes(pre) ? pre : '' };
+    const s = { n: 1, age: '18–25', d: ds.includes(pre) ? pre : '', r: 0, m: 0 };
     let touched = false;
     /* a creator's code rides at the end of every WhatsApp message, with this visit's ref (the row in the sheet) */
     const codeNote = () => GC && GC.code ? ` Creator code: ${GC.code} (ref ${GC.ref()}).` : '';
     const sync = () => {
       bk.querySelector('output').textContent = s.n;
       bk.querySelector('[data-step="-1"]').disabled = s.n <= 1;
-      const tot = bk.querySelector('[data-total]'); if (tot) tot.textContent = rupees(t.price * s.n);
+      const tot = bk.querySelector('[data-total]'); const each = rates ? rates[s.r].rooms[s.m][2] : t.price;
+      if (tot) tot.textContent = rupees(bt ? each * s.n : withGst(t, each * s.n));
+      if (rates) {
+        const at = rates[s.r].from;
+        bk.querySelector('.tx-bkp b').textContent = rupees(each);
+        bk.querySelector('.tx-bkp span').textContent = `per person${t.gst ? ` + ${t.gst}% GST` : ''}, ${at} to ${at}`;
+        bk.querySelectorAll('[data-from]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.from === s.r));
+        bk.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.room === s.m));
+      }
       bk.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === s.d));
       bk.querySelector('.tx-ask').href = wa(ask('open', t) + codeNote());
       if (form && touched) {
         form.elements.size.value = s.n;
         form.elements.age.value = s.age;
+        if (rates) form.elements.room.selectedIndex = [...form.elements.room.options].findIndex(o => o.dataset.r === `${s.r}-${s.m}`);
         const sel = form.elements.date; if (sel) sel.selectedIndex = Math.max(0, [...sel.options].findIndex(o => o.dataset.d === s.d));
       }
     };
@@ -309,6 +336,8 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
       const b = e.target.closest('button'); if (!b) return;
       touched = true;
       if (b.dataset.step) s.n = Math.min(20, Math.max(1, s.n + +b.dataset.step));
+      else if (b.dataset.from) s.r = +b.dataset.from;
+      else if (b.dataset.room) s.m = +b.dataset.room;
       else if (b.dataset.d) s.d = s.d === b.dataset.d ? '' : b.dataset.d;
       else if (b.dataset.m) { bk.querySelectorAll('.tx-mon button').forEach(x => x.setAttribute('aria-pressed', x === b)); bk.querySelectorAll('.tx-dates li').forEach(li => li.hidden = li.dataset.m !== b.dataset.m); }
       else if (b.closest('.tx-seg')) { s.age = b.textContent; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
@@ -321,7 +350,8 @@ ${bar(priceB, ds.length ? 'Next: ' + short(ds[0]) : 'Next dates on WhatsApp', '#
     /* what the sheet gets: the trip, the date as a day (not the message text) and the travellers as a number */
     if (form) form.leadHook = d => {
       const o = form.elements.date && form.elements.date.selectedOptions[0];
-      return Object.assign(d, { trip: t.name, tripId: t.id, from: t.start || 'Delhi', date: (o && o.dataset.d) || '', travellers: parseInt(d.size, 10) || 1, code: GC ? GC.set(d.code || '') : '' });
+      const rm = rates && form.elements.room.selectedOptions[0];
+      return Object.assign(d, rm ? { msg: rm.value } : {}, { trip: t.name, tripId: t.id, from: rm ? rates[+rm.dataset.r.split('-')[0]].from : t.start || 'Delhi', date: (o && o.dataset.d) || '', travellers: parseInt(d.size, 10) || 1, code: GC ? GC.set(d.code || '') : '' });
     };
 
     /* creator codes: check the code as it's typed. A booking request with a code counts for that creator through the

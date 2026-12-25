@@ -180,7 +180,7 @@ a{color:inherit;text-decoration:none}
   const arrow = '<span class="lk-ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
   box.innerHTML = list.map(t => {
     const next = (t.dates || []).filter(d => d >= today).sort().slice(0, 2);
-    const bits = [t.days, t.price ? 'From ' + rupees(t.price) : '', next.length ? 'Next: ' + next.map(day).join(', ') : ''].filter(Boolean);
+    const bits = [t.days, t.price ? 'From ' + rupees(t.price) + (t.gst ? ' + GST' : '') : '', next.length ? 'Next: ' + next.map(day).join(', ') : ''].filter(Boolean);
     return `<a class="lk-trip" href="trip.html?id=${encodeURIComponent(t.id)}">
       <img src="${esc(t.img)}" alt="" width="60" height="60" loading="lazy" ${t.fb ? `data-fb="${esc(t.fb)}"` : ''}>
       <span class="lk-tx"><b>${esc(t.name)}</b><small>${esc(t.where || '')}</small>${bits.length ? `<span class="lk-tag2">${esc(bits.join(' · '))}</span>` : ''}</span>${arrow}</a>`;

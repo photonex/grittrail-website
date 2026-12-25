@@ -6,13 +6,17 @@
           "Price on WhatsApp". Only add prices the founder has sent.
    dates: departure dates as 'YYYY-MM-DD' (e.g. ['2027-01-09','2027-01-23']). Past dates hide themselves.
           Leave it empty and the site says "Next dates on WhatsApp".
+   gst: 5 when that much GST is added on top of the price; the site then writes "+ GST" and adds it to the total.
+   rates: prices by starting place and room, [{ from, note, rooms:[[name, people in a room, price], ...] }, ...]. The trip page
+          shows them in a table and the booking card lets people pick; price stays the lowest one.
    College tours never show a price: every one says "Planned on request".
    Days are shown only where confirmed.
    img: the photo to try first; fb: what to show if it isn't there yet (a real photo or "scene:<type>").
    Trip page extras (trip.html shows each one only when it is there; take them from the founder's itinerary):
    nights '5 nights'; tags (chips under the title); facts [icon, label, value, note] with icon peak | bed | meal | pin | group;
    gallery [[photo, alt], ...] five photos, the first one big; itin, one entry per day: { t title, go stops, do [what
-   happens], meals, stay, img, cap }; pack (what to pack); good (good to know). */
+   happens], meals, stay, img, cap }; day0: true when the first day is Day 0; extra (a few words after the nights);
+   coord (the coordinator's line, when it differs); inclNote (a line above what's included); pack (what to pack); good (good to know). */
 window.TRIPS = [
   { id:'chitkul', name:'Chitkul, Sangla & Kalpa', where:'Kinnaur, Himachal Pradesh', kind:'Mountains', days:'6 days', start:'Delhi', trails:['open','campus'], price:null, dates:[], img:'img/p009.jpg', alt:'A group at the Chitkul village sign',
     /* from the College Partner Guide */
@@ -69,6 +73,39 @@ window.TRIPS = [
     ],
     pack:['Heavy down or padded jacket','Thermal top and bottom','2 fleeces or sweaters','Woollen cap and muffler','Waterproof gloves for the snow','Woollen socks, 4–5 pairs','Waterproof shoes with good grip','Slippers for the hotel','Small day bag','Sunglasses for the snow glare','Sunscreen (SPF 50+) and lip balm','Your medicines and motion sickness tablets','Power bank and a water bottle','Neck pillow for the overnight drives','Some cash for small shops','Original government photo ID'],
     good:['Winter nights in Manali drop below freezing. Keep a warm layer in your day bag, even on sunny days.','After fresh snow, the roads to Solang, the Atal Tunnel and Sissu may need snow-chain or 4x4 vehicles (own cost), or may close for the day. The coordinator decides on the day, with safety first.','Rafting and paragliding are paid at the site and run only when the river and weather allow.','The overnight drives are long. Carry snacks and a neck pillow.','Triple and quad rooms get an extra mattress. Early check-in depends on availability.','Local sightseeing may be in non-AC vehicles.','No alcohol or smoking during the journey.','Not every shop in Kasol takes UPI, so carry some cash.'] },
+  { id:'kashmir', name:'Kashmir', where:'Srinagar, Gulmarg, Pahalgam & Sonmarg', also:'Jammu Sonamarg Dal Lake', kind:'Mountains', days:'6 days', start:'Delhi', trails:['open'], price:16999, gst:5, dates:[], img:'img/trips/kashmir-01.jpg', fb:'scene:snow', alt:'Shikaras on Dal Lake in Srinagar',
+    /* added 25 Dec 2026. price is the lowest rate from Delhi; rates has them all */
+    rates:[
+      { from:'Delhi', note:'With the bus from Delhi and back', rooms:[['Quad',4,16999],['Triple',3,17999],['Double',2,18999]] },
+      { from:'Jammu', note:'Meet the group in Jammu on Day 1', rooms:[['Quad',4,14999],['Triple',3,15999],['Double',2,16999]] }
+    ],
+    coord:'Our coordinator meets the group in Jammu, stays with you through Kashmir and sorts out anything on the way.',
+    day0:true, nights:'5 nights', extra:'plus the bus from Delhi and back',
+    about:'Pahalgam and its valleys, day trips to Gulmarg and Sonmarg, the Mughal gardens and markets of Srinagar, and a last night on a houseboat on Dal Lake.',
+    plan:['Meet at Kashmiri Gate ISBT in Delhi, overnight AC Volvo to Jammu','Jammu to Pahalgam, evening free','The valleys of Pahalgam, then on to Srinagar','Day trip to Gulmarg','Day trip to Sonmarg, the Meadow of Gold','Srinagar’s gardens and markets, night on a houseboat','Check out after breakfast and start the trip back'],
+    incl:['Overnight AC Volvo from Delhi to Jammu, and the drop back to Delhi','5 nights: 3 in a hotel in Srinagar, 1 in a hotel in Pahalgam and 1 on a houseboat on Dal Lake','10 meals: 5 breakfasts and 5 dinners','Transport and sightseeing as in the day-by-day plan','A one-hour shikara ride on Dal Lake','A trip coordinator from Jammu'],
+    inclNote:'Joining in Jammu? You get the same, without the bus from Delhi and back.',
+    excl:['5% GST on the trip price','Flights and train tickets','Lunches, snacks and drinks','Gondola tickets, and pony rides in Gulmarg, Pahalgam and Sonmarg','Guide and entry fees at the sights','Local taxis to Aru Valley and Chandanwari in Pahalgam','The chain jeep between Tangmarg and Gulmarg when there is snow','Tips, laundry, phone calls and other personal expenses','Extra costs from weather, heavy snow, delays or strikes, paid on the spot','Travel insurance'],
+    gallery:[['img/trips/kashmir-01.jpg','Shikaras on Dal Lake in Srinagar'],['img/trips/kashmir-06.jpg','Houseboats on Dal Lake below snowy mountains'],['img/trips/kashmir-04.jpg','The Gulmarg Gondola over a green meadow'],['img/trips/kashmir-05.jpg','A horse grazing in a meadow at Sonmarg below snowy peaks'],['img/trips/kashmir-02.jpg','A river between forested hills in Pahalgam']],
+    tags:['Dal Lake','Gulmarg','Houseboat night','Shikara ride'],
+    facts:[['peak','Highest night','~2,130 m','in Pahalgam'],['bed','Stays','5 nights','4 in hotels, 1 on a houseboat'],['meal','Meals','10 meals','5 breakfasts and 5 dinners']],
+    itin:[
+      { t:'Delhi, then the night bus', go:['Kashmiri Gate ISBT','overnight to Jammu'], meals:'Not included', stay:'On the AC Volvo',
+        do:['Report at Kashmiri Gate ISBT in Delhi. We share the time and the exact spot before the trip.','Board the AC Volvo for the overnight journey to Jammu.','Starting in Jammu instead? Your trip begins on Day 1.'] },
+      { t:'Jammu to Pahalgam', go:['Jammu','Pahalgam'], meals:'Dinner', stay:'Hotel in Pahalgam', img:'img/trips/kashmir-02.jpg', cap:'Pahalgam',
+        do:['Arrive in Jammu and meet your trip coordinator.','Drive to Pahalgam, check in and rest.','The evening is free.','Dinner and the night in Pahalgam.'] },
+      { t:'The valleys of Pahalgam, then Srinagar', go:['Betaab Valley','Aru Valley','Srinagar'], meals:'Breakfast & dinner', stay:'Hotel in Srinagar', img:'img/trips/kashmir-03.jpg', cap:'The valley near Pahalgam',
+        do:['Breakfast at the hotel.','A day around Pahalgam: Betaab Valley and Aru Valley, and Chandanwari if it is open to visitors on your dates.','Aru and Chandanwari are reached by local taxi (own cost).','Drive to Srinagar in the evening.','Dinner and the night in Srinagar.'] },
+      { t:'Day trip to Gulmarg', go:['Srinagar','Gulmarg','Srinagar'], meals:'Breakfast & dinner', stay:'Hotel in Srinagar', img:'img/trips/kashmir-04.jpg', cap:'The Gondola at Gulmarg',
+        do:['After breakfast, drive to Gulmarg.','See the ski slopes and meadows, and the golf course in summer.','Ride the Gondola if you like (own cost). Book it online in advance.','Back to Srinagar for dinner and the night.'] },
+      { t:'Day trip to Sonmarg', go:['Srinagar','Sonmarg','Thajiwas Glacier','Srinagar'], meals:'Breakfast & dinner', stay:'Hotel in Srinagar', img:'img/trips/kashmir-05.jpg', cap:'Near Thajiwas Glacier, Sonmarg',
+        do:['After breakfast, leave for Sonmarg, the “Meadow of Gold”.','Visit Thajiwas Glacier, with a pony ride if you like (own cost).','Free time to enjoy the views.','Back to Srinagar for dinner and the night.'] },
+      { t:'Srinagar and a night on a houseboat', go:['Mughal gardens','Dal Lake','Markets','Houseboat'], meals:'Breakfast & dinner', stay:'Houseboat on Dal Lake', img:'img/trips/kashmir-06.jpg', cap:'Houseboats on Dal Lake',
+        do:['After breakfast, a day around Srinagar: the Mughal gardens and the Dal Lake area.','Markets for handicrafts, pashmina and dry fruit.','Check in to your houseboat.','Dinner and the night on the houseboat.'] },
+      { t:'The trip back', go:['Srinagar','Jammu or Delhi'], meals:'Breakfast', stay:'The trip ends',
+        do:['Check out after breakfast.','Travel back to Jammu or Delhi, wherever your trip started.','We share the arrival time before you book your onward travel.'] }
+    ],
+    good:['Every traveller’s government photo ID is checked before the trip. No ID, no boarding.','Quad means four to a room, triple three and double two.','Gondola tickets are sold online and can sell out, so book as soon as your dates are fixed.','Prepaid SIMs from outside Jammu & Kashmir don’t work in the valley. Bring a postpaid SIM.','Some sights in Kashmir open and close by government order. Chandanwari was closed when we last checked, in December 2026.','Weather, snow and roads can change the plan. Safety comes first and the coordinator’s call is final.'] },
   { id:'chopta', name:'Chopta, Chandrashila & Rishikesh', where:'Garhwal, Uttarakhand', kind:'Mountains', start:'Delhi', trails:['open','campus'], price:null, dates:[], img:'img/p016.jpg', alt:'A group on a summit with a flag' },
   { id:'mcleodganj', name:'McLeodganj, Triund & Bir', where:'Kangra, Himachal Pradesh', kind:'Mountains', days:'6 days', start:'Delhi', trails:['open'], price:null, dates:[], img:'img/p025.jpg', alt:'Paragliding over green hills',
     /* full plan added 16 Dec 2026 from the Byko Journeys 3N/4D itinerary PDF the founder shared (route, meals and stays only, in our
